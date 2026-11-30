@@ -1,0 +1,75 @@
+# Cloud Scheduler job definitions for the bankruptcy risk monitor pipeline.
+#
+# Deploy with:
+#   gcloud scheduler jobs create http <job-name> \
+#     --schedule="<cron>" \
+#     --uri="<cloud-run-job-url>" \
+#     --http-method=POST \
+#     --headers="Content-Type=application/json" \
+#     --message-body='{"PIPELINE_MODE":"<mode>"}' \
+#     --location=us-east1 \
+#     --project=dj-newsrm-stag-aiml
+#
+# Or deploy as Cloud Run Jobs with gcloud run jobs create and attach scheduler.
+
+jobs:
+  # Weekly sentiment refresh — fast, updates FSS scores only
+  - name: bankruptcy-sentiment-refresh
+    schedule: "0 6 * * 1"  # Monday 06:00 UTC
+    timezone: America/New_York
+    mode: sentiment
+    description: "Weekly FSS sentiment score refresh"
+    timeout: 300s  # 5 min
+
+  # Monthly financial sweep — catches newly-filed 10-Q/10-K as companies report
+  # Runs 3x during the 6-week earnings window after each quarter ends:
+  #   ~5 weeks post-Q-end (early filers), ~7 weeks (bulk), ~9 weeks (stragglers)
+  # Outside earnings season, once/month is enough since no new filings land.
+  - name: bankruptcy-financial-sweep
+    schedule: "0 6 15 * *"  # 15th of each month, 06:00 UTC
+    timezone: America/New_York
+    mode: financial
+    description: "Monthly financial data sweep (quarterly filings, staggered reporting)"
+    timeout: 3600s  # 1 hour
+
+  # Model regeneration — runs day after financial sweep, unconditionally.
+  # The model's 6-quarter lookback handles per-company staleness gracefully;
+  # companies that haven't filed yet simply use their prior quarter's data.
+  - name: bankruptcy-model-regen
+    schedule: "0 6 16 * *"  # Day after financial sweep
+    timezone: America/New_York
+    mode: model-regen
+    description: "Monthly model regeneration (retrain ensemble, regenerate model_data.json)"
+    timeout: 3600s  # 1 hour
+
+# Deploy script (run from project root):
+#
+# PROJECT=dj-newsrm-stag-aiml
+# REGION=us-east1
+# IMAGE=gcr.io/$PROJECT/bankruptcy-risk-pipeline
+#
+# # Build and push
+# docker build -f api-data-pull/cloud/Dockerfile -t $IMAGE .
+# docker push $IMAGE
+#
+# # Create Cloud Run Jobs for each mode
+# for MODE in sentiment financial model-regen; do
+#   gcloud run jobs create bankruptcy-$MODE \
+#     --image=$IMAGE \
+#     --set-env-vars="PIPELINE_MODE=$MODE" \
+#     --region=$REGION \
+#     --project=$PROJECT \
+#     --memory=4Gi \
+#     --cpu=2 \
+#     --task-timeout=3600s \
+#     --max-retries=1
+# done
+#
+# # Attach Cloud Scheduler triggers
+# gcloud scheduler jobs create http bankruptcy-sentiment-trigger \
+#   --schedule="0 6 * * 1" \
+#   --uri="https://$REGION-run.googleapis.com/apis/run.googleapis.com/v1/namespaces/$PROJECT/jobs/bankruptcy-sentiment:run" \
+#   --http-method=POST \
+#   --oauth-service-account-email=<SERVICE_ACCOUNT>@$PROJECT.iam.gserviceaccount.com \
+#   --location=$REGION \
+#   --project=$PROJECT

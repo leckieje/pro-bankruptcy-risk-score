@@ -113,6 +113,9 @@ export default function App() {
         ...row,
         _score: prob != null ? prob * 100 : null,
         'Liabilities/Assets': f.tl_ta != null ? f.tl_ta * 100 : null,
+        _vsExpected: entry?.model_vs_expected ?? null,
+        _trend: entry?.prob_slope ?? null,
+        _accel: entry?.prob_acceleration ?? null,
       }
     })
 
@@ -316,6 +319,11 @@ export default function App() {
             onClick={() => setPage('about')}
           >About</button>
         </nav>
+        {modelDataResult?.metadata?.generated_at && (
+          <span className="data-freshness">
+            Data as of {new Date(modelDataResult.metadata.generated_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+          </span>
+        )}
       </header>
 
       <main className="app-main">

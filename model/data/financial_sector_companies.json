@@ -1,0 +1,1768 @@
+{
+  "banks": [
+    {
+      "ticker": "OAKC",
+      "company": "Oakworth Capital  Inc.",
+      "industry": "Commercial Banking",
+      "ric": "OAKC.PK"
+    },
+    {
+      "ticker": "BKFL",
+      "company": "Bankflorida Bancorp  Inc.",
+      "industry": "Central Banking",
+      "ric": "BKFL.PK"
+    },
+    {
+      "ticker": "BCCB",
+      "company": "Beach Cities Commercial Bank",
+      "industry": "Commercial Banking",
+      "ric": "BCCB.PK"
+    },
+    {
+      "ticker": "STLE",
+      "company": "Steele Bancorp  Inc.",
+      "industry": "Banking",
+      "ric": "STLE.PK"
+    },
+    {
+      "ticker": "GWBK",
+      "company": "Gateway Bank  F.S.B.",
+      "industry": "Savings Institutions",
+      "ric": "GWBK.PK"
+    },
+    {
+      "ticker": "LUMB",
+      "company": "Lumbee Guaranty Bank",
+      "industry": "Commercial Banking",
+      "ric": "LUMB.PK"
+    },
+    {
+      "ticker": "BAKR",
+      "company": "Baker Global Asset Management Inc.",
+      "industry": "Private Banking/Wealth Management",
+      "ric": "BAKR.PK"
+    },
+    {
+      "ticker": "LBNW",
+      "company": "Liberty Northwest Bancorp  Inc.",
+      "industry": "Commercial Banking",
+      "ric": "LBNW.PK"
+    },
+    {
+      "ticker": "NRIM",
+      "company": "Northrim BanCorp, Inc.",
+      "industry": "Commercial Banking",
+      "ric": "NRIM.O"
+    },
+    {
+      "ticker": "UNIB",
+      "company": "University Bancorp, Inc.",
+      "industry": "Commercial Banking",
+      "ric": "UNIB.PK"
+    },
+    {
+      "ticker": "ABCB",
+      "company": "Ameris Bancorp",
+      "industry": "Commercial Banking",
+      "ric": "ABCB.O"
+    },
+    {
+      "ticker": "COSO",
+      "company": "CoastalSouth Bancshares, Inc.",
+      "industry": "Banking",
+      "ric": "COSO.K"
+    },
+    {
+      "ticker": "PNFP",
+      "company": "Pinnacle Financial Partners, Inc.",
+      "industry": "Commercial Banking",
+      "ric": "PNFP.O"
+    },
+    {
+      "ticker": "ABBB",
+      "company": "Auburn Bancorp, Inc.",
+      "industry": "Commercial Banking",
+      "ric": "ABBB.PK"
+    },
+    {
+      "ticker": "BSPA",
+      "company": "Ballston Spa Bancorp, Inc.",
+      "industry": "Commercial Banking",
+      "ric": "BSPA.PK"
+    },
+    {
+      "ticker": "BCBP",
+      "company": "BCB Bancorp, Inc.",
+      "industry": "Commercial Banking",
+      "ric": "BCBP.O"
+    },
+    {
+      "ticker": "KISB",
+      "company": "Kish Bancorp, Inc.",
+      "industry": "Commercial Banking",
+      "ric": "KISB.PK"
+    },
+    {
+      "ticker": "EGBN",
+      "company": "Eagle Bancorp, Inc. (Maryland)",
+      "industry": "Commercial Banking",
+      "ric": "EGBN.O"
+    },
+    {
+      "ticker": "EMYB",
+      "company": "Embassy Bancorp, Inc. (Pennsylvania)",
+      "industry": "Commercial Banking",
+      "ric": "EMYB.PK"
+    },
+    {
+      "ticker": "CZBT",
+      "company": "Citizens Bancorp of Virginia, Inc.",
+      "industry": "Commercial Banking",
+      "ric": "CZBT.PK"
+    },
+    {
+      "ticker": "HBT",
+      "company": "HBT Financial, Inc.",
+      "industry": "Commercial Banking",
+      "ric": "HBT.O"
+    },
+    {
+      "ticker": "CIBH",
+      "company": "CIB Marine Bancshares, Inc.",
+      "industry": "Commercial Banking",
+      "ric": "CIBH.PK"
+    },
+    {
+      "ticker": "BORT",
+      "company": "Bank of Botetourt",
+      "industry": "Commercial Banking",
+      "ric": "BORT.PK"
+    },
+    {
+      "ticker": "CSHX",
+      "company": "Cashmere Valley Bank",
+      "industry": "Commercial Banking",
+      "ric": "CSHX.PK"
+    },
+    {
+      "ticker": "CAC",
+      "company": "Camden National Corp. (Maine)",
+      "industry": "Regional Banks",
+      "ric": "CAC.O"
+    },
+    {
+      "ticker": "LNKB",
+      "company": "LINKBANCORP, Inc.",
+      "industry": "Banking",
+      "ric": "LNKB.O"
+    },
+    {
+      "ticker": "CNND",
+      "company": "Canandaigua National Corp.",
+      "industry": "Commercial Banking",
+      "ric": "CNND.PK"
+    },
+    {
+      "ticker": "FRAF",
+      "company": "Franklin Financial Services Corp. (Pennsylvania)",
+      "industry": "Commercial Banking",
+      "ric": "FRAF.O"
+    },
+    {
+      "ticker": "GTPS",
+      "company": "Great American Bancorp, Inc.",
+      "industry": "Commercial Banking",
+      "ric": "GTPS.PK"
+    },
+    {
+      "ticker": "PTBS",
+      "company": "Potomac Bancshares, Inc.",
+      "industry": "Commercial Banking",
+      "ric": "PTBS.PK"
+    },
+    {
+      "ticker": "UBSI",
+      "company": "United Bankshares, Inc. (West Virginia)",
+      "industry": "Commercial Banking",
+      "ric": "UBSI.O"
+    },
+    {
+      "ticker": "TREE",
+      "company": "LendingTree, Inc.",
+      "industry": "Mortgage Banks/Real Estate Credit",
+      "ric": "TREE.O"
+    },
+    {
+      "ticker": "BAC",
+      "company": "Bank of America Corp.",
+      "industry": "International Banks",
+      "ric": "BAC.N"
+    },
+    {
+      "ticker": "FFBC",
+      "company": "First Financial Bancorp (Ohio)",
+      "industry": "Commercial Banking",
+      "ric": "FFBC.O"
+    },
+    {
+      "ticker": "UNTY",
+      "company": "Unity Bancorp, Inc.",
+      "industry": "Commercial Banking",
+      "ric": "UNTY.O"
+    },
+    {
+      "ticker": "FFMH",
+      "company": "First Farmers & Merchants Corp.",
+      "industry": "Commercial Banking",
+      "ric": "FFMH.PK"
+    },
+    {
+      "ticker": "CFBK",
+      "company": "CF Bankshares, Inc.",
+      "industry": "Regional Banks",
+      "ric": "CFBK.O"
+    },
+    {
+      "ticker": "HBAN",
+      "company": "Huntington Bancshares, Inc.",
+      "industry": "Commercial Banking",
+      "ric": "HBAN.O"
+    },
+    {
+      "ticker": "NWBI",
+      "company": "Northwest Bancshares, Inc. (Pennsylvania)",
+      "industry": "Savings Institutions",
+      "ric": "NWBI.O"
+    },
+    {
+      "ticker": "FFMR",
+      "company": "First Farmers Financial Corp.",
+      "industry": "Commercial Banking",
+      "ric": "FFMR.PK"
+    },
+    {
+      "ticker": "SNLC",
+      "company": "Security National Corp. (Dakota Dunes, South Dakota)",
+      "industry": "Commercial Banking",
+      "ric": "SNLC.PK"
+    },
+    {
+      "ticker": "HTH",
+      "company": "Hilltop Holdings, Inc.",
+      "industry": "Banking",
+      "ric": "HTH.N"
+    },
+    {
+      "ticker": "TFIN",
+      "company": "Triumph Financial, Inc.",
+      "industry": "Commercial Banking",
+      "ric": "TFIN.O"
+    },
+    {
+      "ticker": "TCBI",
+      "company": "Texas Capital Bancshares, Inc.",
+      "industry": "Commercial Banking",
+      "ric": "TCBI.O"
+    },
+    {
+      "ticker": "FSUN",
+      "company": "FirstSun Capital Bancorp",
+      "industry": "Commercial Banking",
+      "ric": "FSUN.O"
+    },
+    {
+      "ticker": "MYFW",
+      "company": "First Western Financial, Inc.",
+      "industry": "Private Banking/Wealth Management",
+      "ric": "MYFW.O"
+    },
+    {
+      "ticker": "WU",
+      "company": "The Western Union Co.",
+      "industry": "Commercial Banking",
+      "ric": "WU.N"
+    },
+    {
+      "ticker": "CMTV",
+      "company": "Community Bancorp (Vermont)",
+      "industry": "Commercial Banking",
+      "ric": "CMTV.O"
+    },
+    {
+      "ticker": "ALLY",
+      "company": "Ally Financial, Inc.",
+      "industry": "Banking",
+      "ric": "ALLY.K"
+    },
+    {
+      "ticker": "FSEA",
+      "company": "First Seacoast Bancorp, Inc.",
+      "industry": "Commercial Banking",
+      "ric": "FSEA.O"
+    },
+    {
+      "ticker": "CHMG",
+      "company": "Chemung Financial Corp.",
+      "industry": "Commercial Banking",
+      "ric": "CHMG.O"
+    },
+    {
+      "ticker": "CNOB",
+      "company": "ConnectOne Bancorp, Inc.",
+      "industry": "Commercial Banking",
+      "ric": "CNOB.O"
+    },
+    {
+      "ticker": "ENBP",
+      "company": "ENB Financial Corp. (Pennsylvania)",
+      "industry": "Commercial Banking",
+      "ric": "ENBP.PK"
+    },
+    {
+      "ticker": "FBPI",
+      "company": "First Bancorp of Indiana, Inc.",
+      "industry": "Commercial Banking",
+      "ric": "FBPI.PK"
+    },
+    {
+      "ticker": "ECBK",
+      "company": "ECB Bancorp, Inc.",
+      "industry": "Banking",
+      "ric": "ECBK.O"
+    },
+    {
+      "ticker": "INBK",
+      "company": "First Internet Bancorp",
+      "industry": "Digital Banking",
+      "ric": "INBK.O"
+    },
+    {
+      "ticker": "ORPB",
+      "company": "Oregon Pacific Bancorp",
+      "industry": "Commercial Banking",
+      "ric": "ORPB.PK"
+    },
+    {
+      "ticker": "SRNN",
+      "company": "The Southern Banc Co., Inc. (Alabama)",
+      "industry": "Commercial Banking",
+      "ric": "SRNN.PK"
+    },
+    {
+      "ticker": "OVBC",
+      "company": "Ohio Valley Banc Corp.",
+      "industry": "Commercial Banking",
+      "ric": "OVBC.O"
+    },
+    {
+      "ticker": "ACNB",
+      "company": "ACNB Corp.",
+      "industry": "Commercial Banking",
+      "ric": "ACNB.O"
+    },
+    {
+      "ticker": "AUB",
+      "company": "Atlantic Union Bankshares Corp.",
+      "industry": "Commercial Banking",
+      "ric": "AUB.N"
+    },
+    {
+      "ticker": "AROW",
+      "company": "Arrow Financial Corp.",
+      "industry": "Commercial Banking",
+      "ric": "AROW.O"
+    },
+    {
+      "ticker": "ALRS",
+      "company": "Alerus Financial Corp.",
+      "industry": "Commercial Banking",
+      "ric": "ALRS.O"
+    },
+    {
+      "ticker": "IBCP",
+      "company": "Independent Bank Corp. (Michigan)",
+      "industry": "Commercial Banking",
+      "ric": "IBCP.O"
+    },
+    {
+      "ticker": "MBWM",
+      "company": "Mercantile Bank Corp.",
+      "industry": "Commercial Banking",
+      "ric": "MBWM.O"
+    },
+    {
+      "ticker": "NASB",
+      "company": "NASB Financial, Inc.",
+      "industry": "Savings Institutions",
+      "ric": "NASB.PK"
+    },
+    {
+      "ticker": "NBHC",
+      "company": "National Bank Holdings Corp.",
+      "industry": "Commercial Banking",
+      "ric": "NBHC.K"
+    },
+    {
+      "ticker": "FGBI",
+      "company": "First Guaranty Bancshares, Inc.",
+      "industry": "Commercial Banking",
+      "ric": "FGBI.O"
+    },
+    {
+      "ticker": "LFGP",
+      "company": "Ledyard Financial Group, Inc.",
+      "industry": "Commercial Banking",
+      "ric": "LFGP.PK"
+    },
+    {
+      "ticker": "HARL",
+      "company": "Harleysville Financial Corp.",
+      "industry": "Savings Institutions",
+      "ric": "HARL.PK"
+    },
+    {
+      "ticker": "ORRF",
+      "company": "Orrstown Financial Services, Inc.",
+      "industry": "Commercial Banking",
+      "ric": "ORRF.O"
+    },
+    {
+      "ticker": "CBK",
+      "company": "Commercial Bancgroup, Inc.",
+      "industry": "Banking",
+      "ric": "CBK.O"
+    },
+    {
+      "ticker": "KFFB",
+      "company": "Kentucky First Federal Bancorp",
+      "industry": "Commercial Banking",
+      "ric": "KFFB.O"
+    },
+    {
+      "ticker": "EBMT",
+      "company": "Eagle Bancorp Montana, Inc.",
+      "industry": "Commercial Banking",
+      "ric": "EBMT.O"
+    },
+    {
+      "ticker": "HIFS",
+      "company": "Hingham Institution for Savings",
+      "industry": "Savings Institutions",
+      "ric": "HIFS.O"
+    },
+    {
+      "ticker": "DIMC",
+      "company": "Dimeco, Inc.",
+      "industry": "Commercial Banking",
+      "ric": "DIMC.PK"
+    },
+    {
+      "ticker": "NWFL",
+      "company": "Norwood Financial Corp.",
+      "industry": "Commercial Banking",
+      "ric": "NWFL.O"
+    },
+    {
+      "ticker": "CPF",
+      "company": "Central Pacific Financial Corp.",
+      "industry": "Commercial Banking",
+      "ric": "CPF.N"
+    },
+    {
+      "ticker": "TSBK",
+      "company": "Timberland Bancorp, Inc. (Washington)",
+      "industry": "Savings Institutions",
+      "ric": "TSBK.O"
+    },
+    {
+      "ticker": "AVBC",
+      "company": "Avidia Bancorp, Inc.",
+      "industry": "Savings Institutions",
+      "ric": "AVBC.K"
+    },
+    {
+      "ticker": "NIDB",
+      "company": "Northeast Indiana Bancorp, Inc.",
+      "industry": "Commercial Banking",
+      "ric": "NIDB.PK"
+    },
+    {
+      "ticker": "STBA",
+      "company": "S&T Bancorp, Inc.",
+      "industry": "Commercial Banking",
+      "ric": "STBA.O"
+    },
+    {
+      "ticker": "ESQ",
+      "company": "Esquire Financial Holdings, Inc.",
+      "industry": "Commercial Banking",
+      "ric": "ESQ.O"
+    },
+    {
+      "ticker": "PFS",
+      "company": "Provident Financial Services, Inc.",
+      "industry": "Savings Institutions",
+      "ric": "PFS.N"
+    },
+    {
+      "ticker": "ASRV",
+      "company": "AmeriServ Financial, Inc.",
+      "industry": "Commercial Banking",
+      "ric": "ASRV.O"
+    },
+    {
+      "ticker": "GBCI",
+      "company": "Glacier Bancorp, Inc.",
+      "industry": "Commercial Banking",
+      "ric": "GBCI.K"
+    },
+    {
+      "ticker": "UMBF",
+      "company": "UMB Financial Corp.",
+      "industry": "Commercial Banking",
+      "ric": "UMBF.O"
+    },
+    {
+      "ticker": "CPKF",
+      "company": "Chesapeake Financial Shares, Inc. (Maryland)",
+      "industry": "Commercial Banking",
+      "ric": "CPKF.PK"
+    },
+    {
+      "ticker": "SICP",
+      "company": "Silvergate Capital Corp.",
+      "industry": "Commercial Banking",
+      "ric": "SICP.PK"
+    },
+    {
+      "ticker": "FULT",
+      "company": "Fulton Financial Corp.",
+      "industry": "Commercial Banking",
+      "ric": "FULT.O"
+    },
+    {
+      "ticker": "CNAF",
+      "company": "Commercial National Financial Corp. (Pennsylvania)",
+      "industry": "Savings Institutions",
+      "ric": "CNAF.PK"
+    },
+    {
+      "ticker": "BUSE",
+      "company": "First Busey Corp.",
+      "industry": "Commercial Banking",
+      "ric": "BUSE.O"
+    },
+    {
+      "ticker": "FMBL",
+      "company": "Farmers & Merchants Bank of Long Beach",
+      "industry": "Commercial Banking",
+      "ric": "FMBL.PK"
+    },
+    {
+      "ticker": "CATY",
+      "company": "Cathay General Bancorp",
+      "industry": "Commercial Banking",
+      "ric": "CATY.O"
+    },
+    {
+      "ticker": "CBBI",
+      "company": "CBB Bancorp, Inc.",
+      "industry": "Commercial Banking",
+      "ric": "CBBI.PK"
+    },
+    {
+      "ticker": "BANC",
+      "company": "Banc of California, Inc.",
+      "industry": "Commercial Banking",
+      "ric": "BANC.K"
+    },
+    {
+      "ticker": "HOPE",
+      "company": "Hope Bancorp, Inc.",
+      "industry": "Commercial Banking",
+      "ric": "HOPE.O"
+    },
+    {
+      "ticker": "BOTJ",
+      "company": "Bank of the James Financial Group, Inc.",
+      "industry": "Commercial Banking",
+      "ric": "BOTJ.O"
+    },
+    {
+      "ticker": "FBIZ",
+      "company": "First Business Financial Services, Inc.",
+      "industry": "Commercial Banking",
+      "ric": "FBIZ.O"
+    },
+    {
+      "ticker": "FRST",
+      "company": "Primis Financial Corp.",
+      "industry": "Commercial Banking",
+      "ric": "FRST.O"
+    },
+    {
+      "ticker": "BKU",
+      "company": "BankUnited, Inc.",
+      "industry": "Savings Institutions",
+      "ric": "BKU.N"
+    },
+    {
+      "ticker": "HBNC",
+      "company": "Horizon Bancorp, Inc. (Indiana)",
+      "industry": "Commercial Banking",
+      "ric": "HBNC.O"
+    },
+    {
+      "ticker": "HFBA",
+      "company": "HFB Financial Corp.",
+      "industry": "Commercial Banking",
+      "ric": "HFBA.PK"
+    },
+    {
+      "ticker": "OBT",
+      "company": "Orange County Bancorp, Inc.",
+      "industry": "Commercial Banking",
+      "ric": "OBT.O"
+    },
+    {
+      "ticker": "JUVF",
+      "company": "Juniata Valley Financial Corp.",
+      "industry": "Commercial Banking",
+      "ric": "JUVF.PK"
+    },
+    {
+      "ticker": "TCBS",
+      "company": "Texas Community Bancshares, Inc.",
+      "industry": "Savings Institutions",
+      "ric": "TCBS.O"
+    },
+    {
+      "ticker": "CBKM",
+      "company": "Consumers Bancorp, Inc.",
+      "industry": "Commercial Banking",
+      "ric": "CBKM.PK"
+    },
+    {
+      "ticker": "USB",
+      "company": "U.S. Bancorp",
+      "industry": "Commercial Banking",
+      "ric": "USB.N"
+    },
+    {
+      "ticker": "BLHK",
+      "company": "blueharbor bank",
+      "industry": "Commercial Banking",
+      "ric": "BLHK.PK"
+    },
+    {
+      "ticker": "FNWD",
+      "company": "Finward Bancorp",
+      "industry": "Commercial Banking",
+      "ric": "FNWD.O"
+    },
+    {
+      "ticker": "CCNB",
+      "company": "Coastal Carolina Bancshares, Inc.",
+      "industry": "Commercial Banking",
+      "ric": "CCNB.PK"
+    },
+    {
+      "ticker": "FBLA",
+      "company": "FB Bancorp, Inc.",
+      "industry": "Banking",
+      "ric": "FBLA.O"
+    },
+    {
+      "ticker": "FDSB",
+      "company": "Fifth District Bancorp, Inc.",
+      "industry": "Banking",
+      "ric": "FDSB.O"
+    },
+    {
+      "ticker": "C",
+      "company": "Citigroup, Inc.",
+      "industry": "International Banks",
+      "ric": "C.N"
+    },
+    {
+      "ticker": "LADR",
+      "company": "Ladder Capital Corp.",
+      "industry": "Mortgage Banks/Real Estate Credit",
+      "ric": "LADR.K"
+    },
+    {
+      "ticker": "MC",
+      "company": "Moelis & Co.",
+      "industry": "Investment Banking",
+      "ric": "MC.N"
+    },
+    {
+      "ticker": "PEBK",
+      "company": "Peoples Bancorp of North Carolina, Inc.",
+      "industry": "Commercial Banking",
+      "ric": "PEBK.O"
+    },
+    {
+      "ticker": "BKOR",
+      "company": "Oak Ridge Financial Services, Inc.",
+      "industry": "Commercial Banking",
+      "ric": "BKOR.PK"
+    },
+    {
+      "ticker": "FUNC",
+      "company": "First United Corp.",
+      "industry": "Commercial Banking",
+      "ric": "FUNC.O"
+    },
+    {
+      "ticker": "EFC",
+      "company": "Ellington Financial, Inc.",
+      "industry": "Mortgage Banks/Real Estate Credit",
+      "ric": "EFC.N"
+    },
+    {
+      "ticker": "CLST",
+      "company": "Catalyst Bancorp, Inc.",
+      "industry": "Commercial Banking",
+      "ric": "CLST.O"
+    },
+    {
+      "ticker": "PBHC",
+      "company": "Pathfinder Bancorp, Inc.",
+      "industry": "Savings Institutions",
+      "ric": "PBHC.O"
+    },
+    {
+      "ticker": "FOTB",
+      "company": "First Ottawa Bancshares, Inc.",
+      "industry": "Commercial Banking",
+      "ric": "FOTB.PK"
+    },
+    {
+      "ticker": "OXBC",
+      "company": "Oxford Bank Corp. (Michigan)",
+      "industry": "Commercial Banking",
+      "ric": "OXBC.PK"
+    },
+    {
+      "ticker": "MNMB",
+      "company": "Merchants & Marine Bancorp, Inc.",
+      "industry": "Commercial Banking",
+      "ric": "MNMB.PK"
+    },
+    {
+      "ticker": "WAL",
+      "company": "Western Alliance Bancorp.",
+      "industry": "Commercial Banking",
+      "ric": "WAL.N"
+    },
+    {
+      "ticker": "PNC",
+      "company": "The PNC Financial Services Group, Inc.",
+      "industry": "Commercial Banking",
+      "ric": "PNC.N"
+    },
+    {
+      "ticker": "SSBP",
+      "company": "SSB Bancorp, Inc.",
+      "industry": "Savings Institutions",
+      "ric": "SSBP.PK"
+    },
+    {
+      "ticker": "BBT",
+      "company": "Beacon Financial Corp",
+      "industry": "Regional Banks",
+      "ric": "BBT.N"
+    },
+    {
+      "ticker": "UWMC",
+      "company": "UWM Holdings Corp.",
+      "industry": "Mortgage Banks/Real Estate Credit",
+      "ric": "UWMC.K"
+    },
+    {
+      "ticker": "FNWB",
+      "company": "First Northwest Bancorp (Washington)",
+      "industry": "Commercial Banking",
+      "ric": "FNWB.O"
+    },
+    {
+      "ticker": "BSRR",
+      "company": "Sierra Bancorp",
+      "industry": "Commercial Banking",
+      "ric": "BSRR.O"
+    },
+    {
+      "ticker": "RVRF",
+      "company": "River Financial Corp.",
+      "industry": "Commercial Banking",
+      "ric": "RVRF.PK"
+    },
+    {
+      "ticker": "BPRN",
+      "company": "Princeton Bancorp, Inc.",
+      "industry": "Commercial Banking",
+      "ric": "BPRN.O"
+    },
+    {
+      "ticker": "QNBC",
+      "company": "QNB Corp.",
+      "industry": "Commercial Banking",
+      "ric": "QNBC.PK"
+    },
+    {
+      "ticker": "FCNCA",
+      "company": "First Citizens BancShares, Inc. (North Carolina)",
+      "industry": "Commercial Banking",
+      "ric": "FCNCA.O"
+    },
+    {
+      "ticker": "JMSB",
+      "company": "John Marshall Bancorp, Inc.",
+      "industry": "Commercial Banking",
+      "ric": "JMSB.O"
+    },
+    {
+      "ticker": "RMBI",
+      "company": "Richmond Mutual Bancorporation, Inc.",
+      "industry": "Commercial Banking",
+      "ric": "RMBI.O"
+    },
+    {
+      "ticker": "PROV",
+      "company": "Provident Financial Holdings, Inc.",
+      "industry": "Savings Institutions",
+      "ric": "PROV.O"
+    },
+    {
+      "ticker": "INDB",
+      "company": "Independent Bank Corp. (Massachusetts)",
+      "industry": "Commercial Banking",
+      "ric": "INDB.O"
+    },
+    {
+      "ticker": "CNBP",
+      "company": "Cornerstone Bancorp Inc.",
+      "industry": "Commercial Banking",
+      "ric": "CNBP.PK"
+    },
+    {
+      "ticker": "SNFCA",
+      "company": "Security National Financial Corp.",
+      "industry": "Mortgage Banks/Real Estate Credit",
+      "ric": "SNFCA.O"
+    },
+    {
+      "ticker": "ZION",
+      "company": "Zions Bancorporation NA",
+      "industry": "Commercial Banking",
+      "ric": "ZION.O"
+    },
+    {
+      "ticker": "EXSR",
+      "company": "Exchange Bank (Santa Rosa, California)",
+      "industry": "Commercial Banking",
+      "ric": "EXSR.PK"
+    },
+    {
+      "ticker": "BCTF",
+      "company": "Bancorp 34, Inc.",
+      "industry": "Savings Institutions",
+      "ric": "BCTF.PK"
+    },
+    {
+      "ticker": "PKBK",
+      "company": "Parke Bancorp, Inc.",
+      "industry": "Commercial Banking",
+      "ric": "PKBK.O"
+    },
+    {
+      "ticker": "CASH",
+      "company": "Pathward Financial, Inc.",
+      "industry": "Savings Institutions",
+      "ric": "CASH.O"
+    },
+    {
+      "ticker": "UVSP",
+      "company": "Univest Financial Corp.",
+      "industry": "Commercial Banking",
+      "ric": "UVSP.O"
+    },
+    {
+      "ticker": "QNTO",
+      "company": "Quaint Oak Bancorp, Inc.",
+      "industry": "Commercial Banking",
+      "ric": "QNTO.PK"
+    },
+    {
+      "ticker": "COFS",
+      "company": "ChoiceOne Financial Services, Inc.",
+      "industry": "Commercial Banking",
+      "ric": "COFS.O"
+    },
+    {
+      "ticker": "WTBFA",
+      "company": "W.T.B. Financial Corp.",
+      "industry": "Commercial Banking",
+      "ric": "WTBFA.PK"
+    },
+    {
+      "ticker": "GSBC",
+      "company": "Great Southern Bancorp, Inc. (Missouri)",
+      "industry": "Commercial Banking",
+      "ric": "GSBC.O"
+    },
+    {
+      "ticker": "BAFN",
+      "company": "BayFirst Financial Corp.",
+      "industry": "Commercial Banking",
+      "ric": "BAFN.O"
+    },
+    {
+      "ticker": "WBS",
+      "company": "Webster Financial Corp.",
+      "industry": "Commercial Banking",
+      "ric": "WBS.N"
+    },
+    {
+      "ticker": "PNBI",
+      "company": "Pioneer Bankshares, Inc. (Virginia)",
+      "industry": "Commercial Banking",
+      "ric": "PNBI.PK"
+    },
+    {
+      "ticker": "STBI",
+      "company": "Sturgis Bancorp, Inc.",
+      "industry": "Savings Institutions",
+      "ric": "STBI.PK"
+    },
+    {
+      "ticker": "MVLY",
+      "company": "Mission Valley Bancorp (Sun Valley, California)",
+      "industry": "Commercial Banking",
+      "ric": "MVLY.PK"
+    },
+    {
+      "ticker": "CBWA",
+      "company": "Commencement Bancorp, Inc.",
+      "industry": "Commercial Banking",
+      "ric": "CBWA.PK"
+    },
+    {
+      "ticker": "BSBK",
+      "company": "Bogota Financial Corp.",
+      "industry": "Savings Institutions",
+      "ric": "BSBK.O"
+    },
+    {
+      "ticker": "CFFI",
+      "company": "C&F Financial Corp.",
+      "industry": "Banking",
+      "ric": "CFFI.O"
+    },
+    {
+      "ticker": "RVSB",
+      "company": "Riverview Bancorp, Inc.",
+      "industry": "Savings Institutions",
+      "ric": "RVSB.O"
+    },
+    {
+      "ticker": "BCML",
+      "company": "BayCom Corp.",
+      "industry": "Commercial Banking",
+      "ric": "BCML.O"
+    },
+    {
+      "ticker": "FISI",
+      "company": "Financial Institutions, Inc.",
+      "industry": "Commercial Banking",
+      "ric": "FISI.O"
+    },
+    {
+      "ticker": "NSTS",
+      "company": "NSTS Bancorp, Inc.",
+      "industry": "Commercial Banking",
+      "ric": "NSTS.O"
+    },
+    {
+      "ticker": "WBBW",
+      "company": "Westbury Bancorp, Inc.",
+      "industry": "Commercial Banking",
+      "ric": "WBBW.PK"
+    },
+    {
+      "ticker": "WTBA",
+      "company": "West Bancorporation, Inc.",
+      "industry": "Commercial Banking",
+      "ric": "WTBA.O"
+    },
+    {
+      "ticker": "LSFG",
+      "company": "LifeStore Financial Group, Inc.",
+      "industry": "Savings Institutions",
+      "ric": "LSFG.PK"
+    },
+    {
+      "ticker": "MSWV",
+      "company": "Main Street Financial Services Corp.",
+      "industry": "Banking",
+      "ric": "MSWV.PK"
+    },
+    {
+      "ticker": "EQBK",
+      "company": "Equity Bancshares, Inc.",
+      "industry": "Commercial Banking",
+      "ric": "EQBK.K"
+    },
+    {
+      "ticker": "LOB",
+      "company": "Live Oak Bancshares, Inc.",
+      "industry": "Commercial Banking",
+      "ric": "LOB.N"
+    },
+    {
+      "ticker": "WSBK",
+      "company": "Winchester Bancorp, Inc.",
+      "industry": "Commercial Banking",
+      "ric": "WSBK.O"
+    },
+    {
+      "ticker": "FGFH",
+      "company": "Foresight Financial Group, Inc.",
+      "industry": "Commercial Banking",
+      "ric": "FGFH.PK"
+    },
+    {
+      "ticker": "NFBK",
+      "company": "Northfield Bancorp, Inc. (New Jersey)",
+      "industry": "Savings Institutions",
+      "ric": "NFBK.O"
+    },
+    {
+      "ticker": "PPLL",
+      "company": "Peoples Ltd.",
+      "industry": "Commercial Banking",
+      "ric": "PPLL.PK"
+    },
+    {
+      "ticker": "RVCB",
+      "company": "River Valley Community Bancorp",
+      "industry": "Commercial Banking",
+      "ric": "RVCB.PK"
+    }
+  ],
+  "insurance": [
+    {
+      "ticker": "BBTT",
+      "company": "Btab Ecommerce Group, Inc.",
+      "industry": "Full-line Insurance",
+      "ric": "BBTT.PK"
+    },
+    {
+      "ticker": "AAME",
+      "company": "Atlantic American Corp.",
+      "industry": "Life Insurance",
+      "ric": "AAME.O"
+    },
+    {
+      "ticker": "CIA",
+      "company": "Citizens, Inc. (Austin, Texas)",
+      "industry": "Life Insurance",
+      "ric": "CIA.N"
+    },
+    {
+      "ticker": "SAFT",
+      "company": "Safety Insurance Group, Inc.",
+      "industry": "Non-life Insurance",
+      "ric": "SAFT.O"
+    },
+    {
+      "ticker": "SIGI",
+      "company": "Selective Insurance Group, Inc.",
+      "industry": "Non-life Insurance",
+      "ric": "SIGI.O"
+    },
+    {
+      "ticker": "UFCS",
+      "company": "United Fire Group, Inc.",
+      "industry": "Title Insurance",
+      "ric": "UFCS.O"
+    },
+    {
+      "ticker": "BHF",
+      "company": "Brighthouse Financial, Inc.",
+      "industry": "Life Insurance",
+      "ric": "BHF.O"
+    },
+    {
+      "ticker": "UNM",
+      "company": "Unum Group",
+      "industry": "Private Unemployment/Disability Insurance",
+      "ric": "UNM.N"
+    },
+    {
+      "ticker": "RGA",
+      "company": "Reinsurance Group of America, Inc.",
+      "industry": "Reinsurance",
+      "ric": "RGA.N"
+    },
+    {
+      "ticker": "CNA",
+      "company": "CNA Financial Corp.",
+      "industry": "Full-line Insurance",
+      "ric": "CNA.N"
+    },
+    {
+      "ticker": "GOCO",
+      "company": "GoHealth, Inc.",
+      "industry": "Insurance Brokering",
+      "ric": "GOCO.O"
+    },
+    {
+      "ticker": "ORI",
+      "company": "Old Republic International Corp.",
+      "industry": "Non-life Insurance",
+      "ric": "ORI.N"
+    },
+    {
+      "ticker": "KMPR",
+      "company": "Kemper Corp.",
+      "industry": "Full-line Insurance",
+      "ric": "KMPR.K"
+    },
+    {
+      "ticker": "ROOT",
+      "company": "Root, Inc.",
+      "industry": "Non-life Insurance",
+      "ric": "ROOT.O"
+    },
+    {
+      "ticker": "PFG",
+      "company": "Principal Financial Group, Inc.",
+      "industry": "Life Insurance",
+      "ric": "PFG.O"
+    },
+    {
+      "ticker": "FG",
+      "company": "F&G Annuities & Life, Inc.",
+      "industry": "Life Insurance",
+      "ric": "FG.N"
+    },
+    {
+      "ticker": "PRI",
+      "company": "Primerica, Inc.",
+      "industry": "Life Insurance",
+      "ric": "PRI.N"
+    },
+    {
+      "ticker": "NMIH",
+      "company": "NMI Holdings, Inc.",
+      "industry": "Mortgage Insurance",
+      "ric": "NMIH.O"
+    },
+    {
+      "ticker": "ACMTA",
+      "company": "ACMAT Corp.",
+      "industry": "Professional Indemnity Insurance",
+      "ric": "ACMTA.PK"
+    },
+    {
+      "ticker": "HIG",
+      "company": "The Hartford Insurance Group, Inc.",
+      "industry": "Non-life Insurance",
+      "ric": "HIG.N"
+    },
+    {
+      "ticker": "STC",
+      "company": "Stewart Information Services Corp.",
+      "industry": "Title Insurance",
+      "ric": "STC.N"
+    },
+    {
+      "ticker": "KCLI",
+      "company": "Kansas City Life Insurance Co.",
+      "industry": "Life Insurance",
+      "ric": "KCLI.PK"
+    },
+    {
+      "ticker": "GL",
+      "company": "Globe Life, Inc.",
+      "industry": "Life Insurance",
+      "ric": "GL.N"
+    },
+    {
+      "ticker": "MTG",
+      "company": "MGIC Investment Corp.",
+      "industry": "Mortgage Insurance",
+      "ric": "MTG.N"
+    },
+    {
+      "ticker": "OSG",
+      "company": "Octave Specialty Group, Inc.",
+      "industry": "Non-life Insurance",
+      "ric": "OSG.N"
+    },
+    {
+      "ticker": "MET",
+      "company": "MetLife, Inc.",
+      "industry": "Life Insurance",
+      "ric": "MET.N"
+    },
+    {
+      "ticker": "LMND",
+      "company": "Lemonade, Inc.",
+      "industry": "Non-life Insurance",
+      "ric": "LMND.K"
+    },
+    {
+      "ticker": "PRU",
+      "company": "Prudential Financial, Inc.",
+      "industry": "Life Insurance",
+      "ric": "PRU.N"
+    },
+    {
+      "ticker": "ALL",
+      "company": "The Allstate Corp.",
+      "industry": "Property/Casualty Insurance",
+      "ric": "ALL.N"
+    },
+    {
+      "ticker": "SLQT",
+      "company": "SelectQuote, Inc.",
+      "industry": "Insurance Brokering",
+      "ric": "SLQT.K"
+    },
+    {
+      "ticker": "SUND",
+      "company": "Sundance Strategies, Inc.",
+      "industry": "Life Insurance",
+      "ric": "SUND.PK"
+    },
+    {
+      "ticker": "FAF",
+      "company": "First American Financial Corp.",
+      "industry": "Title Insurance",
+      "ric": "FAF.N"
+    },
+    {
+      "ticker": "NP",
+      "company": "Neptune Insurance Holdings, Inc.",
+      "industry": "Catastrophe Insurance",
+      "ric": "NP.N"
+    },
+    {
+      "ticker": "UTGN",
+      "company": "UTG, Inc.",
+      "industry": "Life Insurance",
+      "ric": "UTGN.PK"
+    },
+    {
+      "ticker": "XZO",
+      "company": "Exzeo Group Inc",
+      "industry": "Insurance Technology",
+      "ric": "XZO.N"
+    },
+    {
+      "ticker": "CLOV",
+      "company": "Clover Health Investments Corp.",
+      "industry": "Government Sponsored Health Insurance",
+      "ric": "CLOV.O"
+    }
+  ],
+  "reits": [
+    {
+      "ticker": "SHO",
+      "company": "Sunstone Hotel Investors, Inc.",
+      "industry": "Hospitality REITs",
+      "ric": "SHO.N"
+    },
+    {
+      "ticker": "FRMI",
+      "company": "Fermi, Inc.",
+      "industry": "Specialty REITs",
+      "ric": "FRMI.O"
+    },
+    {
+      "ticker": "TRNO",
+      "company": "Terreno Realty Corp.",
+      "industry": "Industrial/Office REITs",
+      "ric": "TRNO.K"
+    },
+    {
+      "ticker": "AGNC",
+      "company": "AGNC Investment Corp.",
+      "industry": "Mortgage REITs",
+      "ric": "AGNC.O"
+    },
+    {
+      "ticker": "DRH",
+      "company": "DiamondRock Hospitality Co.",
+      "industry": "Hospitality REITs",
+      "ric": "DRH.O"
+    },
+    {
+      "ticker": "AMT",
+      "company": "American Tower Corp.",
+      "industry": "Specialty REITs",
+      "ric": "AMT.N"
+    },
+    {
+      "ticker": "SACH",
+      "company": "Sachem Capital Corp.",
+      "industry": "Mortgage REITs",
+      "ric": "SACH.K"
+    },
+    {
+      "ticker": "CBL",
+      "company": "CBL & Associates Properties, Inc.",
+      "industry": "Retail REITs",
+      "ric": "CBL.N"
+    },
+    {
+      "ticker": "EQR",
+      "company": "Equity Residential",
+      "industry": "Residential REITs",
+      "ric": "EQR.N"
+    },
+    {
+      "ticker": "ELS",
+      "company": "Equity LifeStyle Properties, Inc.",
+      "industry": "Residential REITs",
+      "ric": "ELS.N"
+    },
+    {
+      "ticker": "HHDS",
+      "company": "Highlands REIT, Inc.",
+      "industry": "Diversified REITs",
+      "ric": "HHDS.PK"
+    },
+    {
+      "ticker": "VTR",
+      "company": "Ventas, Inc.",
+      "industry": "Healthcare REITs",
+      "ric": "VTR.N"
+    },
+    {
+      "ticker": "CDP",
+      "company": "COPT Defense Properties",
+      "industry": "Industrial/Office REITs",
+      "ric": "CDP.N"
+    },
+    {
+      "ticker": "PCOK",
+      "company": "Pacific Oak Strategic Opportunity REIT, Inc.",
+      "industry": "Industrial/Office REITs",
+      "ric": "PCOK.PK"
+    },
+    {
+      "ticker": "NREF",
+      "company": "NexPoint Real Estate Finance, Inc.",
+      "industry": "Mortgage REITs",
+      "ric": "NREF.K"
+    },
+    {
+      "ticker": "NTST",
+      "company": "NetSTREIT Corp.",
+      "industry": "Retail REITs",
+      "ric": "NTST.K"
+    },
+    {
+      "ticker": "AIV",
+      "company": "Apartment Investment & Management Co.",
+      "industry": "Residential REITs",
+      "ric": "AIV.N"
+    },
+    {
+      "ticker": "FPI",
+      "company": "Farmland Partners, Inc.",
+      "industry": "Specialty REITs",
+      "ric": "FPI.N"
+    },
+    {
+      "ticker": "DOC",
+      "company": "Healthpeak Properties, Inc.",
+      "industry": "Healthcare REITs",
+      "ric": "DOC.N"
+    },
+    {
+      "ticker": "UMH",
+      "company": "UMH Properties, Inc.",
+      "industry": "Residential REITs",
+      "ric": "UMH.N"
+    },
+    {
+      "ticker": "MAA",
+      "company": "Mid-America Apartment Communities, Inc.",
+      "industry": "Residential REITs",
+      "ric": "MAA.N"
+    },
+    {
+      "ticker": "BRT",
+      "company": "BRT Apartments Corp.",
+      "industry": "Mortgage REITs",
+      "ric": "BRT.N"
+    },
+    {
+      "ticker": "CCI",
+      "company": "Crown Castle, Inc.",
+      "industry": "Specialty REITs",
+      "ric": "CCI.N"
+    },
+    {
+      "ticker": "WSR",
+      "company": "Whitestone REIT",
+      "industry": "Diversified REITs",
+      "ric": "WSR.N"
+    },
+    {
+      "ticker": "OHI",
+      "company": "Omega Healthcare Investors, Inc.",
+      "industry": "Healthcare REITs",
+      "ric": "OHI.N"
+    },
+    {
+      "ticker": "SMA",
+      "company": "Smartstop Self Storage REIT Inc.",
+      "industry": "Industrial/Office REITs",
+      "ric": "SMA.N"
+    },
+    {
+      "ticker": "AMH",
+      "company": "American Homes 4 Rent",
+      "industry": "Residential REITs",
+      "ric": "AMH.N"
+    },
+    {
+      "ticker": "CUBE",
+      "company": "CubeSmart",
+      "industry": "Specialty REITs",
+      "ric": "CUBE.K"
+    },
+    {
+      "ticker": "NHI",
+      "company": "National Health Investors, Inc.",
+      "industry": "Healthcare REITs",
+      "ric": "NHI.N"
+    },
+    {
+      "ticker": "NLY",
+      "company": "Annaly Capital Management, Inc.",
+      "industry": "Mortgage REITs",
+      "ric": "NLY.N"
+    },
+    {
+      "ticker": "CURB",
+      "company": "Curbline Properties Corp.",
+      "industry": "Retail REITs",
+      "ric": "CURB.K"
+    },
+    {
+      "ticker": "WPC",
+      "company": "W.P. Carey, Inc.",
+      "industry": "Industrial/Office REITs",
+      "ric": "WPC.N"
+    },
+    {
+      "ticker": "SRG",
+      "company": "Seritage Growth Properties",
+      "industry": "Retail REITs",
+      "ric": "SRG.N"
+    },
+    {
+      "ticker": "ARI",
+      "company": "Apollo Commercial Real Estate Finance, Inc.",
+      "industry": "Mortgage REITs",
+      "ric": "ARI.N"
+    },
+    {
+      "ticker": "SLG",
+      "company": "SL Green Realty Corp.",
+      "industry": "Industrial/Office REITs",
+      "ric": "SLG.N"
+    },
+    {
+      "ticker": "UE",
+      "company": "Urban Edge Properties",
+      "industry": "Retail REITs",
+      "ric": "UE.N"
+    },
+    {
+      "ticker": "RC",
+      "company": "Ready Capital Corp.",
+      "industry": "Mortgage REITs",
+      "ric": "RC.N"
+    },
+    {
+      "ticker": "NNN",
+      "company": "NNN REIT, Inc.",
+      "industry": "Retail REITs",
+      "ric": "NNN.N"
+    },
+    {
+      "ticker": "ONL",
+      "company": "Orion Properties, Inc.",
+      "industry": "Industrial/Office REITs",
+      "ric": "ONL.N"
+    },
+    {
+      "ticker": "MAC",
+      "company": "Macerich Co.",
+      "industry": "Retail REITs",
+      "ric": "MAC.N"
+    },
+    {
+      "ticker": "GYRO",
+      "company": "Gyrodyne LLC",
+      "industry": "Industrial/Office REITs",
+      "ric": "GYRO.O"
+    },
+    {
+      "ticker": "TWO",
+      "company": "Two Harbors Investment Corp.",
+      "industry": "Mortgage REITs",
+      "ric": "TWO.N"
+    },
+    {
+      "ticker": "SBRA",
+      "company": "Sabra Health Care REIT, Inc.",
+      "industry": "Healthcare REITs",
+      "ric": "SBRA.O"
+    },
+    {
+      "ticker": "ARR",
+      "company": "ARMOUR Residential REIT, Inc.",
+      "industry": "Mortgage REITs",
+      "ric": "ARR.N"
+    },
+    {
+      "ticker": "FSP",
+      "company": "Franklin Street Properties Corp.",
+      "industry": "Industrial/Office REITs",
+      "ric": "FSP.N"
+    },
+    {
+      "ticker": "DEA",
+      "company": "Easterly Government Properties, Inc.",
+      "industry": "Industrial/Office REITs",
+      "ric": "DEA.N"
+    },
+    {
+      "ticker": "CTO",
+      "company": "CTO Realty Growth, Inc.",
+      "industry": "Industrial/Office REITs",
+      "ric": "CTO.N"
+    }
+  ],
+  "other_financial": [
+    {
+      "ticker": "SEQP",
+      "company": "Santana Equestrian Private Financial  Llc",
+      "industry": "Investment Advice/Research Services",
+      "ric": "SEQP.PK"
+    },
+    {
+      "ticker": "DXYZ",
+      "company": "Destiny Tech100 Inc",
+      "industry": "Investment Advice/Research Services",
+      "ric": "DXYZ.K"
+    },
+    {
+      "ticker": "MPV",
+      "company": "Barings Participation Investors",
+      "industry": "Investment Trusts",
+      "ric": "MPV.N"
+    },
+    {
+      "ticker": "OCCI",
+      "company": "OFS Credit Co., Inc.",
+      "industry": "Investment Trusts",
+      "ric": "OCCI.O"
+    },
+    {
+      "ticker": "NXP",
+      "company": "Nuveen Select Tax-Free Income Portfolio",
+      "industry": "Investment Trusts",
+      "ric": "NXP.N"
+    },
+    {
+      "ticker": "OFS",
+      "company": "OFS Capital Corp.",
+      "industry": "Business Development Companies/Venture Capital Trusts",
+      "ric": "OFS.O"
+    },
+    {
+      "ticker": "WHG",
+      "company": "Westwood Holdings Group, Inc.",
+      "industry": "Investment Advice/Research Services",
+      "ric": "WHG.N"
+    },
+    {
+      "ticker": "BANX",
+      "company": "Arrowmark Financial Corp.",
+      "industry": "Investment Trusts",
+      "ric": "BANX.O"
+    },
+    {
+      "ticker": "HRZN",
+      "company": "Horizon Technology Finance Corp.",
+      "industry": "Business Development Companies/Venture Capital Trusts",
+      "ric": "HRZN.O"
+    },
+    {
+      "ticker": "GAMI",
+      "company": "GAMCO Investors, Inc.",
+      "industry": "Investment Advice/Research Services",
+      "ric": "GAMI.PK"
+    },
+    {
+      "ticker": "ACGP",
+      "company": "Associated Capital Group, Inc.",
+      "industry": "Investment Advice/Research Services",
+      "ric": "ACGP.PK"
+    },
+    {
+      "ticker": "ECC",
+      "company": "Eagle Point Credit Co., Inc.",
+      "industry": "Investment Trusts",
+      "ric": "ECC.N"
+    },
+    {
+      "ticker": "OXLC",
+      "company": "Oxford Lane Capital Corp.",
+      "industry": "Investment Trusts",
+      "ric": "OXLC.O"
+    },
+    {
+      "ticker": "TIPT",
+      "company": "Tiptree, Inc.",
+      "industry": "Financial Investment Services",
+      "ric": "TIPT.O"
+    },
+    {
+      "ticker": "EIC",
+      "company": "Eagle Point Income Co., Inc.",
+      "industry": "Investment Trusts",
+      "ric": "EIC.N"
+    },
+    {
+      "ticker": "SLVS",
+      "company": "Silver Star Properties REIT, Inc.",
+      "industry": "Real Estate Investment Trusts",
+      "ric": "SLVS.PK"
+    },
+    {
+      "ticker": "MAIN",
+      "company": "Main Street Capital Corp",
+      "industry": "Business Development Companies/Venture Capital Trusts",
+      "ric": "MAIN.K"
+    },
+    {
+      "ticker": "SCM",
+      "company": "Stellus Capital Investment Corp.",
+      "industry": "Business Development Companies/Venture Capital Trusts",
+      "ric": "SCM.N"
+    },
+    {
+      "ticker": "GAIN",
+      "company": "Gladstone Investment Corp.",
+      "industry": "Business Development Companies/Venture Capital Trusts",
+      "ric": "GAIN.O"
+    },
+    {
+      "ticker": "GLAD",
+      "company": "Gladstone Capital Corp.",
+      "industry": "Investment Trusts",
+      "ric": "GLAD.O"
+    },
+    {
+      "ticker": "PFLT",
+      "company": "PennantPark Floating Rate Capital Ltd.",
+      "industry": "Investment Trusts",
+      "ric": "PFLT.K"
+    },
+    {
+      "ticker": "SELF",
+      "company": "Global Self Storage, Inc.",
+      "industry": "Investment Trusts",
+      "ric": "SELF.O"
+    },
+    {
+      "ticker": "AMP",
+      "company": "Ameriprise Financial, Inc.",
+      "industry": "Investment Advice/Research Services",
+      "ric": "AMP.N"
+    },
+    {
+      "ticker": "BK",
+      "company": "The Bank of New York Mellon Corp.",
+      "industry": "Investment Advice/Research Services",
+      "ric": "BK.N"
+    },
+    {
+      "ticker": "CET",
+      "company": "Central Securities Corp.",
+      "industry": "Investment Trusts",
+      "ric": "CET.N"
+    },
+    {
+      "ticker": "EVR",
+      "company": "Evercore, Inc.",
+      "industry": "Investment Advice/Research Services",
+      "ric": "EVR.N"
+    },
+    {
+      "ticker": "FRBP",
+      "company": "Franklin BSP Capital Corp.",
+      "industry": "Business Development Companies/Venture Capital Trusts",
+      "ric": "FRBP.PK"
+    },
+    {
+      "ticker": "GAM",
+      "company": "General American Investors Co., Inc.",
+      "industry": "Investment Trusts",
+      "ric": "GAM.N"
+    },
+    {
+      "ticker": "SAR",
+      "company": "Saratoga Investment Corp.",
+      "industry": "Business Development Companies/Venture Capital Trusts",
+      "ric": "SAR.N"
+    },
+    {
+      "ticker": "ETER",
+      "company": "Enterra Corp.",
+      "industry": "Financial Investment Services",
+      "ric": "ETER.PK"
+    },
+    {
+      "ticker": "PJT",
+      "company": "PJT Partners, Inc.",
+      "industry": "Investment Advice/Research Services",
+      "ric": "PJT.N"
+    },
+    {
+      "ticker": "PSEC",
+      "company": "Prospect Capital Corp.",
+      "industry": "Business Development Companies/Venture Capital Trusts",
+      "ric": "PSEC.O"
+    },
+    {
+      "ticker": "HKHC",
+      "company": "Horizon Kinetics Holding Corp.",
+      "industry": "Investment Advice/Research Services",
+      "ric": "HKHC.PK"
+    },
+    {
+      "ticker": "TYG",
+      "company": "Tortoise Energy Infrastructure Corp.",
+      "industry": "Investment Trusts",
+      "ric": "TYG.N"
+    },
+    {
+      "ticker": "WLTH",
+      "company": "Wealthfront Corp.",
+      "industry": "Investment Advice/Research Services",
+      "ric": "WLTH.O"
+    }
+  ]
+}

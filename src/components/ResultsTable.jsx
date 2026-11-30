@@ -265,6 +265,9 @@ export default function ResultsTable({ rows, displayColumns, scoredRows, filters
             ))}
             {isScored && <col style={{ width: '120px' }} />}
             {isScored && modelData && <col style={{ width: '80px' }} />}
+            {isScored && modelData && <col style={{ width: '90px' }} />}
+            {isScored && modelData && <col style={{ width: '80px' }} />}
+            {isScored && modelData && <col style={{ width: '80px' }} />}
             {colsAfter.map((col) => <col key={col} />)}
           </colgroup>
           <thead>
@@ -288,6 +291,21 @@ export default function ResultsTable({ rows, displayColumns, scoredRows, filters
               {isScored && modelData && (
                 <th className="forecast-col th-sortable" onClick={() => handleColClick('forecast')}>
                   Forecast<SortArrow col="forecast" />
+                </th>
+              )}
+              {isScored && modelData && (
+                <th className="vs-expected-col th-sortable" onClick={() => handleColClick('_vsExpected')}>
+                  vs. Expected<SortArrow col="_vsExpected" />
+                </th>
+              )}
+              {isScored && modelData && (
+                <th className="trend-col th-sortable" onClick={() => handleColClick('_trend')}>
+                  Trend<SortArrow col="_trend" />
+                </th>
+              )}
+              {isScored && modelData && (
+                <th className="accel-col th-sortable" onClick={() => handleColClick('_accel')}>
+                  Accel.<SortArrow col="_accel" />
                 </th>
               )}
               {colsAfter.map((col) => {
@@ -349,6 +367,50 @@ export default function ResultsTable({ rows, displayColumns, scoredRows, filters
                       )}
                     </td>
                   )}
+                  {isScored && modelData && (() => {
+                    const entry = modelData.companiesByTicker?.[row.Ticker]
+                    const mve = entry?.model_vs_expected
+                    const slope = entry?.prob_slope
+                    const accel = entry?.prob_acceleration
+
+                    let mveText = '—'
+                    let mveColor
+                    if (mve != null) {
+                      const pct = (mve * 100).toFixed(1)
+                      mveText = mve >= 0 ? `+${pct}%` : `${pct}%`
+                      if (mve > 0.05) mveColor = '#DC2626'
+                      else if (mve > 0.02) mveColor = '#B45309'
+                      else if (mve < -0.02) mveColor = '#15803D'
+                    }
+
+                    let trendText = '—'
+                    let trendColor
+                    if (slope != null) {
+                      const pct = (slope * 100).toFixed(1)
+                      trendText = slope >= 0 ? `+${pct}%/qtr` : `${pct}%/qtr`
+                      if (Math.abs(slope) < 0.005) trendColor = '#6B7280'
+                      else if (slope > 0) trendColor = '#B45309'
+                      else trendColor = '#15803D'
+                    }
+
+                    let accelText = '—'
+                    let accelColor
+                    if (accel != null) {
+                      const pct = (accel * 100).toFixed(1)
+                      accelText = accel >= 0 ? `+${pct}%/qtr²` : `${pct}%/qtr²`
+                      if (Math.abs(accel) < 0.002) accelColor = '#6B7280'
+                      else if (accel > 0) accelColor = '#B45309'
+                      else accelColor = '#15803D'
+                    }
+
+                    return (
+                      <>
+                        <td className="vs-expected-col" style={{ color: mveColor, fontWeight: mveColor ? 600 : undefined }}>{mveText}</td>
+                        <td className="trend-col" style={{ color: trendColor, fontWeight: trendColor && trendColor !== '#6B7280' ? 600 : undefined }}>{trendText}</td>
+                        <td className="accel-col" style={{ color: accelColor, fontWeight: accelColor && accelColor !== '#6B7280' ? 600 : undefined }}>{accelText}</td>
+                      </>
+                    )
+                  })()}
                   {colsAfter.map((col) => {
                     const debtStyle = (col === 'Debt to EBITDA' || col === 'Debt/EBITDA') ? { color: formatDebtEbitda(row[col], row).color, fontWeight: formatDebtEbitda(row[col], row).color ? 600 : undefined } : undefined
                     return (

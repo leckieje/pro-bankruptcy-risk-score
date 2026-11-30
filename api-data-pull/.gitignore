@@ -1,0 +1,14 @@
+# Environment
+.env
+
+# Pipeline outputs
+output/*.csv
+!output/.gitkeep
+
+# Cache
+cache/
+!cache/.gitkeep
+
+# Python
+__pycache__/
+*.pyc

@@ -15,3 +15,14 @@ get-data/output/*.csv
 get-data/output/*.txt
 get-data/input/*.csv
 get-data/company-sectors/*.csv
+
+# Automated pipeline state (local, not committed)
+api-data-pull/cache/universe_registry.json
+api-data-pull/output/pipeline_runs.jsonl
+src/data/model_data_previous.json
+
+# Raw vendor data, handoff bundles, local backups (not committed)
+api-data-pull/output/historical/
+handoff-deep/
+handoff-deep.zip
+src/data/model_data_backup.json

@@ -1,0 +1,259 @@
+instrument,ticker,company,industry,sector,probability,forecast_tier
+GOCO.O,GOCO,"GoHealth, Inc.",Insurance Brokering,insurance,0.6889677549505022,Warning
+CBL.N,CBL,"CBL & Associates Properties, Inc.",Retail REITs,reit,0.5777217656565407,Warning
+EGBN.O,EGBN,"Eagle Bancorp, Inc. (Maryland)",Commercial Banking,bank,0.5236056870406652,Warning
+HRZN.O,HRZN,Horizon Technology Finance Corp.,Business Development Companies/Venture Capital Trusts,other_financial,0.5072601448019073,Warning
+TREE.O,TREE,"LendingTree, Inc.",Mortgage Banks/Real Estate Credit,bank,0.49574890994779947,Warning
+OFS.O,OFS,OFS Capital Corp.,Business Development Companies/Venture Capital Trusts,other_financial,0.4390367307542973,Warning
+INBK.O,INBK,First Internet Bancorp,Digital Banking,bank,0.4092682001382634,Warning
+AAME.O,AAME,Atlantic American Corp.,Life Insurance,insurance,0.4002133811768699,Warning
+SUND.PK,SUND,"Sundance Strategies, Inc.",Life Insurance,insurance,0.39208529877176046,Warning
+SLQT.K,SLQT,"SelectQuote, Inc.",Insurance Brokering,insurance,0.35873582741671867,Warning
+XZO.N,XZO,Exzeo Group Inc,Insurance Technology,insurance,0.3474809276746297,Warning
+FPI.N,FPI,"Farmland Partners, Inc.",Specialty REITs,reit,0.34016919015152536,Warning
+OSG.N,OSG,"Octave Specialty Group, Inc.",Non-life Insurance,insurance,0.3276321601710073,Warning
+BCBP.O,BCBP,"BCB Bancorp, Inc.",Commercial Banking,bank,0.3196901569260532,Warning
+LMND.K,LMND,"Lemonade, Inc.",Non-life Insurance,insurance,0.31637272318419196,Warning
+PBHC.O,PBHC,"Pathfinder Bancorp, Inc.",Savings Institutions,bank,0.31045367488720144,Warning
+PSEC.O,PSEC,Prospect Capital Corp.,Business Development Companies/Venture Capital Trusts,other_financial,0.30223032779013137,Warning
+WU.N,WU,The Western Union Co.,Commercial Banking,bank,0.2882710823469677,Alert
+BCCB.PK,BCCB,Beach Cities Commercial Bank,Commercial Banking,bank,0.2866983518601533,Alert
+CLOV.O,CLOV,Clover Health Investments Corp.,Government Sponsored Health Insurance,insurance,0.27570095330061484,Alert
+PFLT.K,PFLT,PennantPark Floating Rate Capital Ltd.,Investment Trusts,other_financial,0.2599636450429479,Alert
+ACMTA.PK,ACMTA,ACMAT Corp.,Professional Indemnity Insurance,insurance,0.25746298641182197,Alert
+NP.N,NP,"Neptune Insurance Holdings, Inc.",Catastrophe Insurance,insurance,0.25243573800837704,Alert
+AIV.N,AIV,Apartment Investment & Management Co.,Residential REITs,reit,0.2500628339886007,Alert
+KCLI.PK,KCLI,Kansas City Life Insurance Co.,Life Insurance,insurance,0.24276465351201063,Alert
+UTGN.PK,UTGN,"UTG, Inc.",Life Insurance,insurance,0.2423933106146235,Alert
+FRST.O,FRST,Primis Financial Corp.,Commercial Banking,bank,0.23664733648653125,Alert
+BAFN.O,BAFN,BayFirst Financial Corp.,Commercial Banking,bank,0.23577064011250642,Alert
+CIA.N,CIA,"Citizens, Inc. (Austin, Texas)",Life Insurance,insurance,0.23331933710539504,Alert
+HKHC.PK,HKHC,Horizon Kinetics Holding Corp.,Investment Advice/Research Services,other_financial,0.22829837559318875,Alert
+BBTT.PK,BBTT,"Btab Ecommerce Group, Inc.",Full-line Insurance,insurance,0.2200791250096308,Alert
+FRMI.O,FRMI,"Fermi, Inc.",Specialty REITs,reit,0.21417189564136838,Alert
+BCTF.PK,BCTF,"Bancorp 34, Inc.",Savings Institutions,bank,0.21351414630246307,Alert
+FGBI.O,FGBI,"First Guaranty Bancshares, Inc.",Commercial Banking,bank,0.18516204681886836,Alert
+ALRS.O,ALRS,Alerus Financial Corp.,Commercial Banking,bank,0.1758210395076792,Alert
+CNND.PK,CNND,Canandaigua National Corp.,Commercial Banking,bank,0.17077765707500042,Alert
+CNOB.O,CNOB,"ConnectOne Bancorp, Inc.",Commercial Banking,bank,0.16712326578643172,Alert
+LADR.K,LADR,Ladder Capital Corp.,Mortgage Banks/Real Estate Credit,bank,0.1528526230258773,Alert
+UFCS.O,UFCS,"United Fire Group, Inc.",Title Insurance,insurance,0.15128636461247233,Alert
+HBNC.O,HBNC,"Horizon Bancorp, Inc. (Indiana)",Commercial Banking,bank,0.15028425344583723,Alert
+HOPE.O,HOPE,"Hope Bancorp, Inc.",Commercial Banking,bank,0.14453241363045083,Monitor
+ROOT.O,ROOT,"Root, Inc.",Non-life Insurance,insurance,0.14196587891862783,Monitor
+ONL.N,ONL,"Orion Properties, Inc.",Industrial/Office REITs,reit,0.133463215383823,Monitor
+AVBC.K,AVBC,"Avidia Bancorp, Inc.",Savings Institutions,bank,0.12939499732468926,Monitor
+CFBK.O,CFBK,"CF Bankshares, Inc.",Regional Banks,bank,0.12654220223110182,Monitor
+SIGI.O,SIGI,"Selective Insurance Group, Inc.",Non-life Insurance,insurance,0.12377896978508225,Monitor
+MC.N,MC,Moelis & Co.,Investment Banking,bank,0.12130215386008002,Monitor
+NFBK.O,NFBK,"Northfield Bancorp, Inc. (New Jersey)",Savings Institutions,bank,0.12008694337379043,Monitor
+SRNN.PK,SRNN,"The Southern Banc Co., Inc. (Alabama)",Commercial Banking,bank,0.11819418620690725,Monitor
+PFG.O,PFG,"Principal Financial Group, Inc.",Life Insurance,insurance,0.11594496304331087,Monitor
+MAC.N,MAC,Macerich Co.,Retail REITs,reit,0.11184480755105074,Monitor
+ASRV.O,ASRV,"AmeriServ Financial, Inc.",Commercial Banking,bank,0.11010687949312503,Monitor
+SACH.K,SACH,Sachem Capital Corp.,Mortgage REITs,reit,0.10617032673264046,Monitor
+FISI.O,FISI,"Financial Institutions, Inc.",Commercial Banking,bank,0.1047993519819882,Monitor
+BKFL.PK,BKFL,Bankflorida Bancorp  Inc.,Central Banking,bank,0.10148937450001685,Monitor
+FNWB.O,FNWB,First Northwest Bancorp (Washington),Commercial Banking,bank,0.09655699187625799,Monitor
+KMPR.K,KMPR,Kemper Corp.,Full-line Insurance,insurance,0.09464208849174377,Monitor
+CCI.N,CCI,"Crown Castle, Inc.",Specialty REITs,reit,0.09452329602804382,Monitor
+BBT.N,BBT,Beacon Financial Corp,Regional Banks,bank,0.09102646872667144,Monitor
+SAR.N,SAR,Saratoga Investment Corp.,Business Development Companies/Venture Capital Trusts,other_financial,0.09070093784597195,Monitor
+ALL.N,ALL,The Allstate Corp.,Property/Casualty Insurance,insurance,0.08653020205491338,Monitor
+SRG.N,SRG,Seritage Growth Properties,Retail REITs,reit,0.08581909775637335,Monitor
+NSTS.O,NSTS,"NSTS Bancorp, Inc.",Commercial Banking,bank,0.08481766552985263,Monitor
+ALLY.K,ALLY,"Ally Financial, Inc.",Banking,bank,0.08230888904030362,Monitor
+GAIN.O,GAIN,Gladstone Investment Corp.,Business Development Companies/Venture Capital Trusts,other_financial,0.08107406863189992,Monitor
+GAMI.PK,GAMI,"GAMCO Investors, Inc.",Investment Advice/Research Services,other_financial,0.08000311760320426,Monitor
+ACGP.PK,ACGP,"Associated Capital Group, Inc.",Investment Advice/Research Services,other_financial,0.07844468999963239,Monitor
+C.N,C,"Citigroup, Inc.",International Banks,bank,0.07844393542617924,Monitor
+QNTO.PK,QNTO,"Quaint Oak Bancorp, Inc.",Commercial Banking,bank,0.07835869485883613,Monitor
+CIBH.PK,CIBH,"CIB Marine Bancshares, Inc.",Commercial Banking,bank,0.0768973929327196,Monitor
+MET.N,MET,"MetLife, Inc.",Life Insurance,insurance,0.07656035349334175,Monitor
+SMA.N,SMA,Smartstop Self Storage REIT Inc.,Industrial/Office REITs,reit,0.074744971782869,Monitor
+LBNW.PK,LBNW,Liberty Northwest Bancorp  Inc.,Commercial Banking,bank,0.07373678349863232,Monitor
+SLG.N,SLG,SL Green Realty Corp.,Industrial/Office REITs,reit,0.07253451927918131,Monitor
+BHF.O,BHF,"Brighthouse Financial, Inc.",Life Insurance,insurance,0.07123845346870883,Monitor
+SNFCA.O,SNFCA,Security National Financial Corp.,Mortgage Banks/Real Estate Credit,bank,0.0692726150637436,Monitor
+TIPT.O,TIPT,"Tiptree, Inc.",Financial Investment Services,other_financial,0.0686255945367973,Monitor
+BSBK.O,BSBK,Bogota Financial Corp.,Savings Institutions,bank,0.06812802394602527,Monitor
+SAFT.O,SAFT,"Safety Insurance Group, Inc.",Non-life Insurance,insurance,0.06749679391573037,Monitor
+WSBK.O,WSBK,"Winchester Bancorp, Inc.",Commercial Banking,bank,0.06639529810985595,Monitor
+NWFL.O,NWFL,Norwood Financial Corp.,Commercial Banking,bank,0.06574998194277386,Monitor
+GTPS.PK,GTPS,"Great American Bancorp, Inc.",Commercial Banking,bank,0.0656685076977358,Monitor
+CNA.N,CNA,CNA Financial Corp.,Full-line Insurance,insurance,0.06396507821984834,Monitor
+LOB.N,LOB,"Live Oak Bancshares, Inc.",Commercial Banking,bank,0.06375113347831296,Monitor
+WAL.N,WAL,Western Alliance Bancorp.,Commercial Banking,bank,0.06295493453627019,Monitor
+BRT.N,BRT,BRT Apartments Corp.,Mortgage REITs,reit,0.06257795252516346,Monitor
+FRBP.PK,FRBP,Franklin BSP Capital Corp.,Business Development Companies/Venture Capital Trusts,other_financial,0.062417349077593644,Monitor
+FDSB.O,FDSB,"Fifth District Bancorp, Inc.",Banking,bank,0.06185045403725116,Monitor
+BUSE.O,BUSE,First Busey Corp.,Commercial Banking,bank,0.06160620911577794,Monitor
+CPKF.PK,CPKF,"Chesapeake Financial Shares, Inc. (Maryland)",Commercial Banking,bank,0.061013691494507756,Monitor
+CURB.K,CURB,Curbline Properties Corp.,Retail REITs,reit,0.06088140856377871,Monitor
+LNKB.O,LNKB,"LINKBANCORP, Inc.",Banking,bank,0.05941277479288585,Monitor
+RC.N,RC,Ready Capital Corp.,Mortgage REITs,reit,0.058412765988823695,Monitor
+STC.N,STC,Stewart Information Services Corp.,Title Insurance,insurance,0.0576455536963978,Monitor
+FG.N,FG,"F&G Annuities & Life, Inc.",Life Insurance,insurance,0.05717713610220606,Monitor
+GLAD.O,GLAD,Gladstone Capital Corp.,Investment Trusts,other_financial,0.05631618656581983,Monitor
+SCM.N,SCM,Stellus Capital Investment Corp.,Business Development Companies/Venture Capital Trusts,other_financial,0.05562465772781192,Monitor
+FBLA.O,FBLA,"FB Bancorp, Inc.",Banking,bank,0.05429643255341933,Monitor
+UNM.N,UNM,Unum Group,Private Unemployment/Disability Insurance,insurance,0.05312173479928041,Monitor
+SELF.O,SELF,"Global Self Storage, Inc.",Investment Trusts,other_financial,0.0529970576402058,Monitor
+FSEA.O,FSEA,"First Seacoast Bancorp, Inc.",Commercial Banking,bank,0.05298003312979595,Monitor
+CTO.N,CTO,"CTO Realty Growth, Inc.",Industrial/Office REITs,reit,0.052055667589865615,Monitor
+PRU.N,PRU,"Prudential Financial, Inc.",Life Insurance,insurance,0.05131748677757102,Monitor
+MTG.N,MTG,MGIC Investment Corp.,Mortgage Insurance,insurance,0.05088903837169051,Monitor
+MAIN.K,MAIN,Main Street Capital Corp,Business Development Companies/Venture Capital Trusts,other_financial,0.04963118360843539,Monitor
+WHG.N,WHG,"Westwood Holdings Group, Inc.",Investment Advice/Research Services,other_financial,0.04793886975184493,Monitor
+CHMG.O,CHMG,Chemung Financial Corp.,Commercial Banking,bank,0.04771767246058284,Monitor
+EVR.N,EVR,"Evercore, Inc.",Investment Advice/Research Services,other_financial,0.047574079177027606,Monitor
+MNMB.PK,MNMB,"Merchants & Marine Bancorp, Inc.",Commercial Banking,bank,0.046515285507355175,Monitor
+FSP.N,FSP,Franklin Street Properties Corp.,Industrial/Office REITs,reit,0.04560796120902313,Monitor
+HIFS.O,HIFS,Hingham Institution for Savings,Savings Institutions,bank,0.04531262515066492,Monitor
+BPRN.O,BPRN,"Princeton Bancorp, Inc.",Commercial Banking,bank,0.04426029358905498,Monitor
+TCBS.O,TCBS,"Texas Community Bancshares, Inc.",Savings Institutions,bank,0.04314733143330064,Monitor
+HHDS.PK,HHDS,"Highlands REIT, Inc.",Diversified REITs,reit,0.04268600409904885,Monitor
+CFFI.O,CFFI,C&F Financial Corp.,Banking,bank,0.04245883439296276,Monitor
+HBAN.O,HBAN,"Huntington Bancshares, Inc.",Commercial Banking,bank,0.042089400782110944,Monitor
+EQBK.K,EQBK,"Equity Bancshares, Inc.",Commercial Banking,bank,0.04197332641839939,Monitor
+STBI.PK,STBI,"Sturgis Bancorp, Inc.",Savings Institutions,bank,0.04164833650648819,Monitor
+TWO.N,TWO,Two Harbors Investment Corp.,Mortgage REITs,reit,0.04162483608142095,Monitor
+CSHX.PK,CSHX,Cashmere Valley Bank,Commercial Banking,bank,0.038936196864363254,Monitor
+FRAF.O,FRAF,Franklin Financial Services Corp. (Pennsylvania),Commercial Banking,bank,0.038332195569133115,Monitor
+AGNC.O,AGNC,AGNC Investment Corp.,Mortgage REITs,reit,0.036829147096349726,Monitor
+ABBB.PK,ABBB,"Auburn Bancorp, Inc.",Commercial Banking,bank,0.03662844562208135,Monitor
+EXSR.PK,EXSR,"Exchange Bank (Santa Rosa, California)",Commercial Banking,bank,0.03621685128919357,Monitor
+NREF.K,NREF,"NexPoint Real Estate Finance, Inc.",Mortgage REITs,reit,0.03556230818192352,Monitor
+LUMB.PK,LUMB,Lumbee Guaranty Bank,Commercial Banking,bank,0.035385941177148814,Monitor
+COFS.O,COFS,"ChoiceOne Financial Services, Inc.",Commercial Banking,bank,0.0351866928251863,Monitor
+FNWD.O,FNWD,Finward Bancorp,Commercial Banking,bank,0.03392826391860898,Monitor
+FBPI.PK,FBPI,"First Bancorp of Indiana, Inc.",Commercial Banking,bank,0.03334556383924135,Monitor
+UWMC.K,UWMC,UWM Holdings Corp.,Mortgage Banks/Real Estate Credit,bank,0.03309168560992847,Monitor
+UMBF.O,UMBF,UMB Financial Corp.,Commercial Banking,bank,0.03299250320410793,Monitor
+OVBC.O,OVBC,Ohio Valley Banc Corp.,Commercial Banking,bank,0.03271432623742377,Monitor
+CAC.O,CAC,Camden National Corp. (Maine),Regional Banks,bank,0.032138750146397874,Monitor
+ZION.O,ZION,Zions Bancorporation NA,Commercial Banking,bank,0.03177488794061796,Monitor
+ACNB.O,ACNB,ACNB Corp.,Commercial Banking,bank,0.0316680235199871,Monitor
+MYFW.O,MYFW,"First Western Financial, Inc.",Private Banking/Wealth Management,bank,0.030531562820627633,Monitor
+ARR.N,ARR,"ARMOUR Residential REIT, Inc.",Mortgage REITs,reit,0.03042600843642762,Monitor
+RMBI.O,RMBI,"Richmond Mutual Bancorporation, Inc.",Commercial Banking,bank,0.02944812164172489,Monitor
+PNBI.PK,PNBI,"Pioneer Bankshares, Inc. (Virginia)",Commercial Banking,bank,0.029248204124322254,Monitor
+NIDB.PK,NIDB,"Northeast Indiana Bancorp, Inc.",Commercial Banking,bank,0.028772467089675336,Monitor
+HIG.N,HIG,"The Hartford Insurance Group, Inc.",Non-life Insurance,insurance,0.02852930022706076,Monitor
+GYRO.O,GYRO,Gyrodyne LLC,Industrial/Office REITs,reit,0.028443422976076046,Monitor
+LSFG.PK,LSFG,"LifeStore Financial Group, Inc.",Savings Institutions,bank,0.028365027027769937,Monitor
+SSBP.PK,SSBP,"SSB Bancorp, Inc.",Savings Institutions,bank,0.028287296191389512,Monitor
+ESQ.O,ESQ,"Esquire Financial Holdings, Inc.",Commercial Banking,bank,0.028150316116624986,Monitor
+HTH.N,HTH,"Hilltop Holdings, Inc.",Banking,bank,0.028040507142933532,Monitor
+BSPA.PK,BSPA,"Ballston Spa Bancorp, Inc.",Commercial Banking,bank,0.02801123174581265,Monitor
+PJT.N,PJT,"PJT Partners, Inc.",Investment Advice/Research Services,other_financial,0.02790603252277337,Monitor
+NTST.K,NTST,NetSTREIT Corp.,Retail REITs,reit,0.027028782265761348,Monitor
+ARI.N,ARI,"Apollo Commercial Real Estate Finance, Inc.",Mortgage REITs,reit,0.02699328753740917,Monitor
+BAC.N,BAC,Bank of America Corp.,International Banks,bank,0.026991408336431152,Monitor
+DEA.N,DEA,"Easterly Government Properties, Inc.",Industrial/Office REITs,reit,0.026814822594715307,Monitor
+NLY.N,NLY,"Annaly Capital Management, Inc.",Mortgage REITs,reit,0.02679388199283022,Monitor
+TFIN.O,TFIN,"Triumph Financial, Inc.",Commercial Banking,bank,0.026596507983398507,Monitor
+QNBC.PK,QNBC,QNB Corp.,Commercial Banking,bank,0.026421046947842915,Monitor
+DIMC.PK,DIMC,"Dimeco, Inc.",Commercial Banking,bank,0.02632954852572534,Monitor
+RGA.N,RGA,"Reinsurance Group of America, Inc.",Reinsurance,insurance,0.02628685463155293,Monitor
+USB.N,USB,U.S. Bancorp,Commercial Banking,bank,0.026187135935290543,Monitor
+BKU.N,BKU,"BankUnited, Inc.",Savings Institutions,bank,0.025953258637098086,Monitor
+FMBL.PK,FMBL,Farmers & Merchants Bank of Long Beach,Commercial Banking,bank,0.024623306728761275,Monitor
+FBIZ.O,FBIZ,"First Business Financial Services, Inc.",Commercial Banking,bank,0.024567137112040213,Monitor
+DOC.N,DOC,"Healthpeak Properties, Inc.",Healthcare REITs,reit,0.024036748092143245,Monitor
+NMIH.O,NMIH,"NMI Holdings, Inc.",Mortgage Insurance,insurance,0.02403117820310451,Monitor
+NWBI.O,NWBI,"Northwest Bancshares, Inc. (Pennsylvania)",Savings Institutions,bank,0.02342667169756696,Monitor
+CLST.O,CLST,"Catalyst Bancorp, Inc.",Commercial Banking,bank,0.023308176516081587,Monitor
+KISB.PK,KISB,"Kish Bancorp, Inc.",Commercial Banking,bank,0.02329885943380291,Monitor
+BK.N,BK,The Bank of New York Mellon Corp.,Investment Advice/Research Services,other_financial,0.0231593213361408,Monitor
+GL.N,GL,"Globe Life, Inc.",Life Insurance,insurance,0.022906782764914348,Monitor
+NRIM.O,NRIM,"Northrim BanCorp, Inc.",Commercial Banking,bank,0.022827069535526785,Monitor
+PROV.O,PROV,"Provident Financial Holdings, Inc.",Savings Institutions,bank,0.022777642349467844,Monitor
+PRI.N,PRI,"Primerica, Inc.",Life Insurance,insurance,0.022745942688513,Monitor
+FCNCA.O,FCNCA,"First Citizens BancShares, Inc. (North Carolina)",Commercial Banking,bank,0.02274584806960476,Monitor
+FAF.N,FAF,First American Financial Corp.,Title Insurance,insurance,0.022586899553041336,Monitor
+PKBK.O,PKBK,"Parke Bancorp, Inc.",Commercial Banking,bank,0.02257714869036135,Monitor
+CNBP.PK,CNBP,Cornerstone Bancorp Inc.,Commercial Banking,bank,0.022310491841812344,Monitor
+WSR.N,WSR,Whitestone REIT,Diversified REITs,reit,0.0218460594457816,Monitor
+BANC.K,BANC,"Banc of California, Inc.",Commercial Banking,bank,0.021656764383867617,Monitor
+RVSB.O,RVSB,"Riverview Bancorp, Inc.",Savings Institutions,bank,0.02101253369549068,Monitor
+FFMH.PK,FFMH,First Farmers & Merchants Corp.,Commercial Banking,bank,0.02092619934822755,Monitor
+COSO.K,COSO,"CoastalSouth Bancshares, Inc.",Banking,bank,0.020785990101386903,Monitor
+ECBK.O,ECBK,"ECB Bancorp, Inc.",Banking,bank,0.020725489991710245,Monitor
+DRH.O,DRH,DiamondRock Hospitality Co.,Hospitality REITs,reit,0.020714727710465775,Monitor
+EFC.N,EFC,"Ellington Financial, Inc.",Mortgage Banks/Real Estate Credit,bank,0.020509827724572407,Monitor
+MSWV.PK,MSWV,Main Street Financial Services Corp.,Banking,bank,0.01965342765512163,Monitor
+FOTB.PK,FOTB,"First Ottawa Bancshares, Inc.",Commercial Banking,bank,0.01956293912223721,Monitor
+AROW.O,AROW,Arrow Financial Corp.,Commercial Banking,bank,0.019233353941533325,Monitor
+BCML.O,BCML,BayCom Corp.,Commercial Banking,bank,0.019176462415626983,Monitor
+WTBA.O,WTBA,"West Bancorporation, Inc.",Commercial Banking,bank,0.018984757072012998,Monitor
+TRNO.K,TRNO,Terreno Realty Corp.,Industrial/Office REITs,reit,0.017806812683179494,Monitor
+TCBI.O,TCBI,"Texas Capital Bancshares, Inc.",Commercial Banking,bank,0.01754534507562702,Monitor
+RVRF.PK,RVRF,River Financial Corp.,Commercial Banking,bank,0.017392083153765392,Monitor
+CCNB.PK,CCNB,"Coastal Carolina Bancshares, Inc.",Commercial Banking,bank,0.01738951302313565,Monitor
+AMP.N,AMP,"Ameriprise Financial, Inc.",Investment Advice/Research Services,other_financial,0.016999551464920437,Monitor
+ENBP.PK,ENBP,ENB Financial Corp. (Pennsylvania),Commercial Banking,bank,0.016663138982892352,Monitor
+ORI.N,ORI,Old Republic International Corp.,Non-life Insurance,insurance,0.01665712877883384,Monitor
+BKOR.PK,BKOR,"Oak Ridge Financial Services, Inc.",Commercial Banking,bank,0.016645140545151614,Monitor
+UNIB.PK,UNIB,"University Bancorp, Inc.",Commercial Banking,bank,0.016587474864735843,Monitor
+CATY.O,CATY,Cathay General Bancorp,Commercial Banking,bank,0.016138663008526084,Monitor
+BOTJ.O,BOTJ,"Bank of the James Financial Group, Inc.",Commercial Banking,bank,0.01602004860211604,Monitor
+SHO.N,SHO,"Sunstone Hotel Investors, Inc.",Hospitality REITs,reit,0.0159732574708641,Monitor
+CDP.N,CDP,COPT Defense Properties,Industrial/Office REITs,reit,0.015401222102174436,Monitor
+UVSP.O,UVSP,Univest Financial Corp.,Commercial Banking,bank,0.01533114018118089,Monitor
+NASB.PK,NASB,"NASB Financial, Inc.",Savings Institutions,bank,0.015258115096324071,Monitor
+PNFP.O,PNFP,"Pinnacle Financial Partners, Inc.",Commercial Banking,bank,0.01516606811319494,Monitor
+OBT.O,OBT,"Orange County Bancorp, Inc.",Commercial Banking,bank,0.014975635137129968,Monitor
+MAA.N,MAA,"Mid-America Apartment Communities, Inc.",Residential REITs,reit,0.014952342725453842,Monitor
+GBCI.K,GBCI,"Glacier Bancorp, Inc.",Commercial Banking,bank,0.014815046332825186,Monitor
+CMTV.O,CMTV,Community Bancorp (Vermont),Commercial Banking,bank,0.014781448942811692,Monitor
+JMSB.O,JMSB,"John Marshall Bancorp, Inc.",Commercial Banking,bank,0.014752476647563106,Monitor
+MVLY.PK,MVLY,"Mission Valley Bancorp (Sun Valley, California)",Commercial Banking,bank,0.014236731406461542,Monitor
+HFBA.PK,HFBA,HFB Financial Corp.,Commercial Banking,bank,0.014202682349495318,Monitor
+FSUN.O,FSUN,FirstSun Capital Bancorp,Commercial Banking,bank,0.01405693744301534,Monitor
+NBHC.K,NBHC,National Bank Holdings Corp.,Commercial Banking,bank,0.013994943783685806,Monitor
+CBK.O,CBK,"Commercial Bancgroup, Inc.",Banking,bank,0.013948957847723651,Monitor
+EQR.N,EQR,Equity Residential,Residential REITs,reit,0.013909680305940895,Monitor
+AMT.N,AMT,American Tower Corp.,Specialty REITs,reit,0.013879956179113946,Monitor
+CUBE.K,CUBE,CubeSmart,Specialty REITs,reit,0.013856975316010257,Monitor
+PNC.N,PNC,"The PNC Financial Services Group, Inc.",Commercial Banking,bank,0.013854322185708605,Monitor
+EMYB.PK,EMYB,"Embassy Bancorp, Inc. (Pennsylvania)",Commercial Banking,bank,0.013759222098811353,Monitor
+CNAF.PK,CNAF,Commercial National Financial Corp. (Pennsylvania),Savings Institutions,bank,0.013665156263800535,Monitor
+UNTY.O,UNTY,"Unity Bancorp, Inc.",Commercial Banking,bank,0.013607260647138804,Monitor
+ELS.N,ELS,"Equity LifeStyle Properties, Inc.",Residential REITs,reit,0.013397304132240455,Monitor
+UMH.N,UMH,"UMH Properties, Inc.",Residential REITs,reit,0.013043552366634433,Monitor
+MBWM.O,MBWM,Mercantile Bank Corp.,Commercial Banking,bank,0.013008136812893043,Monitor
+PTBS.PK,PTBS,"Potomac Bancshares, Inc.",Commercial Banking,bank,0.01274814972903429,Monitor
+BSRR.O,BSRR,Sierra Bancorp,Commercial Banking,bank,0.012702979854942356,Monitor
+ORRF.O,ORRF,"Orrstown Financial Services, Inc.",Commercial Banking,bank,0.012662347810006731,Monitor
+BORT.PK,BORT,Bank of Botetourt,Commercial Banking,bank,0.012605719652742242,Monitor
+HARL.PK,HARL,Harleysville Financial Corp.,Savings Institutions,bank,0.012590804375935391,Monitor
+WBS.N,WBS,Webster Financial Corp.,Commercial Banking,bank,0.012538944363685094,Monitor
+EBMT.O,EBMT,"Eagle Bancorp Montana, Inc.",Commercial Banking,bank,0.01216736492680108,Monitor
+ABCB.O,ABCB,Ameris Bancorp,Commercial Banking,bank,0.011889687566057145,Monitor
+WBBW.PK,WBBW,"Westbury Bancorp, Inc.",Commercial Banking,bank,0.011813465047728228,Monitor
+INDB.O,INDB,Independent Bank Corp. (Massachusetts),Commercial Banking,bank,0.011792241030883367,Monitor
+UE.N,UE,Urban Edge Properties,Retail REITs,reit,0.011423752215122738,Monitor
+TSBK.O,TSBK,"Timberland Bancorp, Inc. (Washington)",Savings Institutions,bank,0.011358771103082985,Monitor
+OHI.N,OHI,"Omega Healthcare Investors, Inc.",Healthcare REITs,reit,0.011288164101348372,Monitor
+UBSI.O,UBSI,"United Bankshares, Inc. (West Virginia)",Commercial Banking,bank,0.011191022090858926,Monitor
+CZBT.PK,CZBT,"Citizens Bancorp of Virginia, Inc.",Commercial Banking,bank,0.011187555227531865,Monitor
+WPC.N,WPC,"W.P. Carey, Inc.",Industrial/Office REITs,reit,0.011160180520269689,Monitor
+FULT.O,FULT,Fulton Financial Corp.,Commercial Banking,bank,0.011142749234366279,Monitor
+PEBK.O,PEBK,"Peoples Bancorp of North Carolina, Inc.",Commercial Banking,bank,0.011095836499125357,Monitor
+VTR.N,VTR,"Ventas, Inc.",Healthcare REITs,reit,0.010911823778650982,Monitor
+HBT.O,HBT,"HBT Financial, Inc.",Commercial Banking,bank,0.010792889777324932,Monitor
+JUVF.PK,JUVF,Juniata Valley Financial Corp.,Commercial Banking,bank,0.010791601377037748,Monitor
+ORPB.PK,ORPB,Oregon Pacific Bancorp,Commercial Banking,bank,0.01074330335347209,Monitor
+GSBC.O,GSBC,"Great Southern Bancorp, Inc. (Missouri)",Commercial Banking,bank,0.010727748906303323,Monitor
+FUNC.O,FUNC,First United Corp.,Commercial Banking,bank,0.010702000858596915,Monitor
+PFS.N,PFS,"Provident Financial Services, Inc.",Savings Institutions,bank,0.010692595865797246,Monitor
+CPF.N,CPF,Central Pacific Financial Corp.,Commercial Banking,bank,0.010691699212825468,Monitor
+NHI.N,NHI,"National Health Investors, Inc.",Healthcare REITs,reit,0.01067383299253512,Monitor
+FFBC.O,FFBC,First Financial Bancorp (Ohio),Commercial Banking,bank,0.010635952541968639,Monitor
+CBKM.PK,CBKM,"Consumers Bancorp, Inc.",Commercial Banking,bank,0.010478716334803309,Monitor
+IBCP.O,IBCP,Independent Bank Corp. (Michigan),Commercial Banking,bank,0.010275364454625853,Monitor
+SBRA.O,SBRA,"Sabra Health Care REIT, Inc.",Healthcare REITs,reit,0.010273665884773445,Monitor
+STBA.O,STBA,"S&T Bancorp, Inc.",Commercial Banking,bank,0.010260095419076487,Monitor
+NNN.N,NNN,"NNN REIT, Inc.",Retail REITs,reit,0.01005641496965489,Monitor
+AMH.N,AMH,American Homes 4 Rent,Residential REITs,reit,0.00948104830534669,Monitor

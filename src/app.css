@@ -101,6 +101,13 @@ body {
   color: var(--text-2);
 }
 
+.data-freshness {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+
 /* ── Main content ── */
 .app-main {
   max-width: 1440px;
@@ -1975,6 +1982,24 @@ body {
   background: rgba(147, 51, 234, 0.12);
   color: #7C3AED;
   margin-left: 4px;
+}
+
+.vs-expected-col {
+  text-align: right;
+  min-width: 90px;
+  font-variant-numeric: tabular-nums;
+}
+
+.trend-col {
+  text-align: right;
+  min-width: 80px;
+  font-variant-numeric: tabular-nums;
+}
+
+.accel-col {
+  text-align: right;
+  min-width: 80px;
+  font-variant-numeric: tabular-nums;
 }
 
 .acceleration-banner {

@@ -1,0 +1,19 @@
+name: Update Model Data
+
+# This workflow is no longer needed — the Cloud Run model-regen job now pushes
+# model_data.json directly to GitHub via the Contents API, which triggers the
+# existing deploy.yml workflow on push to main.
+#
+# Kept as a manual fallback: manually upload a model_data.json file if needed.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "model_data.json is now pushed directly by Cloud Run. Use the model-regen job instead."

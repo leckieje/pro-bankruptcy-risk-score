@@ -281,6 +281,77 @@ def main():
     output["Sector"] = merged["Sector"]
     output["SubSector"] = merged["SubSector"]
     output["Industry"] = merged["Industry"]
+
+    # Fill in Sector/SubSector for rows that have an Industry but no Sector.
+    # These companies had incomplete taxonomy data from the source feed.
+    INDUSTRY_TO_SECTOR = {
+        'Advertising Services':          ('Media & Entertainment', 'Advertising & Marketing'),
+        'Aerospace Products/Parts':      ('Manufacturing', 'Aerospace & Defense'),
+        'Aerospace/Defense':             ('Manufacturing', 'Aerospace & Defense'),
+        'Banking':                       ('Financial Services', 'Banking'),
+        'Biofuels':                      ('Energy', 'Renewables'),
+        'Biotechnology Services':        ('Healthcare', 'Biotech & Research'),
+        'Couriers/Messengers (Discontinued from 14th May 2024)': ('Transportation', 'Road'),
+        'Cryptocurrency Exchanges':      ('Software & Technology', 'AI & Emerging Tech'),
+        'Virtual Currencies/Cryptocurrencies': ('Software & Technology', 'AI & Emerging Tech'),
+        'Diagnostic/Medical Research Services': ('Healthcare', 'Medical Devices'),
+        'E-commerce':                    ('Retail', 'E-commerce'),
+        'Genomics':                      ('Healthcare', 'Biotech & Research'),
+        'Healthcare Information Technologies': ('Healthcare', 'Other Healthcare'),
+        'Insurance Technology':          ('Financial Services', 'Payments & Fintech'),
+        'Investment Advice/Research Services': ('Financial Services', 'Other Financial Services'),
+        'Measuring/Precision Instruments': ('Manufacturing', 'Instruments & Electronics'),
+        'Medical Equipment/Supplies':    ('Healthcare', 'Medical Devices'),
+        'Oil/Gas Midstream Operations':  ('Energy', 'Oil & Gas'),
+        'Passenger Airlines':            ('Transportation', 'Air'),
+        'Personal Electric Vehicles':    ('Manufacturing', 'Automotive'),
+        'Savings Institutions':          ('Financial Services', 'Banking'),
+        'Semiconductors':                ('Software & Technology', 'Hardware & Semiconductors'),
+        'Solar Energy':                  ('Energy', 'Renewables'),
+        'Technical Services':            ('Other', 'Miscellaneous Services'),
+        'Television Broadcasting':       ('Media & Entertainment', 'Broadcasting'),
+        'Ticket Agents':                 ('Media & Entertainment', 'Venues & Attractions'),
+        'Trucking':                      ('Transportation', 'Road'),
+        'Wearable Technology':           ('Software & Technology', 'AI & Emerging Tech'),
+        'Wooden Furniture':              ('Manufacturing', 'Other Manufacturing'),
+    }
+    missing_mask = output['Sector'].isna() | (output['Sector'] == '')
+    for idx in output[missing_mask].index:
+        ind = output.at[idx, 'Industry']
+        if ind in INDUSTRY_TO_SECTOR:
+            output.at[idx, 'Sector'], output.at[idx, 'SubSector'] = INDUSTRY_TO_SECTOR[ind]
+
+    # Ticker-level overrides for companies whose source-feed sector is wrong.
+    TICKER_SECTOR_OVERRIDE = {
+        'MMM':  ('Manufacturing',         'Industrial Machinery'),
+        'TRS':  ('Materials',             'Paper & Packaging'),
+        'AMCI': ('Manufacturing',         'Industrial Machinery'),
+        'FUSE': ('Software & Technology', 'Enterprise Software'),
+        'UCFI': ('Consumer Goods',        'Dietary Supplements'),
+        'YDES': ('Healthcare',            'Biotech & Research'),
+        'KWM':  ('Media & Entertainment', 'Broadcasting'),
+        'SCSC': ('Manufacturing',         'Instruments & Electronics'),
+        'RSKIA':('Manufacturing',         'Instruments & Electronics'),
+        'BRC':  ('Manufacturing',         'Instruments & Electronics'),
+        'BCO':  ('Other',                 'Security & Logistics Services'),
+        'SIGL': ('Manufacturing',         'Instruments & Electronics'),
+        'FGNX': ('Software & Technology', 'Payments & Fintech'),
+        'FUFU': ('Software & Technology', 'AI & Emerging Tech'),
+        'RHNO': ('Software & Technology', 'AI & Emerging Tech'),
+        'BKKT': ('Software & Technology', 'AI & Emerging Tech'),
+        'GREE': ('Software & Technology', 'AI & Emerging Tech'),
+        # Other Financial Services → Investment Management (no sector-model data, Z-score model applies)
+        'SEQP': ('Financial Services', 'Investment Management'),
+        'EFX':  ('Financial Services', 'Investment Management'),
+        'DXYZ': ('Financial Services', 'Investment Management'),
+        'SPGI': ('Financial Services', 'Investment Management'),
+        'WLTH': ('Financial Services', 'Investment Management'),
+    }
+    if 'Ticker' in output.columns:
+        for idx in output.index:
+            t = output.at[idx, 'Ticker']
+            if t in TICKER_SECTOR_OVERRIDE:
+                output.at[idx, 'Sector'], output.at[idx, 'SubSector'] = TICKER_SECTOR_OVERRIDE[t]
     output["Ticker"] = merged["Ticker"]
 
     # FSS scores
