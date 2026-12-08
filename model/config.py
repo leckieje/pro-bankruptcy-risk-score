@@ -25,7 +25,16 @@ QUARTERS = [
     "Q1_2026",
 ]
 
-MIN_MARKET_CAP = 5_000_000
+MIN_MARKET_CAP = 5_000_000   # floor for ALL companies (main + financial model, and published output)
+
+# SPACs / shell companies: Z-Score and financial ratios are meaningless for a
+# cash-in-trust vehicle, so they are dropped from training, scoring and output.
+SHELL_INDUSTRIES = {"Shell Company", "Blank Checks", "Shell Companies"}
+# Name rule only where the industry is missing or a holding/investment bucket —
+# de-SPAC'd operating companies keep the old "Acquisition Corp" name in FSS but
+# carry a real industry, and must stay in.
+SPAC_NAME_INDUSTRIES = {"", "Investment Holding Companies", "Financial Investment Services"}
+SPAC_NAME_PATTERN = r"\bacquisition\s+(corp|corporation|co|company|holdings)\b|\bblank check\b"
 MIN_TOTAL_ASSETS = 1.0
 FSS_MIN_ARTICLES = 10
 
@@ -38,6 +47,9 @@ DISTRESS_THRESHOLD = 1.81
 LOOKBACK = 6
 N_ESTIMATORS = 200
 MAX_DEPTH_RF = 8
+# None = unweighted, so RF probabilities stay on the real base-rate scale
+# ('balanced' inflated them toward 0.5). Revisited in model/backtest.py.
+RF_CLASS_WEIGHT = None
 MAX_DEPTH_GB = 4
 LEARNING_RATE = 0.05
 

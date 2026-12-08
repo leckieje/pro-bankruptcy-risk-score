@@ -1,6 +1,7 @@
 """Quarter definitions and date math for the historical pipeline."""
 
 from dataclasses import dataclass
+from datetime import date
 
 
 @dataclass(frozen=True)
@@ -23,38 +24,47 @@ class Quarter:
         return f"{self.year}-{ends[self.q]}"
 
     @property
+    def end_date(self) -> date:
+        return date.fromisoformat(self.fss_end)
+
+    @property
     def lseg_period(self) -> str:
+        # DEPRECATED: LSEG returns fiscal-YEAR values for this period string.
+        # Use lseg_financials.fetch_quarterly_panel instead.
         return f"FQ{self.q}{self.year}"
 
 
-ALL_QUARTERS = [
-    Quarter(2026, 1),
-    Quarter(2025, 4),
-    Quarter(2025, 3),
-    Quarter(2025, 2),
-    Quarter(2025, 1),
-    Quarter(2024, 4),
-    Quarter(2024, 3),
-    Quarter(2024, 2),
-    Quarter(2024, 1),
-    Quarter(2023, 4),
-    Quarter(2023, 3),
-    Quarter(2023, 2),
-    Quarter(2023, 1),
-    Quarter(2022, 4),
-    Quarter(2022, 3),
-    Quarter(2022, 2),
-    Quarter(2022, 1),
-    Quarter(2021, 4),
-    Quarter(2021, 3),
-    Quarter(2021, 2),
-    Quarter(2021, 1),
-    Quarter(2020, 4),
-    Quarter(2020, 3),
-    Quarter(2020, 2),
-    Quarter(2020, 1),
-    Quarter(2019, 4),
-]
+FIRST_QUARTER = Quarter(2019, 4)
+
+
+def latest_completed_quarter(today: date | None = None) -> Quarter:
+    """Most recent calendar quarter that has fully ended."""
+    today = today or date.today()
+    q = (today.month - 1) // 3 + 1  # current (in-progress) quarter
+    return Quarter(today.year - 1, 4) if q == 1 else Quarter(today.year, q - 1)
+
+
+def current_quarter(today: date | None = None) -> Quarter:
+    """Calendar quarter in progress today."""
+    today = today or date.today()
+    return Quarter(today.year, (today.month - 1) // 3 + 1)
+
+
+def quarter_of(d) -> Quarter:
+    """Calendar quarter containing a date (datetime/date/Timestamp)."""
+    return Quarter(d.year, (d.month - 1) // 3 + 1)
+
+
+def quarter_range(first: Quarter, last: Quarter) -> list[Quarter]:
+    out, y, q = [], first.year, first.q
+    while (y, q) <= (last.year, last.q):
+        out.append(Quarter(y, q))
+        y, q = (y + 1, 1) if q == 4 else (y, q + 1)
+    return out
+
+
+# Newest first (matches previous ordering). Grows automatically each quarter.
+ALL_QUARTERS = list(reversed(quarter_range(FIRST_QUARTER, latest_completed_quarter())))
 
 QUARTER_MAP = {q.label: q for q in ALL_QUARTERS}
 

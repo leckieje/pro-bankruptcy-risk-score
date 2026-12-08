@@ -26,7 +26,7 @@ cp ../filters.py ./filters.py
 cp ../quarters.py ./quarters.py
 
 # Copy LSEG module files
-LSEG_DIR="/Users/leckiej/Documents/sandbox/lseg-bk-stats"
+LSEG_DIR="$(cd "$(dirname "$0")/.." && pwd)/lseg"
 cp "$LSEG_DIR/lseg_client.py" ./lseg_client.py
 cp "$LSEG_DIR/lseg_financials.py" ./lseg_financials.py
 

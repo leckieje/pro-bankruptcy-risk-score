@@ -21,7 +21,7 @@ TAG=$(date +%Y%m%d-%H%M%S)
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 PIPELINE_DIR="$(dirname "$SCRIPT_DIR")"
 PROJECT_ROOT="$(dirname "$PIPELINE_DIR")"
-LSEG_DIR="$HOME/Documents/sandbox/lseg-bk-stats"
+LSEG_DIR="$PIPELINE_DIR/lseg"
 FSS_DIR="$HOME/Documents/sandbox/factiva_analytics/factiva_sentiment/src/factiva_sentiment"
 
 echo "═══ Bankruptcy Risk Pipeline Deploy ═══"

@@ -1,5 +1,5 @@
 pandas>=2.0
 numpy>=1.24
 python-dotenv>=1.0
-httpx>=0.27
+httpx>=0.27,<0.28  # lseg-data 2.1.x breaks on httpx 0.28 (proxy arg change)
 lseg-data>=2.1

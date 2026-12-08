@@ -26,3 +26,12 @@ api-data-pull/output/historical/
 handoff-deep/
 handoff-deep.zip
 src/data/model_data_backup.json
+
+# Local Python env (httpx pinned for lseg-data)
+.venv/
+
+# Local pipeline backups and draft / recreated model outputs (LSEG-derived, large)
+api-data-pull/output/historical_backup_*/
+model/data/draft_*/
+model/data/recreated_*/
+model/data/backtest_predictions_*.csv

@@ -1,0 +1,581 @@
+{
+  "quarters": [
+    "Q4_2019",
+    "Q3_2026"
+  ],
+  "n_delisted_companies": 271,
+  "main": {
+    "n": 28452,
+    "positives": 3076,
+    "base_rate": 0.1081,
+    "auc": 0.885,
+    "pr_auc": 0.4807,
+    "brier": 0.0711,
+    "mean_pred": 0.1139
+  },
+  "main_calibration": [
+    {
+      "bin": "[0.0, 0.05)",
+      "n": 16801,
+      "predicted": 0.0194,
+      "actual": 0.0131
+    },
+    {
+      "bin": "[0.05, 0.1)",
+      "n": 3337,
+      "predicted": 0.0712,
+      "actual": 0.0728
+    },
+    {
+      "bin": "[0.1, 0.2)",
+      "n": 3112,
+      "predicted": 0.1436,
+      "actual": 0.152
+    },
+    {
+      "bin": "[0.2, 0.3)",
+      "n": 1571,
+      "predicted": 0.2471,
+      "actual": 0.2788
+    },
+    {
+      "bin": "[0.3, 0.5)",
+      "n": 1915,
+      "predicted": 0.3892,
+      "actual": 0.3807
+    },
+    {
+      "bin": "[0.5, 1.01)",
+      "n": 1716,
+      "predicted": 0.6392,
+      "actual": 0.567
+    }
+  ],
+  "main_by_year": {
+    "2021": {
+      "n": 1839,
+      "positives": 291,
+      "base_rate": 0.1582,
+      "auc": 0.8865,
+      "pr_auc": 0.5975,
+      "brier": 0.102,
+      "mean_pred": 0.0847
+    },
+    "2022": {
+      "n": 6599,
+      "positives": 861,
+      "base_rate": 0.1305,
+      "auc": 0.8708,
+      "pr_auc": 0.5162,
+      "brier": 0.0834,
+      "mean_pred": 0.1364
+    },
+    "2023": {
+      "n": 6218,
+      "positives": 574,
+      "base_rate": 0.0923,
+      "auc": 0.8938,
+      "pr_auc": 0.4532,
+      "brier": 0.0636,
+      "mean_pred": 0.1169
+    },
+    "2024": {
+      "n": 6232,
+      "positives": 686,
+      "base_rate": 0.1101,
+      "auc": 0.9093,
+      "pr_auc": 0.5361,
+      "brier": 0.0669,
+      "mean_pred": 0.1092
+    },
+    "2025": {
+      "n": 6083,
+      "positives": 544,
+      "base_rate": 0.0894,
+      "auc": 0.8826,
+      "pr_auc": 0.4123,
+      "brier": 0.0638,
+      "mean_pred": 0.104
+    },
+    "2026": {
+      "n": 1481,
+      "positives": 120,
+      "base_rate": 0.081,
+      "auc": 0.8813,
+      "pr_auc": 0.4255,
+      "brier": 0.0579,
+      "mean_pred": 0.0984
+    }
+  },
+  "main_delisted_only": {
+    "n": 655,
+    "positives": 110,
+    "base_rate": 0.1679,
+    "auc": 0.8016,
+    "pr_auc": 0.4209,
+    "brier": 0.1179,
+    "mean_pred": 0.1649
+  },
+  "baseline_z_only": {
+    "n": 28452,
+    "positives": 3076,
+    "base_rate": 0.1081,
+    "auc": 0.7076,
+    "pr_auc": 0.321,
+    "brier": 0.1081,
+    "mean_pred": -7.3714
+  },
+  "sentiment_missing_only": {
+    "n": 28452,
+    "positives": 3076,
+    "base_rate": 0.1081,
+    "auc": 0.5087,
+    "pr_auc": 0.1101,
+    "brier": 0.1761,
+    "mean_pred": 0.0911
+  },
+  "baseline_z_level_trend_logistic": {
+    "n": 28452,
+    "positives": 3076,
+    "base_rate": 0.1081,
+    "auc": 0.69,
+    "pr_auc": 0.2847,
+    "brier": 0.0921,
+    "mean_pred": 0.1166
+  },
+  "main_grey_zone": {
+    "n": 8642,
+    "positives": 1835,
+    "base_rate": 0.2123,
+    "auc": 0.8164,
+    "pr_auc": 0.5241,
+    "brier": 0.1309,
+    "mean_pred": 0.2001
+  },
+  "baseline_z_only_grey_zone": {
+    "n": 8642,
+    "positives": 1835,
+    "base_rate": 0.2123,
+    "auc": 0.7384,
+    "pr_auc": 0.441,
+    "brier": 0.2123,
+    "mean_pred": -2.3909
+  },
+  "baseline_z_level_trend_grey_zone": {
+    "n": 8642,
+    "positives": 1835,
+    "base_rate": 0.2123,
+    "auc": 0.6436,
+    "pr_auc": 0.3731,
+    "brier": 0.1649,
+    "mean_pred": 0.167
+  },
+  "sentiment_missing_rate": {
+    "active": 0.072,
+    "delisted": 0.889
+  },
+  "main_shuffled_labels": {
+    "n": 28452,
+    "positives": 3076,
+    "base_rate": 0.1081,
+    "auc": 0.4793,
+    "pr_auc": 0.1203,
+    "brier": 0.0971,
+    "mean_pred": 0.1118
+  },
+  "main_trained_without_delisted": {
+    "n": 28452,
+    "positives": 3076,
+    "base_rate": 0.1081,
+    "auc": 0.8834,
+    "pr_auc": 0.4765,
+    "brier": 0.0717,
+    "mean_pred": 0.1126
+  },
+  "main_trained_without_delisted__delisted_only": {
+    "n": 655,
+    "positives": 110,
+    "base_rate": 0.1679,
+    "auc": 0.7963,
+    "pr_auc": 0.4122,
+    "brier": 0.1198,
+    "mean_pred": 0.1648
+  },
+  "main_old_leaky_walkforward": {
+    "n": 28452,
+    "positives": 3076,
+    "base_rate": 0.1081,
+    "auc": 0.8962,
+    "pr_auc": 0.5272,
+    "brier": 0.0677,
+    "mean_pred": 0.1142
+  },
+  "financial": {
+    "n": 10673,
+    "positives": 455,
+    "base_rate": 0.0426,
+    "auc": 0.8185,
+    "pr_auc": 0.2283,
+    "brier": 0.0379,
+    "mean_pred": 0.0506
+  },
+  "financial_calibration": [
+    {
+      "bin": "[0.0, 0.05)",
+      "n": 8493,
+      "predicted": 0.0139,
+      "actual": 0.0167
+    },
+    {
+      "bin": "[0.05, 0.1)",
+      "n": 891,
+      "predicted": 0.07,
+      "actual": 0.0741
+    },
+    {
+      "bin": "[0.1, 0.2)",
+      "n": 545,
+      "predicted": 0.1417,
+      "actual": 0.1101
+    },
+    {
+      "bin": "[0.2, 0.3)",
+      "n": 278,
+      "predicted": 0.2457,
+      "actual": 0.1799
+    },
+    {
+      "bin": "[0.3, 0.5)",
+      "n": 297,
+      "predicted": 0.3915,
+      "actual": 0.2559
+    },
+    {
+      "bin": "[0.5, 1.01)",
+      "n": 169,
+      "predicted": 0.5755,
+      "actual": 0.3609
+    }
+  ],
+  "financial_by_year": {
+    "2021": {
+      "n": 1104,
+      "positives": 56,
+      "base_rate": 0.0507,
+      "auc": 0.7905,
+      "pr_auc": 0.2177,
+      "brier": 0.0454,
+      "mean_pred": 0.0195
+    },
+    "2022": {
+      "n": 2175,
+      "positives": 105,
+      "base_rate": 0.0483,
+      "auc": 0.8729,
+      "pr_auc": 0.309,
+      "brier": 0.0397,
+      "mean_pred": 0.0426
+    },
+    "2023": {
+      "n": 2230,
+      "positives": 87,
+      "base_rate": 0.039,
+      "auc": 0.7849,
+      "pr_auc": 0.173,
+      "brier": 0.038,
+      "mean_pred": 0.0545
+    },
+    "2024": {
+      "n": 2311,
+      "positives": 107,
+      "base_rate": 0.0463,
+      "auc": 0.8421,
+      "pr_auc": 0.3011,
+      "brier": 0.0386,
+      "mean_pred": 0.0582
+    },
+    "2025": {
+      "n": 2304,
+      "positives": 79,
+      "base_rate": 0.0343,
+      "auc": 0.8461,
+      "pr_auc": 0.2114,
+      "brier": 0.0325,
+      "mean_pred": 0.0595
+    },
+    "2026": {
+      "n": 549,
+      "positives": 21,
+      "base_rate": 0.0383,
+      "auc": 0.8778,
+      "pr_auc": 0.286,
+      "brier": 0.0339,
+      "mean_pred": 0.0588
+    }
+  },
+  "financial_baseline_roa_only": {
+    "n": 10620,
+    "positives": 452,
+    "base_rate": 0.0426,
+    "auc": 0.5707,
+    "pr_auc": 0.1033,
+    "brier": 0.0424,
+    "mean_pred": -0.0083
+  },
+  "financial_without_sentiment": {
+    "n": 10673,
+    "positives": 455,
+    "base_rate": 0.0426,
+    "auc": 0.8157,
+    "pr_auc": 0.2253,
+    "brier": 0.0384,
+    "mean_pred": 0.0544
+  },
+  "financial_shuffled_labels": {
+    "n": 10673,
+    "positives": 455,
+    "base_rate": 0.0426,
+    "auc": 0.4624,
+    "pr_auc": 0.0392,
+    "brier": 0.0476,
+    "mean_pred": 0.0785
+  },
+  "per_quarter_mean_auc": {
+    "p": 0.8915,
+    "z": 0.7178,
+    "p_ztrend": 0.7301
+  },
+  "per_quarter_mean_auc_grey_zone": {
+    "p": 0.824,
+    "z": 0.7407,
+    "p_ztrend": 0.735
+  },
+  "financial_calibration_test": {
+    "rule": "use only if lower Brier, lower ECE, AUC loss <= 0.005, ECE better in most years; prefer Platt unless isotonic better on Brier and ECE",
+    "configured": null,
+    "recommended": null,
+    "reason": "no calibrator passed every check; raw scores kept",
+    "methods": {
+      "none": {
+        "n": 10673,
+        "positives": 455,
+        "base_rate": 0.0426,
+        "auc": 0.8185,
+        "pr_auc": 0.2283,
+        "brier": 0.0379,
+        "mean_pred": 0.0506,
+        "ece": 0.0139,
+        "calibration": [
+          {
+            "bin": "[0.0, 0.05)",
+            "n": 8493,
+            "predicted": 0.0139,
+            "actual": 0.0167
+          },
+          {
+            "bin": "[0.05, 0.1)",
+            "n": 891,
+            "predicted": 0.07,
+            "actual": 0.0741
+          },
+          {
+            "bin": "[0.1, 0.2)",
+            "n": 545,
+            "predicted": 0.1417,
+            "actual": 0.1101
+          },
+          {
+            "bin": "[0.2, 0.3)",
+            "n": 278,
+            "predicted": 0.2457,
+            "actual": 0.1799
+          },
+          {
+            "bin": "[0.3, 0.5)",
+            "n": 297,
+            "predicted": 0.3915,
+            "actual": 0.2559
+          },
+          {
+            "bin": "[0.5, 1.01)",
+            "n": 169,
+            "predicted": 0.5755,
+            "actual": 0.3609
+          }
+        ],
+        "tiers": {
+          "warning": {
+            "flagged": 466,
+            "actual_rate": 0.294,
+            "share_of_distress_caught": 0.3011
+          },
+          "alert_or_above": {
+            "flagged": 951,
+            "actual_rate": 0.2198,
+            "share_of_distress_caught": 0.4593
+          }
+        },
+        "ece_by_year": {
+          "2021": 0.0314,
+          "2022": 0.0065,
+          "2023": 0.0203,
+          "2024": 0.0141,
+          "2025": 0.0272,
+          "2026": 0.024
+        }
+      },
+      "platt": {
+        "n": 10673,
+        "positives": 455,
+        "base_rate": 0.0426,
+        "auc": 0.8012,
+        "pr_auc": 0.2073,
+        "brier": 0.0378,
+        "mean_pred": 0.0584,
+        "ece": 0.0178,
+        "calibration": [
+          {
+            "bin": "[0.0, 0.05)",
+            "n": 7667,
+            "predicted": 0.0213,
+            "actual": 0.0157
+          },
+          {
+            "bin": "[0.05, 0.1)",
+            "n": 1474,
+            "predicted": 0.0693,
+            "actual": 0.0448
+          },
+          {
+            "bin": "[0.1, 0.2)",
+            "n": 819,
+            "predicted": 0.141,
+            "actual": 0.1111
+          },
+          {
+            "bin": "[0.2, 0.3)",
+            "n": 321,
+            "predicted": 0.2452,
+            "actual": 0.1963
+          },
+          {
+            "bin": "[0.3, 0.5)",
+            "n": 315,
+            "predicted": 0.3756,
+            "actual": 0.2889
+          },
+          {
+            "bin": "[0.5, 1.01)",
+            "n": 77,
+            "predicted": 0.5928,
+            "actual": 0.3117
+          }
+        ],
+        "tiers": {
+          "warning": {
+            "flagged": 392,
+            "actual_rate": 0.2934,
+            "share_of_distress_caught": 0.2527
+          },
+          "alert_or_above": {
+            "flagged": 1020,
+            "actual_rate": 0.2108,
+            "share_of_distress_caught": 0.4725
+          }
+        },
+        "ece_by_year": {
+          "2021": 0.0314,
+          "2022": 0.0251,
+          "2023": 0.0298,
+          "2024": 0.0122,
+          "2025": 0.0203,
+          "2026": 0.0136
+        },
+        "years_total": 6,
+        "years_ece_better": 3,
+        "checks": {
+          "lower_brier": true,
+          "lower_ece": false,
+          "auc_loss_ok": false,
+          "ece_better_most_years": false
+        }
+      },
+      "isotonic": {
+        "n": 10673,
+        "positives": 455,
+        "base_rate": 0.0426,
+        "auc": 0.7975,
+        "pr_auc": 0.2022,
+        "brier": 0.0386,
+        "mean_pred": 0.06,
+        "ece": 0.0193,
+        "calibration": [
+          {
+            "bin": "[0.0, 0.05)",
+            "n": 7453,
+            "predicted": 0.0193,
+            "actual": 0.0154
+          },
+          {
+            "bin": "[0.05, 0.1)",
+            "n": 1511,
+            "predicted": 0.0738,
+            "actual": 0.0404
+          },
+          {
+            "bin": "[0.1, 0.2)",
+            "n": 1030,
+            "predicted": 0.137,
+            "actual": 0.1068
+          },
+          {
+            "bin": "[0.2, 0.3)",
+            "n": 308,
+            "predicted": 0.2457,
+            "actual": 0.2143
+          },
+          {
+            "bin": "[0.3, 0.5)",
+            "n": 247,
+            "predicted": 0.3668,
+            "actual": 0.2591
+          },
+          {
+            "bin": "[0.5, 1.01)",
+            "n": 124,
+            "predicted": 0.623,
+            "actual": 0.3145
+          }
+        ],
+        "tiers": {
+          "warning": {
+            "flagged": 371,
+            "actual_rate": 0.2776,
+            "share_of_distress_caught": 0.2264
+          },
+          "alert_or_above": {
+            "flagged": 1025,
+            "actual_rate": 0.2107,
+            "share_of_distress_caught": 0.4747
+          }
+        },
+        "ece_by_year": {
+          "2021": 0.0314,
+          "2022": 0.0292,
+          "2023": 0.0329,
+          "2024": 0.0129,
+          "2025": 0.0204,
+          "2026": 0.0147
+        },
+        "years_total": 6,
+        "years_ece_better": 3,
+        "checks": {
+          "lower_brier": false,
+          "lower_ece": false,
+          "auc_loss_ok": false,
+          "ece_better_most_years": false
+        }
+      }
+    }
+  }
+}

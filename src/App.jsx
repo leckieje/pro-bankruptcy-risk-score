@@ -196,7 +196,7 @@ export default function App() {
     'Liabilities/Assets',
     'Debt/Assets',
     'Int. Coverage',
-    'NPL Ratio',
+    'Reserve Ratio',
     'Combined Ratio',
     'Sentiment',
     'Market Cap',
@@ -226,8 +226,8 @@ export default function App() {
           'ROA': m.roa != null ? m.roa * 100 : null,
           'Int. Coverage': m.interest_coverage ?? null,
           'Debt/Assets': m.debt_assets != null ? m.debt_assets * 100 : null,
-          'NPL Ratio': m.npl_ratio != null ? m.npl_ratio * 100 : null,
-          'Combined Ratio': m.combined_ratio != null ? m.combined_ratio * 100 : null,
+          'Reserve Ratio': m.reserve_ratio != null ? m.reserve_ratio * 100 : null,
+          'Combined Ratio': m.combined_ratio ?? null, // already a percent (e.g. 97.0)
           'Quick Ratio': f.quick_ratio ?? null,
           'Debt/EBITDA': f.debt_ebitda ?? null,
           'Liabilities/Assets': f.tl_ta != null ? f.tl_ta * 100 : null,
@@ -371,10 +371,17 @@ export default function App() {
               </h3>
               <p>
                 The Distress Monitor uses an ML ensemble (Random Forest + Gradient Boosting) trained
-                on 26 quarters of financial data to predict the probability that a company will enter
+                on quarterly financial data since 2019 to predict the probability that a company will enter
                 the Altman Z-Score Distress Zone (≤1.81) within 2 quarters. The model uses a 6-quarter
                 lookback window across 6 indicators: Z-Score, Quick Ratio, EBIT/Assets, Debt/EBITDA,
                 Liabilities/Assets, and Factiva Sentiment Signals.
+              </p>
+              <p>
+                In out-of-sample testing the model ranks companies well, and its probabilities match
+                observed rates on average. Part of that accuracy comes from companies already close to
+                the distress line. Where the call is genuinely uncertain (the Z-Score grey zone), the
+                model still clearly outperforms the Z-Score alone. A Z-Score zone is a warning sign,
+                not a prediction of bankruptcy.
               </p>
               <p>
                 Click any company row to see the full detail view with probability chart,

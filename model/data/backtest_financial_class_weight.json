@@ -1,0 +1,128 @@
+{
+  "cost_ratio_1": {
+    "metrics": {
+      "n": 10686,
+      "positives": 446,
+      "base_rate": 0.0417,
+      "auc": 0.8176,
+      "pr_auc": 0.2319,
+      "brier": 0.0369,
+      "mean_pred": 0.0488
+    },
+    "calibration": [
+      {
+        "bin": "[0.0, 0.05)",
+        "n": 8598,
+        "predicted": 0.0135,
+        "actual": 0.0173
+      },
+      {
+        "bin": "[0.05, 0.1)",
+        "n": 849,
+        "predicted": 0.0706,
+        "actual": 0.073
+      },
+      {
+        "bin": "[0.1, 0.2)",
+        "n": 554,
+        "predicted": 0.142,
+        "actual": 0.1065
+      },
+      {
+        "bin": "[0.2, 0.3)",
+        "n": 225,
+        "predicted": 0.2446,
+        "actual": 0.1556
+      },
+      {
+        "bin": "[0.3, 0.5)",
+        "n": 294,
+        "predicted": 0.3937,
+        "actual": 0.2551
+      },
+      {
+        "bin": "[0.5, 1.01)",
+        "n": 166,
+        "predicted": 0.5784,
+        "actual": 0.3976
+      }
+    ],
+    "tiers": {
+      "Warning(>=30%)": {
+        "n": 460,
+        "actual_rate": 0.307
+      },
+      "Alert(15-30%)": {
+        "n": 447,
+        "actual_rate": 0.141
+      },
+      "Monitor(<15%)": {
+        "n": 9779,
+        "actual_rate": 0.025
+      }
+    }
+  },
+  "cost_ratio_3": {
+    "metrics": {
+      "n": 10686,
+      "positives": 446,
+      "base_rate": 0.0417,
+      "auc": 0.8187,
+      "pr_auc": 0.2245,
+      "brier": 0.0414,
+      "mean_pred": 0.0758
+    },
+    "calibration": [
+      {
+        "bin": "[0.0, 0.05)",
+        "n": 7438,
+        "predicted": 0.0202,
+        "actual": 0.0145
+      },
+      {
+        "bin": "[0.05, 0.1)",
+        "n": 1332,
+        "predicted": 0.0707,
+        "actual": 0.0383
+      },
+      {
+        "bin": "[0.1, 0.2)",
+        "n": 855,
+        "predicted": 0.1387,
+        "actual": 0.083
+      },
+      {
+        "bin": "[0.2, 0.3)",
+        "n": 339,
+        "predicted": 0.245,
+        "actual": 0.1268
+      },
+      {
+        "bin": "[0.3, 0.5)",
+        "n": 381,
+        "predicted": 0.3928,
+        "actual": 0.1575
+      },
+      {
+        "bin": "[0.5, 1.01)",
+        "n": 341,
+        "predicted": 0.628,
+        "actual": 0.3314
+      }
+    ],
+    "tiers": {
+      "Warning(>=30%)": {
+        "n": 722,
+        "actual_rate": 0.24
+      },
+      "Alert(15-30%)": {
+        "n": 626,
+        "actual_rate": 0.113
+      },
+      "Monitor(<15%)": {
+        "n": 9338,
+        "actual_rate": 0.022
+      }
+    }
+  }
+}

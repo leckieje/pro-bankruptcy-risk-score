@@ -1,4 +1,9 @@
 """
+DEPRECATED (2026-12-07): superseded by build_quarterly_panel.py, which builds
+calendar-quarter-aligned files with TTM flows, quarter-end market cap and
+delisted companies. This job still uses fiscal-year period strings and the
+current market-cap snapshot; do not use it to rebuild model inputs.
+
 Cloud Run Job entry point for historical quarterly data pipeline.
 
 Environment variables:

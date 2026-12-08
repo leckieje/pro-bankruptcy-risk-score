@@ -10,18 +10,18 @@ The monitor produces a single output per company: a **Distress Probability** fro
 
 It uses a **two-model system**, because the Altman Z-Score — the primary distress metric for non-financial companies — structurally misclassifies financial institutions (banks routinely carry ~90% leverage ratios, which the Z-Score interprets as extreme distress even for healthy firms):
 
-**Main model** (~906 non-financial companies): Predicts Z-Score zone transitions — the likelihood a company currently above the Altman Z-Score distress threshold (Z > 1.81) will fall below it within two quarters. The Z ≤ 1.81 threshold was validated as the strongest prediction target across five thresholds tested (1.23, 1.50, 1.81, 2.50, 2.99), achieving the highest discriminative power.
+**Main model** (~1,560 non-financial companies scored): Predicts Z-Score zone transitions — the likelihood a company currently above the Altman Z-Score distress threshold (Z > 1.81) will fall below it within two quarters. This is a proxy for financial distress, not a bankruptcy prediction, and because the Z-Score is also an input, part of the model's accuracy comes from companies already close to the line (see [Validation](#validation)).
 
-**Financial sector model** (~258 companies — banks, insurance, REITs, other financial): Uses sector-specific distress definitions calibrated against historical sector distress events:
+**Financial sector model** (~600 companies scored — banks, insurance, REITs, other financial): Uses sector-specific distress definitions, all calculated from reported financials:
 
 | Sector | Distress Definition |
 |--------|-------------------|
-| Banks | NPL Ratio > 5% OR Texas Ratio > 100% OR ROA < -0.5% OR Loan Loss Provisions/Loans > 0.5% |
-| Insurance | Combined Ratio > 120% OR 2 consecutive quarters of negative NI/NPE |
+| Banks | ROA < -0.5% OR Loan Loss Provisions/Loans > 0.5% (quarterly). NPL and Texas Ratio not used until a reported NPL item is available; Reserve Ratio (loan loss allowance / gross loans) is shown as a stand-in, not used in the label |
+| Insurance | 2 consecutive quarters of negative NI/NPE (Combined Ratio not used: our calculation does not reconcile with reported values) |
 | REITs | Interest Coverage < 1.5x AND Debt/Assets > 65% |
 | Other Financial | ROA < -1% AND negative net income |
 
-Removing financial companies from the main model improved its AUC by +3.4 percentage points.
+Financial companies are excluded from the main model's training and scoring.
 
 ---
 
@@ -35,7 +35,7 @@ Removing financial companies from the main model improved its AUC by +3.4 percen
 | Universe | ~906 non-financial companies | ~258 financial companies |
 | Lookback window | 6 quarters | 6 quarters |
 | Target | Z-Score zone transition (Z > 1.81 → Z ≤ 1.81) | Sector-specific distress entry |
-| Class weighting | Balanced | scale_pos_weight = 3× (penalizes missed distress) |
+| Class weighting | None | None (tested: up-weighting distress 3× gave the same AUC but inflated probabilities) |
 
 ### Feature Engineering
 
@@ -47,7 +47,7 @@ Each model engineers features from a **6-quarter lookback window** per indicator
 |-----------|----------|
 | Altman Z-Score | Composite financial health |
 | Quick Ratio | Liquidity |
-| EBIT / Total Assets | Profitability |
+| EBIT / Total Assets | Profitability (EBIT = reported Operating Income; EBITDA = Operating Income + D&A, our calculation) |
 | Debt / EBITDA | Leverage |
 | Total Liabilities / Total Assets | Leverage |
 | Factiva Sentiment Signals | Market signal |
@@ -58,50 +58,56 @@ Each model engineers features from a **6-quarter lookback window** per indicator
 
 ## Validation
 
-Both models were validated using **walk-forward temporal backtesting** — the gold standard for financial time-series models. The data is split chronologically, never randomly. Each fold trains on all prior quarters and predicts the next unseen quarter, exactly simulating how the model would perform in production. This prevents any future data from leaking into training.
+Both models are validated with **walk-forward temporal backtesting**: for each quarter, a model is trained only on outcomes that were already known at that point, then scores that quarter. The score is compared with what actually happened over the next two quarters. Data is never split randomly. (`model/backtest.py`; results in `model/data/backtest_metrics.json`.)
 
-### Performance
+The validation was rebuilt in December 2026 after an audit found problems that inflated the original figures:
 
-**Main model (non-financial):**
+- the training window included one quarter of future outcomes (fixed)
+- companies that stopped reporting were counted as "stayed healthy" (now excluded as unknown)
+- delisted companies were missing from the history (survivorship bias; now included)
+- full-year figures were stored as quarterly values and multiplied by 4, inflating Z-Scores (fixed)
+- market cap was today's value rather than the quarter-end value (fixed)
 
-| Metric | Value | What It Means |
-|--------|-------|---------------|
-| Walk-forward pooled AUC | 0.933 | Robust discrimination across all time periods |
-| Single-split AUC | 0.922 | Top-decile for Z-Score transition models |
-| PR-AUC | 0.354 | Strong precision-recall at a 3.3% base rate |
-| Brier Score | 0.037 | Well-calibrated probability estimates |
+### Performance (honest walk-forward, Q4 2021 – Q1 2026)
 
-**Financial sector model:**
+**Main model (non-financial):** 28,452 company-quarters; 3,076 crossed into the distress zone (10.8% base rate).
 
-| Metric | Value | What It Means |
-|--------|-------|---------------|
-| Walk-forward pooled AUC | 0.884 | Strong discrimination using sector-appropriate targets |
-| Walk-forward mean AUC | 0.895 ± 0.057 | Stable across 6 temporal folds |
-| PR-AUC | 0.373 | Effective at identifying rare sector distress |
-| Brier Score | 0.033 | Well-calibrated |
+| Check | AUC | PR-AUC | What it means |
+|-------|-----|--------|---------------|
+| Model | **0.885** | 0.48 | Ranks companies that will cross Z = 1.81 well above those that won't |
+| Z-Score alone | 0.71 | 0.32 | Baseline: the model adds substantially to the current Z-Score |
+| Z level + Z trend only (logistic, walk-forward) | 0.69 | 0.28 | Skeptic's baseline: the model is much more than "Z is falling" |
+| **Grey zone only (1.81 < Z ≤ 3), model** | **0.82** | 0.52 | The harder test, where the outcome is genuinely uncertain (21% base rate) |
+| Grey zone, Z-Score alone | 0.74 | 0.44 | |
+| Grey zone, Z level + Z trend | 0.64 | 0.37 | |
+| Shuffled labels | 0.48 | 0.12 | Sanity check: near chance, so the pipeline does not leak outcomes |
+| Trained without delisted companies | 0.883 | 0.48 | Survivorship has a negligible effect on accuracy |
+| Old walk-forward (one quarter of label overlap) | 0.896 | 0.53 | The leak that was fixed was worth about 1 AUC point |
 
-Per-sector AUC: Banks 0.858 · Insurance 0.801 · REITs 0.944 · Other Financial 0.931
+The pooled figures above also penalize a baseline whose probability level drifts from quarter to quarter. Averaging the AUC **within each quarter** (18 quarters) gives: model 0.89, Z level + trend 0.73, Z alone 0.72; in the grey zone, model 0.82, Z alone 0.74, Z level + trend 0.74. The model beats the Z level + trend baseline in the grey zone in all 18 quarters.
 
-### Operating characteristics (at 30% threshold)
+Calibration: average predicted probability 11.4% vs. 10.8% actual; Brier score 0.071. Within the grey zone, low and mid scores run slightly low (a 25% score corresponds to about 31% actual) and scores above 50% run slightly high (65% predicted, 59% actual). The probabilities are reliable for tiers, not as precise point estimates.
 
-- **Main model**: Precision 32%, Recall 56% — catches more than half of companies that will enter distress, with roughly 1-in-3 flags confirmed
-- **Financial model**: "Warning" tier flags highest sector-specific risk; "Alert" tier (15%+) flags emerging risk
+**How to read the 0.885.** The target is *the Altman Z-Score falling below 1.81 within two quarters*, and the model's inputs include the Z-Score itself, its trend and the ratios it is built from. Some of the 0.885 therefore comes from easy cases: companies already just above 1.81 and falling. The grey-zone result is the fairest single measure: where the call is genuinely uncertain, the model scores 0.82 against 0.74 for Z alone, clearly above the 0.75 bar set for a public claim. The defensible public claim is that the model **identifies companies likely to enter the Z-Score distress zone, and beats the Z-Score where the call is uncertain**, not that it predicts bankruptcy. The overall 0.885 should not be quoted without this context.
 
-### Model comparison
+Earlier versions of this README reported AUC 0.933 and PR-AUC 0.354 (3.3% base rate). Those figures came from the flawed pipeline described above and should not be used. The PR-AUC values are not directly comparable: the corrected Z-Scores put more companies near the threshold, which raises the base rate and, with it, PR-AUC.
 
-| Configuration | AUC |
-|--------------|-----|
-| Main: RF+GB, 6Q, excl. financials **(selected)** | 0.922 |
-| Main: RF+GB, 4Q, excl. financials | 0.892 |
-| Main: RF+GB, 4Q, with financials | 0.889 |
-| Financial: XGBoost+RF, 6Q, cost_ratio=3 **(selected)** | 0.884 |
-| Logistic Regression | 0.784 |
-| Baseline Z-Score only | 0.726 |
-| Simple Weighted Average | 0.436 |
+**Financial sector model:** 10,673 company-quarters; 455 entered sector-specific distress (4.3% base rate).
 
-### Survivor bias audit
+| Check | AUC | PR-AUC |
+|-------|-----|--------|
+| Model | **0.82** | 0.23 |
+| ROA alone | 0.57 | 0.10 |
+| Without sentiment | 0.82 | 0.23 |
+| Shuffled labels | 0.46 | 0.04 |
 
-9 companies went bankrupt during the study period. 5 were already in the Z-Score Distress Zone before the study began (ineligible for the transition target). Reconstructing the panel with the 1 captured transition (iRobot) changed AUC by ±0.2 pp — negligible. Survivor bias does not materially inflate model performance.
+Sentiment adds little to the financial model (0.819 vs 0.816). The model is unweighted: an up-weighted version (3×) ranked the same but inflated every probability. Even unweighted, high scores are overconfident: companies scored 30–50% entered distress about 26% of the time, and above 50% about 36%. Of companies in the Warning tier (≥ 30%), 29% entered distress; Alert or above (≥ 15%) catches 46% of all distress cases. Treat financial-model probabilities as a ranking, not a calibrated chance. A walk-forward calibration step (Platt and isotonic) was tested against a rule fixed in advance (lower Brier and calibration error, at most 0.005 AUC lost, better in most years) and rejected: both lowered AUC by about 0.02 and neither reduced calibration error, because the high-score overconfidence varies from year to year and a mapping learned from past years does not carry forward. Raw scores are kept; the test is re-run with each backtest (`financial_calibration_test` in `backtest_metrics.json`). Previously reported figures (AUC 0.884; per-sector 0.80–0.94) came from a version with calendar misalignment and broker-estimate inputs, and should not be used.
+
+### Known limitations of the validation
+
+- **Restated data, not point-in-time.** LSEG provides the latest restated financials, not what was published at the time. Restatements are uncommon, but they could flatter results slightly.
+- **Partial survivorship coverage.** 271 delisted US companies are included in training and validation (from LSEG's inactive-equity screen). LSEG's coverage of delistings is incomplete, so some failed companies are still missing.
+- **The target is a Z-Score zone, not bankruptcy.** See below.
 
 ---
 
@@ -110,9 +116,9 @@ Per-sector AUC: Banks 0.858 · Insurance 0.801 · REITs 0.944 · Other Financial
 - **Not a bankruptcy predictor.** The model predicts entry into financial distress zones, not bankruptcy filing. Many companies remain in distress for extended periods without filing. Bankruptcy involves legal, strategic, and market-access factors beyond financial ratios.
 - **Not investment advice.** For informational and journalistic purposes only. Does not constitute a buy, sell, or hold recommendation.
 - **Not real-time.** Financial data updates quarterly. Probabilities are static between updates, even if a company's situation changes rapidly.
-- **Not infallible.** At a 30% threshold, roughly 2 in 3 flagged companies will not enter distress. The model trades precision for recall — it aims to catch deterioration early, accepting some false alarms.
+- **Not infallible.** Many flagged companies will not enter distress; the model aims to catch deterioration early and accepts false alarms. Probabilities are calibrated on average (about 10% predicted vs. 10% actual), not guaranteed for any single company.
 - **Not explanatory.** The model identifies statistical patterns associated with distress transitions. It does not explain why a company is deteriorating. The indicator breakdown shows which inputs contribute most, but correlation is not causation.
-- **Not universal.** Companies with fewer than 6 quarters of financial history, no Z-Score data, or market cap below $5M are excluded from scoring.
+- **Not universal.** Companies with fewer than 6 quarters of financial history, no Z-Score data, or quarter-end market cap below $5M are excluded from scoring, as are SPACs and shell companies.
 
 ---
 
@@ -122,7 +128,7 @@ Per-sector AUC: Banks 0.858 · Insurance 0.801 · REITs 0.944 · Other Financial
 |------|----------|
 | Financial statements (balance sheet, income statement, cash flow) | LSEG |
 | Market data (market cap, price) | LSEG |
-| Bank-specific data (loan loss provisions, NPLs, deposits, NIM) | LSEG |
+| Bank-specific data (loan loss provisions and allowances, gross loans, deposits, NIM) | LSEG |
 | Insurance-specific data (combined ratio, net premiums earned) | LSEG |
 | REIT-specific data (debt service, interest coverage) | LSEG |
 | Sentiment signals (article counts, sentiment scores, weekly change) | Factiva Sentiment Signals |

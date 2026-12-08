@@ -138,3 +138,141 @@ python orchestrator.py --mode validate              # Check existing data qualit
 - Attach Cloud Scheduler triggers to Cloud Run Jobs
 - Set up GitHub token in Cloud Run for auto-PR creation after model-regen
 - First real run to populate fresh Q2_2026/Q3_2026 data
+
+---
+
+## LSEG Derived-Field Feasibility (analysis only — no code changes)
+
+**Question:** Can we calculate these ourselves from raw LSEG financials instead of pulling LSEG-derived ratios? How many companies do we gain/lose? Should LSEG ratios stay as cross-checks?
+
+Fields: Z-Score, EBIT/Assets, Debt/EBITDA, Liabilities/Assets, NPL Ratio, Combined Ratio, Working Capital, Receivables/Revenue, Stock Price (quarterly high/low/open)
+
+- [x] 1. Map each field: what we pull from LSEG today vs. what we already calculate (`model/indicators.py`, `model/sector_distress.py`, `lseg-bk-stats/lseg_financials.py`), and which raw inputs each needs
+- [x] 2. Coverage count per field across the 26 quarterly files (`api-data-pull/output/historical/`) and `model/data/financial_sector_lseg_data.csv`: LSEG-direct only / self-calc only / both / neither
+- [x] 3. Agreement check where both exist (e.g. LSEG Working Capital vs Current Assets − Current Liabilities): % within 1%, 5%, outliers
+- [x] 4. Model impact: how many companies gain or lose a Z-Score or 6-quarter eligibility under "self-calc only"
+- [x] 5. Flag fields we can't derive (e.g. quarterly price high/low/open, Combined Ratio components)
+- [x] 6. Recommendation: self-calc vs. LSEG-direct per field, and whether to keep LSEG ratios as QA checks
+- [x] 7. Write findings to `tasks/lseg_field_feasibility.md` and add review section here
+
+### Review
+- Analysis only; no code changed. Full findings in `tasks/lseg_field_feasibility.md`.
+- Z-Score, EBIT/TA, Debt/EBITDA, TL/TA, Recv/Revenue are already self-calculated in `model/indicators.py`. Model impact of "self-calc only": 0 companies lost or gained, 0 distress-zone flips.
+- Working Capital: self-calc matches LSEG 99.9% of the time and adds ~211 company-quarters. Self-calc it.
+- Quick Ratio (a model input, not on the list) can't be reproduced from raw fields. Keep LSEG.
+- Combined Ratio (14 of 36 insurers) needs claims/losses data we don't pull. Low impact: none above the 120% cutoff.
+- NPL Ratio (61 of 175 banks) depends on whether the guide has reported NPLs.
+- Stock open/high/low: display only. Drop.
+- Found: historical market cap is a pull-day snapshot applied to every quarter (affects the historical Z-Score X4 term). Also, Combined Ratio displays ×100 in the Finance table.
+
+---
+
+## LSEG Follow-ups: Quick Ratio backup, point-in-time Market Cap, Combined Ratio display
+
+**Context from LSEG redistribution doc (`lseg-financials-derived-data-redistribution-may-2024.xlsx`):**
+- Quick Ratio is defined by LSEG as (Total Current Assets − Total Inventory) ÷ Total Current Liabilities; "Total Current Assets less Inventory" (SCUI) and Total Inventory (AITL) are standard items → our backup can use LSEG's own formula.
+- Reported Non-Performing Loans (VRUQ), Total Gross Loans (ATGL), Losses/Benefits/Adjustments (SLBA), Underwriting & Commissions (EUAC), Net Premiums Earned (RPRE), Tangible Book Value (STBV), Shares Outstanding (QTCO) are all standard items → NPL / Texas / Combined Ratio can be our own calcs (follow-up, not in this task).
+- Market Cap / Price appear only as *current* values (MKTCAP, NPRICE). Historical market cap is not explicitly listed → publishing question for legal.
+- NPL / Combined Ratio only feed the financial model's distress *labels*, not its features. Removing both: positive training labels 179 → 175; banks ever-distressed 43 → 41; insurers 19 → 19. Main model unaffected.
+
+### Plan (revised 2026-12-07 after review)
+
+**Principle:** every published metric is our own calculation from approved raw LSEG items (Standard Financials tab). LSEG's own ratios are pulled only as sanity checks.
+
+**Market cap date:** market cap on each calendar quarter's last trading day, for every quarter (matches the sentiment window and the published quarter). Used in Z-Score; displayed market cap = latest completed quarter-end.
+
+**Decisions (2026-12-07):** vendor `lseg-bk-stats` into this repo (not under git; deploy scripts copy it from a laptop path). Port the financial-sector model here (Option B). Full retrain of both models once data changes are settled.
+
+**⚠ Findings from step 2 (2026-12-07) — need sign-off before continuing:**
+- **Historical "quarterly" data is annual data repeated.** `SDate: "FQ32025"` (historical.py / backfill_cashflow.py) and `SDate: "0FQ"/"-1FQ"` (lseg_pipeline.py) return the latest *fiscal-year* figures, not the quarter. In the stored files, 72–80% of consecutive quarters are identical, in 4-quarter blocks. The model's "× 4 to annualize" then multiplies annual EBIT/revenue/EBITDA by 4.
+- **Working syntax:** `{"SDate": "0", "EDate": "-N", "Period": "FQ0", "Frq": "FQ"}` returns true quarterly values plus period-end dates; `TR.CompanyMarketCap` in the same request is dated at calendar quarter-ends.
+- **lseg-data 2.1.1 + httpx 0.28 can't open a session.** Pinned `httpx<0.28` in both requirements files; local `.venv/` (gitignored) uses httpx 0.27.2.
+- **Confirmed TR fields:** Inventory `TR.F.InvntTot`; Gross Loans `TR.F.LoansGrossTot`; Loan Loss Allowance `TR.LoanLossAllowances`; Losses/Benefits/Adj. `TR.LossesBenefitsAndAdjustmentsTotal`; Underwriting & Commissions `TR.UnderwritingAndCommissions`; Amort. Policy Acq. Costs `TR.AmortizationOfPolicyAcquisitionCosts`; Net Premiums Earned `TR.F.NetPremEarned`. `TR.NonPerformingLoans` and `TR.TangibleBookValue` are broker estimates; reported NPL / TBV field names not found yet.
+
+Setup
+- [x] 0. **Vendor shared module** — copy `lseg_client.py` + `lseg_financials.py` into `api-data-pull/lseg/`; point `LSEG_MODULE_PATH` and the cloud deploy scripts at it (checked: no credentials in either file)
+
+Main model / main pipeline
+- [x] 1. **Combined Ratio display fix** — `src/App.jsx:230` drop `* 100`; `src/components/ScoreHistogram.jsx:26` `scale: 100` → `scale: 1`
+- [x] 2. **Probe LSEG** (done — see findings below) for the TR field names of the approved raw items we don't pull yet (Total Inventory; reported NPL, Gross Loans, Loan Loss Allowance, Losses/Benefits/Adjustments, Underwriting & Commissions, Amort. of Policy Acq. Costs, Net Premiums Earned, Tangible Book Value) and confirm coverage on a small sample
+- [x] 3. **Shared module** — add Total Inventory to `FUNDAMENTAL_FIELDS`; add `fetch_market_cap_asof(rics, date)` (market cap as of a given date)
+- [x] 4. **Own calcs primary** in `model/indicators.py`: Quick Ratio = (CA − Inventory) ÷ CL; Current Ratio = CA ÷ CL; Interest Coverage = EBITDA ÷ Interest Expense; Working Capital = CA − CL; Z-Score uses quarter-end market cap. Keep LSEG's ratio columns untouched, used only for checks
+- [x] 5. **Display values** — `financials` in `model_data.json` use our calcs (working capital, quick/current ratio) and quarter-end market cap; drop price open/high/low
+- [x] 6. **Sanity-check report** — new `api-data-pull/sanity_check.py`: our calc vs LSEG ratio per metric (% within 1% / 5%, list of outliers); hook into `validation.py` as a warning (not a blocker)
+- [x] 7. **Ongoing pulls** — `historical.py`, `orchestrator.py` financial mode, and `cloud/historical_job.py` pick up inventory + quarter-end market cap automatically
+- [x] 8. **Backfill** `api-data-pull/backfill_mcap_inventory.py` — inventory + quarter-end market cap for all 26 quarters into the existing CSVs (adds columns, overwrites nothing)
+
+Financial-sector model (port from `bankruptcy-model-papers` into this repo)
+- [x] 9a. Copy pull + label + train/score + history scripts into `model/financial/` (pull side in `api-data-pull/`); switch to named-quarter pulls aligned with the main pipeline's quarter files
+- [x] 9b. Pull approved raw items; NPL Ratio = reported NPL ÷ Gross Loans; Texas proxy = reported NPL ÷ Tangible Book Value; Combined Ratio = (Losses/Benefits/Adj. + Underwriting & Commissions + Amort. of Policy Acq. Costs) ÷ Net Premiums Earned × 100 (P&C insurers; not meaningful for life insurers). Broker-estimate fields kept only as sanity checks
+- [x] 10. Wire financial-sector refresh into `orchestrator.py` (financial + model-regen modes) so it updates every quarter like the main model
+
+Run + verify
+- [ ] 11. Run backfill + sanity check; report agreement of our calcs vs LSEG
+- [ ] 12. **Retrain both models** and regenerate `model_data.json`; before/after: active / distress / insufficient counts, zone flips, probability shifts, AUC
+Mid-quarter refresh
+- [ ] 13. New orchestrator mode `midquarter`: about halfway through a quarter, re-score the latest completed quarter with a mid-quarter market cap + quarter-to-date sentiment (no retrain, same model). Published as an "interim" update; quarter-end values stay the official record. Scheduled in `cloud/scheduler.yaml`
+
+- [ ] 14. Security check of new code; update `tasks/lseg_field_feasibility.md`; review section here
+
+### Progress notes (2026-12-07, retrain pass)
+- Steps 3–10 implemented: vendored module extended, `build_quarterly_panel.py` (backfill + ongoing via `--recent 3`), own calcs in `model/indicators.py`, `sanity_check.py`, `model/financial_model.py` (ported, calendar-aligned, reported inputs only), `model/sector_distress.py` (own calcs from panel), orchestrator `financial` mode → panel builder.
+- 9b deviations: NPL / Texas ratio stay null (no approved reported NPL item found yet); Combined Ratio not published (our calc does not reconcile).
+- Leakage / bias fixes in main model: walk-forward label gap (obs ≤ T-2), censored negatives dropped, financial companies excluded from main training/eligibility/isotonic, RF unweighted (calibration), cf_tl on TTM CFO.
+- Survivorship: delisted universe widened (LSEG screen without the "primary" flag, deduped by organization; FSS rows without a RIC no longer block delisted matches).
+- New `model/backtest.py`: honest walk-forward AUC / PR-AUC / Brier / calibration, Z-only baseline, shuffled labels, old-leaky comparison, trained-without-delisted comparison, sentiment-missingness check.
+- Step 13 (`midquarter` mode) not started — deferred until retrain results are reviewed.
+- Universe fix: original FSS→LSEG matching had failed for 4,740 companies (incl. Apple, Microsoft, Walmart, Ford). `api-data-pull/rematch_unmatched.py` retried them → 3,481 newly verified; LSEG universe 2,643 → ~6,100 active RICs.
+- FSS API key rejected (403 "Authentication failed", code 1011003) on all FSS endpoints. Q2–Q3 2026 have no sentiment; re-run `build_quarterly_panel.py --recent 3` once the key is renewed, then re-score. Training/backtest quarters (≤ Q1 2026) already have sentiment.
+- Financial model now includes FSS sentiment features (toggle `USE_FSS`); backtest compares with vs without.
+- LSEG client: `signon_control=True` in the panel builder so a crashed run's session can't block the next one (user approved 2026-12-07).
+- Z-Score bug in the published data confirmed: old "quarterly" columns held fiscal-YEAR values and were then ×4 (e.g. KO revenue $47.9B labelled quarterly). Published Z inflated (KO 7.7 → 4.9, PG 9.0 → 5.3, NKE 8.4 → 3.9); ~230 companies shown as healthy are in the distress zone with correct inputs.
+- Universe rules (user, 2026-12-07): exclude SPACs/shells (FSS "Shell Company" industry, or SPAC-style name when industry is blank/holding/investment) from training, scoring and output; $5M market-cap floor for ALL companies (main + financial model + published output).
+- Sanity check: Interest Coverage made informational (LSEG uses single-quarter + different interest definition; ours TTM).
+
+### Progress notes (2026-12-08, approved changes)
+- [x] EBIT / EBITDA are now our own calcs from approved items: EBIT = Operating Income (SOPI), EBITDA = Operating Income + D&A (`TR.F.DeprDeplAmortTot`; missing D&A treated as 0). LSEG `TR.EBIT` / `TR.EBITDA` pulled only as `LSEG_EBIT` / `LSEG_EBITDA` informational sanity checks (measured: median diff ~1.5%, ~60% within 5%).
+- [x] Reserve Ratio (banks) = |loan loss allowance| ÷ gross loans, shown in place of NPL Ratio in the finance table, histogram, Lab page, Excluded Sectors page and company detail (warn > 3%). Labelled as a stand-in, not NPL. `npl_ratio` stays null until the VRUQ field code is found. Not used in the distress label.
+- [x] Financial model unweighted (`COST_RATIO = 1`): same AUC, better calibration.
+- [x] Docs (README, About) updated for the three changes.
+- [x] Full re-pull → sanity check → recreate Q1 2026 → full backtest → Q3 2026 draft
+- [x] Fill pending numbers in README / About (grey zone, Z level+trend, financial)
+- [x] Z level+trend baseline fixed (log Z, arcsinh trend; raw-Z logit ranked worse than Z itself). Added per-quarter mean AUC to backtest (pooled AUC penalizes quarter-to-quarter calibration drift).
+- Results: main 0.885 (grey zone 0.82 vs Z alone 0.74; beats Z+trend in 18/18 quarters), shuffled 0.48, no-delisted 0.883, old leaky 0.896. Financial 0.82 (ROA-only 0.57, no-sentiment 0.82, shuffled 0.46); high financial scores overconfident (Warning tier 29% actual).
+
+## Review (2026-12-08)
+
+**What changed in the retrain pass (2026-12-07 / 08)**
+- Leakage fixed: walk-forward label gap (train only on outcomes known at T), censored "healthy" labels dropped. Old leaky version scored 0.896 vs 0.885 honest.
+- Survivorship: 271 delisted companies in the panel; training without them changes AUC by 0.002.
+- Data bugs fixed: fiscal-year values stored as quarterly ×4 (inflated published Z-Scores), today's market cap used for past quarters, ~4,700 failed FSS→LSEG matches (incl. Apple, Microsoft).
+- Inputs: reported, approved items only; EBIT/EBITDA our own calcs; LSEG-derived ratios used only as sanity checks.
+- Universe: SPACs/shells excluded; $5M market-cap floor everywhere (1,561 excluded in Q3 2026).
+- Financial model: calendar-aligned, sentiment added (adds ~0.003 AUC), unweighted.
+- Reserve Ratio replaces NPL Ratio in the UI as a labelled stand-in.
+
+**Validation (Q4 2021 – Q1 2026, walk-forward)**
+- Main 0.885; grey zone 0.82 vs Z alone 0.74 (beats Z+trend in 18/18 quarters); shuffled 0.48; calibration 11.4% predicted vs 10.8% actual.
+- Financial 0.82 vs ROA alone 0.57; shuffled 0.46; high scores overconfident (Warning tier: 29% actual).
+
+**Q3 2026 draft (`model/data/draft_Q3_2026/`) vs published Q1 2026**
+- 3,848 companies (published 1,721): 1,512 healthy main scored (906), 1,144 in distress zone (348), 81 insufficient, 1,111 financial (Warning 22 / Alert 34→30).
+- Healthy main companies: median probability 2.7% (published 2.2%), 156 at ≥ 30% (76).
+- Rank correlation with published 0.61 on common companies; 225 published-healthy companies now in the distress zone (mostly the Z-Score inflation bug).
+- Q1 recreated → Q3 draft: rank correlation 0.92, stable.
+
+**Security review**
+- No credentials moved, printed or hardcoded; `.env` untouched. Only SHA fingerprints were ever shown.
+- Frontend receives only computed metrics/probabilities; no new inputs, endpoints or secrets. React renders values as text (no HTML injection).
+- Rematch script writes a backup before overwriting the match cache.
+- Open: cloud deploy scripts pass credentials as plain env vars; recommend Secret Manager (not changed).
+
+**Not done / next**
+- Publish: draft not copied to `src/data/model_data.json`; validation gates (count / distress / completeness) fail by design against the old baseline and need a one-time manual approval.
+- FSS key renewal → `build_quarterly_panel.py --recent 3` → re-score (Q2–Q3 2026 currently have no sentiment).
+- VRUQ NPL field code; `midquarter` mode; cloud deploy test of the new pipeline.
+
+### Financial-model calibration test (2026-12-08)
+- [x] Added optional walk-forward calibration (`CALIBRATION` = None / "platt" / "isotonic") to `model/financial_model.py`; calibrator for quarter T fitted only on earlier out-of-sample scores with known outcomes (obs ≤ T-2), min 30 past positives.
+- [x] Backtest compares raw vs Platt vs isotonic against a rule fixed before results: lower Brier, lower ECE, ≤ 0.005 AUC loss, ECE better in most years.
+- Result: raw AUC 0.819 / Brier 0.0379 / ECE 0.014; Platt 0.801 / 0.0378 / 0.018 (ECE better 3/6 years); isotonic 0.798 / 0.0386 / 0.019. **Neither passed → not used (`CALIBRATION = None`).** High-score overconfidence persisted after calibration (top bin: Platt 59% predicted vs 31% actual) — it varies by year, so past mappings don't transfer. Correction: the main model does not calibrate probabilities either; its isotonic step is a Z → historical-rate lookup for display.

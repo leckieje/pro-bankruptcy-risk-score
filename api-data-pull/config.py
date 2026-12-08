@@ -14,7 +14,7 @@ CACHE_DIR = PIPELINE_DIR / "cache"
 OUTPUT_DIR = PIPELINE_DIR / "output"
 HISTORICAL_OUTPUT_DIR = OUTPUT_DIR / "historical"
 
-LSEG_MODULE_PATH = "/Users/leckiej/Documents/sandbox/lseg-bk-stats"
+LSEG_MODULE_PATH = str(PIPELINE_DIR / "lseg")  # vendored copy of lseg-bk-stats
 
 FSS_CHUNK_SIZE = 1000
 LSEG_BATCH_SIZE = 30

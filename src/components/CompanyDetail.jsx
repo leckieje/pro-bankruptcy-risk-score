@@ -247,7 +247,7 @@ function SectorMetrics({ metrics, sector }) {
   const items = []
 
   if (sector === 'bank' || !sector) {
-    if (metrics.npl_ratio != null) items.push({ label: 'NPL Ratio', value: (metrics.npl_ratio * 100).toFixed(2) + '%', warn: metrics.npl_ratio > 0.05 })
+    if (metrics.reserve_ratio != null) items.push({ label: 'Reserve Ratio', value: (metrics.reserve_ratio * 100).toFixed(2) + '%', warn: metrics.reserve_ratio > 0.03 })
     if (metrics.texas_ratio_proxy != null) items.push({ label: 'Texas Ratio', value: (metrics.texas_ratio_proxy * 100).toFixed(1) + '%', warn: metrics.texas_ratio_proxy > 1.0 })
   }
   if (metrics.roa != null) items.push({ label: 'ROA', value: (metrics.roa * 100).toFixed(2) + '%', warn: metrics.roa < -0.005 })

@@ -9,7 +9,7 @@ const NUMERIC_COLUMNS = new Set([
   'Z-Score', 'Receivables to Revenue', 'Debt to EBITDA', 'Debt/EBITDA', 'Quick Ratio',
   'Market Capitalization', 'Market Cap', 'Current Open Price', '52-Week High Price', '52-Week Low Price',
   'Liabilities/Assets', 'ROA', 'Int. Coverage', 'Sentiment',
-  'Debt/Assets', 'NPL Ratio', 'Combined Ratio',
+  'Debt/Assets', 'Reserve Ratio', 'Combined Ratio',
 ])
 
 function formatDebtEbitda(value, row) {
@@ -26,7 +26,7 @@ function formatDebtEbitda(value, row) {
   return { text: value, color: undefined }
 }
 
-const PERCENT2_COLUMNS = new Set(['Liabilities/Assets', 'ROA', 'Sentiment', 'Debt/Assets', 'NPL Ratio', 'Combined Ratio'])
+const PERCENT2_COLUMNS = new Set(['Liabilities/Assets', 'ROA', 'Sentiment', 'Debt/Assets', 'Reserve Ratio', 'Combined Ratio'])
 const ROUND2X_COLUMNS = new Set(['Quick Ratio', 'Debt/EBITDA', 'Int. Coverage'])
 
 function formatCell(col, value, isScored, row) {

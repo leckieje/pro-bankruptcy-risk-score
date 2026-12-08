@@ -33,13 +33,21 @@ warnings.filterwarnings('ignore')
 from .config import (
     HISTORICAL_DATA_DIR, FRONTEND_DATA_DIR, MODEL_DATA_DIR,
     DISTRESS_THRESHOLD, LOOKBACK, N_ESTIMATORS, MAX_DEPTH_RF,
-    MAX_DEPTH_GB, LEARNING_RATE, INDICATORS, INDICATOR_ORDER,
+    MAX_DEPTH_GB, LEARNING_RATE, INDICATORS, INDICATOR_ORDER, RF_CLASS_WEIGHT,
+    MIN_MARKET_CAP, SHELL_INDUSTRIES, SPAC_NAME_PATTERN, SPAC_NAME_INDUSTRIES,
 )
-from .indicators import compute_z_score_capped, compute_absolute_indicators
-from .sector_distress import is_excluded_sector, load_sector_data, build_sector_metrics_by_ticker
+from .indicators import (
+    compute_absolute_indicators, annual_flow, market_cap, working_capital,
+    quick_ratio, current_ratio, interest_coverage,
+)
+from .sector_distress import is_excluded_sector, build_sector_metrics
+from . import financial_model
 
-FINANCIAL_FORECAST_PATH = MODEL_DATA_DIR / "forecast_predictions_financial.csv"
-FINANCIAL_HISTORY_PATH = MODEL_DATA_DIR / "financial_history.json"
+# Financial-sector companies (banks, insurers, REITs, ...) are scored by the
+# separate financial model. Z-Score is not meaningful for them, so they are
+# excluded from the main model's training labels and eligible sets.
+FINANCIAL_CODES = set()
+
 
 
 # =============================================================================
@@ -58,6 +66,14 @@ def discover_quarters(data_dir):
     return quarters
 
 
+def is_spac_or_shell(df):
+    """SPACs and shell companies: FSS 'Shell Company' industry or a SPAC-style name."""
+    industry = df["Industry"].fillna("")
+    name = (df["Company"].fillna("").str.contains(SPAC_NAME_PATTERN, case=False, regex=True)
+            & industry.isin(SPAC_NAME_INDUSTRIES))
+    return industry.isin(SHELL_INDUSTRIES) | name
+
+
 def load_all_quarter_data(quarters, data_dir):
     print(f"Loading {len(quarters)} quarters...")
     all_data = OrderedDict()
@@ -66,14 +82,17 @@ def load_all_quarter_data(quarters, data_dir):
     for q in quarters:
         filepath = data_dir / f"{q}.csv"
         df = pd.read_csv(filepath)
+        df = df.drop_duplicates("CompanyCode")
+        df = df[~is_spac_or_shell(df)]
         indicators = compute_absolute_indicators(df)
         indicators.index = df["CompanyCode"].values
 
-        if "IQ_NET_CASHFLOW_OP_Q" in df.columns:
-            tl = df["IQ_TOTAL_LIAB_Q"].replace(0, np.nan)
-            cf_tl = (df["IQ_NET_CASHFLOW_OP_Q"] * 4) / tl
-            cf_tl = cf_tl.clip(-10, 10).replace([np.inf, -np.inf], np.nan)
-            indicators["cf_tl"] = cf_tl.values
+        tl = df["IQ_TOTAL_LIAB_Q"].replace(0, np.nan)
+        cf_tl = annual_flow(df, "IQ_NET_CASHFLOW_OP") / tl
+        indicators["cf_tl"] = cf_tl.clip(-10, 10).replace([np.inf, -np.inf], np.nan).values
+
+        fin = df.loc[df["Industry"].fillna("").map(is_excluded_sector), "CompanyCode"]
+        FINANCIAL_CODES.update(fin.tolist())
 
         all_data[q] = indicators
         raw_data[q] = df.set_index("CompanyCode")
@@ -85,7 +104,17 @@ def load_all_quarter_data(quarters, data_dir):
 # FEATURE ENGINEERING
 # =============================================================================
 
+_FEATURE_CACHE = {}
+
+
 def engineer_features_for_company(all_data, quarters, company, obs_idx, indicators_to_use):
+    key = (company, obs_idx, tuple(indicators_to_use))
+    if key not in _FEATURE_CACHE:
+        _FEATURE_CACHE[key] = _engineer_features(all_data, quarters, company, obs_idx, indicators_to_use)
+    return dict(_FEATURE_CACHE[key])
+
+
+def _engineer_features(all_data, quarters, company, obs_idx, indicators_to_use):
     lookback_qs = quarters[obs_idx - LOOKBACK + 1: obs_idx + 1]
     features = {}
 
@@ -163,13 +192,17 @@ def generate_labels(all_data, quarters, obs_start_idx, obs_end_idx):
         fut_z2 = z_panel[fut_q2]
 
         not_distress = obs_z.notna() & (obs_z > DISTRESS_THRESHOLD)
+        not_distress &= ~obs_z.index.isin(FINANCIAL_CODES)
         crossed = not_distress & (
             (fut_z1.notna() & (fut_z1 <= DISTRESS_THRESHOLD)) |
             (fut_z2.notna() & (fut_z2 <= DISTRESS_THRESHOLD))
         )
-        stayed = not_distress & (
-            (fut_z1.isna() | (fut_z1 > DISTRESS_THRESHOLD)) &
-            (fut_z2.isna() | (fut_z2 > DISTRESS_THRESHOLD))
+        # A "stayed healthy" label needs BOTH future quarters observed. Companies
+        # that stop reporting (delisted, bankrupt, acquired) are censored, not
+        # counted as healthy — counting them as 0 biases the model toward survivors.
+        stayed = not_distress & ~crossed & (
+            fut_z1.notna() & (fut_z1 > DISTRESS_THRESHOLD) &
+            fut_z2.notna() & (fut_z2 > DISTRESS_THRESHOLD)
         )
 
         for company in z_panel.index[crossed | stayed]:
@@ -186,7 +219,7 @@ def generate_labels(all_data, quarters, obs_start_idx, obs_end_idx):
 def train_ensemble(X_train, y_train):
     rf = RandomForestClassifier(
         n_estimators=N_ESTIMATORS, max_depth=MAX_DEPTH_RF,
-        min_samples_leaf=10, class_weight="balanced",
+        min_samples_leaf=10, class_weight=RF_CLASS_WEIGHT,
         random_state=42, n_jobs=-1,
     )
     gb = GradientBoostingClassifier(
@@ -205,14 +238,28 @@ def predict_ensemble(rf, gb, X_test):
     return (rf_probs + gb_probs) / 2
 
 
+def eligible_companies(all_data, q):
+    """Non-financial companies with a Z-Score above the distress line at quarter q."""
+    z = all_data[q]["z_score"]
+    mask = z.notna() & (z > DISTRESS_THRESHOLD) & ~z.index.isin(FINANCIAL_CODES)
+    return z.index[mask]
+
+
 # =============================================================================
 # HISTORICAL PROBABILITIES (walk-forward)
 # =============================================================================
 
-def generate_historical_probabilities(all_data, quarters):
+def generate_historical_probabilities(all_data, quarters, shuffle_labels=False, train_exclude=None):
     """
     Walk-forward: for each quarter T (where we have enough lookback),
-    train on all data through T-1 and predict probability at T.
+    train only on labels whose outcomes are known at T, then predict at T.
+
+    A training label observed at quarter t needs outcomes at t+1 and t+2, so
+    t must be <= T-2. (Previously t <= T-1 was used, which put the outcome at
+    T+1 — a quarter in the future — into the training set.)
+
+    shuffle_labels / train_exclude are only used by model/backtest.py
+    (shuffled-label sanity check and survivorship comparison).
     """
     print("\nGenerating historical probabilities (walk-forward)...")
     n_quarters = len(quarters)
@@ -223,7 +270,12 @@ def generate_historical_probabilities(all_data, quarters):
     for eval_idx in range(first_predict_idx, n_quarters):
         print(f"  Quarter {quarters[eval_idx]} (idx {eval_idx})...", end="", flush=True)
 
-        train_labels = generate_labels(all_data, quarters, LOOKBACK - 1, eval_idx - 1)
+        train_labels = generate_labels(all_data, quarters, LOOKBACK - 1, eval_idx - 2)
+        if train_exclude:
+            train_labels = train_labels[~train_labels["CompanyCode"].isin(train_exclude)]
+        if shuffle_labels and len(train_labels):
+            train_labels = train_labels.assign(
+                label=np.random.default_rng(eval_idx).permutation(train_labels["label"].values))
         if len(train_labels) == 0 or train_labels["label"].nunique() < 2:
             print(" skipped (no training data)")
             continue
@@ -248,9 +300,7 @@ def generate_historical_probabilities(all_data, quarters):
             print(" skipped (insufficient lookback)")
             continue
 
-        companies_at_q = all_data[current_q].index[all_data[current_q]["z_score"].notna()]
-        above_distress = all_data[current_q].loc[companies_at_q, "z_score"] > DISTRESS_THRESHOLD
-        eligible = companies_at_q[above_distress]
+        eligible = eligible_companies(all_data, current_q)
 
         if len(eligible) == 0:
             print(" no eligible companies")
@@ -303,9 +353,7 @@ def generate_toggle_states_and_shap(all_data, quarters):
     train_medians_all = X_train_all.median()
 
     latest_q = quarters[latest_idx]
-    companies_at_q = all_data[latest_q].index[all_data[latest_q]["z_score"].notna()]
-    above_distress = all_data[latest_q].loc[companies_at_q, "z_score"] > DISTRESS_THRESHOLD
-    eligible = companies_at_q[above_distress]
+    eligible = eligible_companies(all_data, latest_q)
     print(f"  Eligible companies at {latest_q}: {len(eligible)}")
 
     X_current_all = engineer_features_batch(all_data, quarters, eligible, latest_idx, INDICATORS)
@@ -367,15 +415,17 @@ def generate_toggle_states_and_shap(all_data, quarters):
         key = "".join(str(b) for b in combo)
         active_indicators = [INDICATORS[i] for i, b in enumerate(combo) if b == 1]
 
+        # No indicators → the model knows nothing → historical base rate
+        base_rate = round(float(np.mean(y_train)), 4)
         if len(active_indicators) == 0:
             for company in eligible:
-                toggle_results[company][key] = round(float(base_value), 4)
+                toggle_results[company][key] = base_rate
             continue
 
         combo_cols = cols_for_indicators(active_indicators)
         if len(combo_cols) == 0:
             for company in eligible:
-                toggle_results[company][key] = round(float(base_value), 4)
+                toggle_results[company][key] = base_rate
             continue
 
         X_train_combo = X_train_all[combo_cols].fillna(train_medians_all[combo_cols])
@@ -415,7 +465,7 @@ def build_isotonic_lookup(all_data, quarters):
             continue
         for code in z_obs.index:
             zo = z_obs.get(code, np.nan)
-            if pd.isna(zo) or zo <= DISTRESS_THRESHOLD:
+            if pd.isna(zo) or zo <= DISTRESS_THRESHOLD or code in FINANCIAL_CODES:
                 continue
             zf1 = z_fut1.get(code, np.nan)
             zf2 = z_fut2.get(code, np.nan)
@@ -423,6 +473,8 @@ def build_isotonic_lookup(all_data, quarters):
                 (not pd.isna(zf1) and zf1 <= DISTRESS_THRESHOLD) or
                 (not pd.isna(zf2) and zf2 <= DISTRESS_THRESHOLD)
             )
+            if not crossed and (pd.isna(zf1) or pd.isna(zf2)):
+                continue  # censored — outcome unknown
             rows.append({"z_score": zo, "crossed": crossed})
 
     obs = pd.DataFrame(rows)
@@ -524,85 +576,79 @@ def safe_int(val):
 
 
 def build_financials(raw_data, quarters, company):
-    """Build the financial data object for the data table."""
+    """Financial data object for the data table. All ratios are our own calcs."""
     latest_q = quarters[-1]
     if company not in raw_data[latest_q].index:
         return None
 
-    row = raw_data[latest_q].loc[company]
-    financials = {}
+    df = raw_data[latest_q].loc[[company]]
+    row = df.iloc[0]
+    one = lambda s: safe_float(s.iloc[0])
+    f = {}
 
-    financials["company"] = row.get("Company", "")
-    financials["ticker"] = row.get("Ticker", "")
-    financials["industry"] = row.get("Industry", "")
-
-    financials["quick_ratio"] = safe_float(row.get("IQ_QUICK_RATIO"))
-    financials["current_ratio"] = safe_float(row.get("IQ_CURRENT_RATIO"))
-    financials["working_capital"] = safe_float(row.get("IQ_WORKING_CAP_Q"))
-    financials["cash_equiv"] = safe_float(row.get("IQ_CASH_EQUIV_Q"))
+    text = lambda v: "" if v is None or pd.isna(v) else str(v)
+    f["company"] = text(row.get("Company"))
+    f["ticker"] = text(row.get("Ticker"))
+    f["industry"] = text(row.get("Industry"))
+    f["quarter"] = latest_q
+    f["period_end"] = None if pd.isna(row.get("PeriodEnd")) else str(row.get("PeriodEnd"))
+    f["reporting_basis"] = None if pd.isna(row.get("ReportingBasis")) else str(row.get("ReportingBasis"))
 
     ta = safe_float(row.get("IQ_TOTAL_ASSETS_Q"))
     tl = safe_float(row.get("IQ_TOTAL_LIAB_Q"))
-    ebitda = safe_float(row.get("IQ_EBITDA_Q"))
-
     debt = safe_float(row.get("IQ_TOTAL_DEBT_Q"))
-    financials["debt_ebitda"] = safe_float(
-        debt / (ebitda * 4) if debt is not None and ebitda and ebitda != 0 else None
-    )
-    financials["tl_ta"] = safe_float(tl / ta if tl is not None and ta and ta != 0 else None)
-    financials["interest_coverage"] = safe_float(row.get("IQ_INT_COVERAGE"))
-    financials["total_debt"] = safe_float(row.get("IQ_TOTAL_DEBT_Q"))
-    financials["total_liabilities"] = tl
-    financials["current_liabilities"] = safe_float(row.get("IQ_TOTAL_CL_Q"))
-    financials["interest_expense"] = safe_float(row.get("IQ_INT_EXP_Q"))
-    financials["total_equity"] = safe_float(row.get("IQ_TOTAL_EQUITY_Q"))
-
-    ebit = safe_float(row.get("IQ_EBIT_Q"))
-    financials["ebit_ta"] = safe_float(
-        (ebit * 4) / ta if ebit is not None and ta and ta != 0 else None
-    )
-    financials["ebitda"] = ebitda
-    financials["ebit"] = ebit
-    financials["gross_profit"] = safe_float(row.get("IQ_GP_Q"))
-    financials["net_income"] = safe_float(row.get("IQ_NET_INC_PARENT_Q"))
-    financials["operating_income"] = safe_float(row.get("IQ_OPER_INC_RE_Q"))
-    financials["retained_earnings"] = safe_float(row.get("IQ_RETAINED_EARNINGS_Q"))
-
-    cf_ops = safe_float(row.get("IQ_NET_CASHFLOW_OP_Q"))
-    financials["cf_operations"] = cf_ops
-    financials["cf_tl"] = safe_float(
-        (cf_ops * 4) / tl if cf_ops is not None and tl and tl != 0 else None
-    )
-
-    rev = safe_float(row.get("IQ_TOTAL_REV_Q"))
-    financials["sales_ta"] = safe_float(
-        (rev * 4) / ta if rev is not None and ta and ta != 0 else None
-    )
+    ebitda = one(annual_flow(df, "IQ_EBITDA"))
+    ebit = one(annual_flow(df, "IQ_EBIT"))
+    rev = one(annual_flow(df, "IQ_TOTAL_REV"))
+    cf_ops = one(annual_flow(df, "IQ_NET_CASHFLOW_OP"))
     recv = safe_float(row.get("IQ_TOTAL_RECEIV_Q"))
-    financials["recv_revenue"] = safe_float(
-        recv / rev if recv is not None and rev and rev != 0 else None
-    )
-    financials["total_revenue"] = rev
-    financials["accounts_receivable"] = safe_float(row.get("IQ_AR_RE_Q"))
-    financials["total_receivables"] = recv
+    div = lambda a, b: safe_float(a / b) if a is not None and b else None
 
-    financials["fss_score"] = safe_float(row.get("FSS_Score_Avg"))
-    financials["fss_max"] = safe_float(row.get("FSS_Score_Max"))
-    financials["fss_weekly_change"] = safe_float(row.get("FSS_Weekly_Change_Avg"))
-    financials["fss_articles"] = safe_int(row.get("FSS_Total_Articles"))
-    financials["fss_negative"] = safe_int(row.get("FSS_Negative_Articles"))
-    financials["fss_positive"] = safe_int(row.get("FSS_Positive_Articles"))
+    f["quick_ratio"] = one(quick_ratio(df))
+    f["current_ratio"] = one(current_ratio(df))
+    f["working_capital"] = one(working_capital(df))
+    f["interest_coverage"] = one(interest_coverage(df))
+    f["cash_equiv"] = safe_float(row.get("IQ_CASH_EQUIV_Q"))
+    f["debt_ebitda"] = div(debt, ebitda)
+    f["tl_ta"] = div(tl, ta)
+    f["ebit_ta"] = div(ebit, ta)
+    f["cf_tl"] = div(cf_ops, tl)
+    f["sales_ta"] = div(rev, ta)
+    f["recv_revenue"] = div(recv, rev)
 
-    financials["market_cap"] = safe_float(row.get("SP_MARKETCAP_Current"))
-    financials["price_high"] = safe_float(row.get("SP_PRICE_HIGH_Current"))
-    financials["price_low"] = safe_float(row.get("SP_PRICE_LOW_Current"))
-    financials["price_open"] = safe_float(row.get("SP_PRICE_OPEN_Current"))
+    # Flow items below are trailing twelve months
+    f["ebitda"] = ebitda
+    f["ebit"] = ebit
+    f["total_revenue"] = rev
+    f["cf_operations"] = cf_ops
+    f["gross_profit"] = one(annual_flow(df, "IQ_GP"))
+    f["net_income"] = one(annual_flow(df, "IQ_NET_INC_PARENT"))
+    f["operating_income"] = one(annual_flow(df, "IQ_OPER_INC_RE"))
+    f["interest_expense"] = one(annual_flow(df, "IQ_INT_EXP"))
 
-    financials["total_assets"] = ta
-    financials["current_assets"] = safe_float(row.get("SP_CURRENT_ASSETS_Q"))
-    financials["employees"] = safe_int(row.get("IQ_TOTAL_EMPLOYEES_Q"))
+    f["total_debt"] = debt
+    f["total_liabilities"] = tl
+    f["current_liabilities"] = safe_float(row.get("IQ_TOTAL_CL_Q"))
+    f["total_equity"] = safe_float(row.get("IQ_TOTAL_EQUITY_Q"))
+    f["retained_earnings"] = safe_float(row.get("IQ_RETAINED_EARNINGS_Q"))
+    f["accounts_receivable"] = safe_float(row.get("IQ_AR_RE_Q"))
+    f["total_receivables"] = recv
+    f["total_assets"] = ta
+    f["current_assets"] = safe_float(row.get("SP_CURRENT_ASSETS_Q"))
 
-    return financials
+    f["fss_score"] = safe_float(row.get("FSS_Score_Avg"))
+    f["fss_max"] = safe_float(row.get("FSS_Score_Max"))
+    f["fss_weekly_change"] = safe_float(row.get("FSS_Weekly_Change_Avg"))
+    f["fss_articles"] = safe_int(row.get("FSS_Total_Articles"))
+    f["fss_negative"] = safe_int(row.get("FSS_Negative_Articles"))
+    f["fss_positive"] = safe_int(row.get("FSS_Positive_Articles"))
+
+    # Market cap on the last trading day of the latest completed quarter
+    # (publishable historical value, never today's snapshot). Prices dropped.
+    f["market_cap"] = one(market_cap(df))
+    f["market_cap_date"] = None if pd.isna(row.get("MarketCapDate")) else str(row.get("MarketCapDate"))
+
+    return f
 
 
 # =============================================================================
@@ -657,40 +703,29 @@ def main(data_dir=None, output_dir=None, no_frontend_copy=False):
     # Step 3: Build output JSON
     print("\nAssembling output...")
 
-    print("  Loading sector distress data...")
-    sector_data_raw = load_sector_data()
-    sector_by_ticker = build_sector_metrics_by_ticker(sector_data_raw)
-    print(f"  Sector metrics available for {len(sector_by_ticker)} financial companies")
-
-    financial_predictions = {}
-    if FINANCIAL_FORECAST_PATH.exists():
-        fin_df = pd.read_csv(FINANCIAL_FORECAST_PATH)
-        for _, row in fin_df.iterrows():
-            ticker = row.get('ticker', '')
-            if ticker:
-                financial_predictions[ticker] = {
-                    "probability": round(float(row['probability']), 4),
-                    "forecast_tier": row['forecast_tier'],
-                    "sector": row['sector'],
-                    "company": row.get('company', ''),
-                    "industry": row.get('industry', ''),
-                }
-        print(f"  Financial model predictions loaded for {len(financial_predictions)} companies")
-    else:
-        print(f"  WARNING: No financial forecast at {FINANCIAL_FORECAST_PATH}")
-
-    financial_history = {}
-    if FINANCIAL_HISTORY_PATH.exists():
-        with open(FINANCIAL_HISTORY_PATH) as f:
-            financial_history = json.load(f)
-        print(f"  Financial model history loaded for {len(financial_history)} companies")
-    else:
-        print(f"  WARNING: No financial history at {FINANCIAL_HISTORY_PATH}")
+    print("  Running financial-sector model (walk-forward)...")
+    fin_codes = sorted(FINANCIAL_CODES)
+    fin_history, fin_latest, fin_flags = financial_model.run(raw_data, quarters, fin_codes)
+    sector_by_code = build_sector_metrics(
+        raw_data[quarters[-1]], fin_flags[quarters[-1]], fin_codes)
+    print(f"  Financial model: {len(fin_latest)} scored, sector metrics for {len(sector_by_code)}")
 
     output = {}
     latest_q = quarters[-1]
 
-    all_companies_at_latest = all_data[latest_q].index[all_data[latest_q].notna().any(axis=1)]
+    # Only currently listed companies are published; delisted companies are
+    # used for training (survivorship fix) but not shown.
+    status = raw_data[latest_q].get("ListingStatus")
+    listed = set(raw_data[latest_q].index if status is None
+                 else raw_data[latest_q].index[status.fillna("active") == "active"])
+    has_any = all_data[latest_q].notna().any(axis=1) | all_data[latest_q].index.isin(FINANCIAL_CODES)
+    # $5M market-cap floor for every published company (unknown market cap
+    # stays in, shown as insufficient data)
+    mcap_latest = market_cap(raw_data[latest_q])
+    below_floor = set(mcap_latest.index[mcap_latest.notna() & (mcap_latest < MIN_MARKET_CAP)])
+    all_companies_at_latest = [c for c in all_data[latest_q].index[has_any]
+                               if c in listed and c not in below_floor]
+    print(f"  Excluded below ${MIN_MARKET_CAP/1e6:.0f}M market cap: {len(below_floor & listed)}")
     print(f"  Total companies with any indicator data: {len(all_companies_at_latest)}")
 
     for company in all_companies_at_latest:
@@ -712,15 +747,16 @@ def main(data_dir=None, output_dir=None, no_frontend_copy=False):
 
         ticker = ""
         if company in raw_data[latest_q].index:
-            ticker = str(raw_data[latest_q].loc[company].get("Ticker", ""))
+            t = raw_data[latest_q].loc[company].get("Ticker")
+            ticker = "" if t is None or pd.isna(t) else str(t)
 
         industry = financials.get("industry", "") if financials else ""
-        sector_excluded = is_excluded_sector(industry)
-        sector_metrics = sector_by_ticker.get(ticker) if ticker and sector_excluded else None
-        sector_model = financial_predictions.get(ticker) if ticker and sector_excluded else None
+        sector_excluded = company in FINANCIAL_CODES
+        sector_metrics = sector_by_code.get(company) if sector_excluded else None
+        sector_model = fin_latest.get(company) if sector_excluded else None
 
-        if sector_excluded and ticker and ticker in financial_history:
-            history = financial_history[ticker]
+        if sector_excluded:
+            history = fin_history.get(company, [])
             projection = None
             toggle_states = {}
             shap_vals = {}

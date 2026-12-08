@@ -32,7 +32,7 @@ const FINANCE_SIGNAL_GROUPS = [
   {
     cat: 'Sector-Specific',
     signals: [
-      { key: 'npl_ratio',         label: 'NPL Ratio',                  note: 'Banks' },
+      { key: 'reserve_ratio',     label: 'Reserve Ratio (loan loss allowance / gross loans)', note: 'Banks' },
       { key: 'combined_ratio',    label: 'Combined Ratio',             note: 'Insurance' },
     ],
   },
@@ -89,8 +89,8 @@ export default function ExcludedSectorsPage({
           Finance Sector Monitor
         </h3>
         <p>
-          Financial institutions are scored by a dedicated sector-specific model (XGBoost + Random Forest,
-          AUC 0.884) using domain-appropriate distress definitions. Banks, insurers, REITs, and other
+          Financial institutions are scored by a dedicated sector-specific model (XGBoost + Random Forest)
+          using domain-appropriate distress definitions calculated from reported financials. Banks, insurers, REITs, and other
           financial companies have tailored thresholds calibrated to their unique balance sheet structures.
           Risk tiers: <strong style={{ color: '#c0392b' }}>Warning ≥30%</strong>,{' '}
           <strong style={{ color: '#e67e22' }}>Alert ≥15%</strong>,{' '}

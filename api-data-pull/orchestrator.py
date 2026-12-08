@@ -127,88 +127,37 @@ def run_sentiment(batch_size=None, dry_run=False):
     })
 
 
-def run_financial(batch_size=None, full=False, dry_run=False):
+def run_financial(batch_size=None, full=False, dry_run=False, recent=3):
     """
-    Mode: financial — Full FSS + LSEG pull for the current quarter.
-    Catches newly-filed 10-Q/10-K financials.
+    Mode: financial — rebuild the latest completed calendar quarters from LSEG.
+
+    Uses build_quarterly_panel.py so ongoing pulls are built exactly like the
+    backfill: calendar-quarter alignment, TTM flows, quarter-end market cap,
+    delisted companies kept. The latest `recent` quarters are rewritten because
+    late filers and restatements keep landing for ~2 quarters after quarter end.
+    `--full` rewrites every quarter since the study start.
+    (batch_size is ignored; kept for CLI compatibility.)
     """
     logger.info("=" * 60)
-    logger.info("MODE: FINANCIAL SWEEP")
+    logger.info("MODE: FINANCIAL SWEEP (calendar-quarter panel)")
     logger.info("=" * 60)
 
-    from universe import snapshot_universe
-
-    # Step 1: Update universe
-    taxonomy_cache = CACHE_DIR / "fss_companies.json"
-    if taxonomy_cache.exists():
-        with open(taxonomy_cache) as f:
-            taxonomy = json.load(f)
-        from filters import filter_active_listed_usa, exclude_etfs
-        filtered = exclude_etfs(filter_active_listed_usa(taxonomy))
-        snapshot_universe(filtered)
-    else:
-        filtered = []
-
-    effective_batch = None if full else (batch_size or DEFAULT_BATCH_SIZE)
-
+    argv = [] if full else ["--recent", str(recent)]
     if dry_run:
-        logger.info(f"[DRY RUN] Would pull FSS + LSEG for {len(filtered)} companies")
-        _log_run("financial", "dry_run", {"companies": len(filtered)})
+        logger.info(f"[DRY RUN] Would run build_quarterly_panel.py {' '.join(argv)}")
+        _log_run("financial", "dry_run", {"args": argv})
         return
 
-    # Step 2: Run full pipeline (reuse main.py logic)
-    from fss_pipeline import run_fss_pipeline
-    from matching import run_matching
-    from lseg_pipeline import run_lseg_pipeline
-    from merge import merge_and_output
+    import build_quarterly_panel
+    build_quarterly_panel.main(argv)
 
-    fss_df = run_fss_pipeline(
-        batch_size=effective_batch,
-        lookback_days=DEFAULT_LOOKBACK_DAYS,
-        refresh_cache=False,
-    )
-    logger.info(f"FSS: {len(fss_df)} companies")
-
-    if fss_df.empty:
-        logger.error("No FSS data — aborting")
-        _log_run("financial", "failed", {"reason": "no_fss_data"})
-        return
-
-    match_df = run_matching(fss_df, refresh_cache=False)
-
-    _US_SUFFIXES = (".O", ".N", ".A", ".K", ".OQ", ".PK", ".NB")
-    verified_rics = match_df.loc[
-        match_df["verified"] == True, "lseg_ric"
-    ].tolist() if "verified" in match_df.columns else []
-    verified_rics = [
-        r for r in verified_rics
-        if r and any(r.endswith(s) for s in _US_SUFFIXES) and "^" not in r
-    ]
-
-    if verified_rics:
-        lseg_df = run_lseg_pipeline(verified_rics)
-    else:
-        import pandas as pd
-        lseg_df = pd.DataFrame()
-
-    output_path = merge_and_output(fss_df, match_df, lseg_df)
-    logger.info(f"Output: {output_path}")
-
-    # Step 3: Copy to historical directory as current quarter
-    quarter = _current_quarter_label()
-    hist_path = HISTORICAL_OUTPUT_DIR / f"{quarter}.csv"
-    HISTORICAL_OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-
-    import shutil
-    shutil.copy2(output_path, hist_path)
-    logger.info(f"Copied to historical: {hist_path}")
+    import sanity_check
+    warnings, _ = sanity_check.run(HISTORICAL_OUTPUT_DIR, n_quarters=min(recent, 2))
 
     _log_run("financial", "success", {
-        "companies_total": len(fss_df),
-        "lseg_rics": len(verified_rics),
-        "quarter": quarter,
+        "args": argv,
+        "sanity_warnings": warnings,
     })
-
 
 
 def _push_to_github(model_path: Path):
