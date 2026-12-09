@@ -16,7 +16,7 @@ It uses a **two-model system**, because the Altman Z-Score — the primary distr
 
 | Sector | Distress Definition |
 |--------|-------------------|
-| Banks | ROA < -0.5% OR Loan Loss Provisions/Loans > 0.5% (quarterly). NPL and Texas Ratio not used until a reported NPL item is available; Reserve Ratio (loan loss allowance / gross loans) is shown as a stand-in, not used in the label |
+| Banks | ROA < -0.5% OR Loan Loss Provisions/Loans > 0.5% (quarterly). NPL Ratio (non-performing loans / gross loans), Texas Ratio and Reserve Ratio (loan loss allowance / gross loans) are shown but not used in the label (adding NPL to the label is being tested) |
 | Insurance | 2 consecutive quarters of negative NI/NPE (Combined Ratio not used: our calculation does not reconcile with reported values) |
 | REITs | Interest Coverage < 1.5x AND Debt/Assets > 65% |
 | Other Financial | ROA < -1% AND negative net income |
@@ -132,6 +132,22 @@ Sentiment adds little to the financial model (0.819 vs 0.816). The model is unwe
 | Insurance-specific data (combined ratio, net premiums earned) | LSEG |
 | REIT-specific data (debt service, interest coverage) | LSEG |
 | Sentiment signals (article counts, sentiment scores, weekly change) | Factiva Sentiment Signals |
+
+---
+
+## Operations and Monitoring
+
+The pipeline runs as three Cloud Run jobs (`api-data-pull/cloud/deploy.sh`, schedules in `cloud/scheduler.yaml`). The quarterly panel and run-to-run state are kept in GCS between runs (`api-data-pull/gcs_sync.py`).
+
+| Job | When | What it does |
+|-----|------|--------------|
+| `financial` | Monthly (15th) | Rebuilds the latest 3 quarters from LSEG + Factiva (`build_quarterly_panel.py --recent 3`), then runs the sanity check of our ratios against LSEG's |
+| `model-regen` | Monthly (16th) | Retrains both models, scores the latest quarter, runs the **input drift check** and the validation gates; publishes only if validation passes |
+| `monitor` | Quarterly (20th of Feb / May / Aug / Nov) | Re-runs the honest walk-forward backtest and raises **monitoring alerts** |
+
+- **Drift check** (`model/drift.py`): compares the latest quarter's model inputs with the previous 8 quarters. It warns when an indicator's distribution shifts (PSI > 0.25), its coverage falls by more than 15 percentage points (for example, sentiment missing), or the universe changes by more than 15%.
+- **Monitoring alerts** (`model/monitor.py`): main AUC below 0.85, grey-zone AUC below 0.78 or less than 0.04 above Z alone, financial AUC below 0.78, shuffled-label AUC above 0.56 (possible leakage), main calibration off by more than 2 points, or any AUC falling more than 0.02 since the previous backtest.
+- Both only warn; alerts go to the run log and the email report.
 
 ---
 

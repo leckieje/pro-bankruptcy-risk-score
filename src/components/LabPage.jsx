@@ -362,6 +362,7 @@ function CorrelationMatrix({ monitorRows, financeRows, modelData }) {
     { key: 'ROA', label: 'ROA' },
     { key: 'Int. Coverage', label: 'Int. Coverage' },
     { key: 'Debt/Assets', label: 'Debt/Assets' },
+    { key: 'NPL Ratio', label: 'NPL Ratio' },
     { key: 'Reserve Ratio', label: 'Reserve Ratio' },
     { key: 'Combined Ratio', label: 'Combined Ratio' },
     { key: 'Quick Ratio', label: 'Quick Ratio' },

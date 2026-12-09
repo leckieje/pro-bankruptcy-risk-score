@@ -276,3 +276,29 @@ Mid-quarter refresh
 - [x] Added optional walk-forward calibration (`CALIBRATION` = None / "platt" / "isotonic") to `model/financial_model.py`; calibrator for quarter T fitted only on earlier out-of-sample scores with known outcomes (obs ≤ T-2), min 30 past positives.
 - [x] Backtest compares raw vs Platt vs isotonic against a rule fixed before results: lower Brier, lower ECE, ≤ 0.005 AUC loss, ECE better in most years.
 - Result: raw AUC 0.819 / Brier 0.0379 / ECE 0.014; Platt 0.801 / 0.0378 / 0.018 (ECE better 3/6 years); isotonic 0.798 / 0.0386 / 0.019. **Neither passed → not used (`CALIBRATION = None`).** High-score overconfidence persisted after calibration (top bin: Platt 59% predicted vs 31% actual) — it varies by year, so past mappings don't transfer. Correction: the main model does not calibrate probabilities either; its isotonic step is a Z → historical-rate lookup for display.
+
+### NPL (2026-12-08)
+- [x] 1. Pull `TR.F.LoansNonPerfImpair` as `FIN_NPL` (financial-sector fields); sanity check NPL % vs LSEG derived % (warns below 80% agreement)
+- [x] 2. Publish NPL Ratio (NPL / gross loans) and Texas Ratio proxy (NPL / (equity − goodwill − intangibles + allowance)) next to Reserve Ratio; UI columns restored
+- [ ] 3. Test adding NPL to the bank distress label in the FSS backtest (needs FIN_NPL history → full re-pull, not just --recent 3)
+- [x] Confirmed: TR.F.LoansNonPerfImpair = COA VRUQ (covers non-accrual, restructured and 90+ days past-due loans)
+- Note: a few tiny OTC banks have bad source equity / loan values (e.g. FBPI equity $0.03M) → absurd Texas ratios; review outliers before publishing
+
+## Production hardening (2026-12-09) — items that don't need the FSS key
+1. Quarterly monitoring
+   - [x] `model/monitor.py`: read `backtest_metrics.json`, check fixed floors (main AUC ≥ 0.85, grey zone ≥ 0.78 and ≥ Z alone + 0.04, financial ≥ 0.78, shuffled ≤ 0.56, main calibration |mean pred − base| ≤ 0.02) and drops vs the previous run (> 0.02 AUC) → list of alerts
+   - [x] Keep the previous run (`backtest_metrics_previous.json`) for the comparison
+   - [x] Orchestrator mode `monitor` (backtest --quick + monitor + drift); alerts go in the run log and the email report
+2. Drift check
+   - [x] `model/drift.py`: latest quarter vs the prior 8 quarters, per model indicator: PSI (warn > 0.25), non-missing share (warn if down > 15 pp), FSS coverage, universe size (warn if ±15%)
+   - [x] Run from the orchestrator after `model-regen`, results in the run log / report
+3. Texas Ratio data-quality rule
+   - [x] Null NPL / Reserve / Texas when gross loans > total assets or < 10% of total assets (bad loan data); null Texas when tangible equity + reserves < 1% of total assets. 7 of 336 banks affected (FBPI, BCCB, ESBS, BBT …)
+4. Cloud deploy (no Secret Manager — no permission)
+   - [x] Audit + fix image layout: copy new scripts, consistent paths (pipeline output dir == model input dir)
+   - [x] GCS sync of the panel: download before `financial` / `model-regen`, upload after `financial`
+   - [x] Default monthly run `--recent 3` (not `--full`); raise model-regen timeout
+   - [x] Local test: assemble the build context in a temp dir and run the orchestrator (`--dry-run` + imports + a small real model run on local data); no GCP calls
+   - [ ] Ask before any real Cloud Build / job update (outward-facing)
+- Found and fixed while doing 4: model-regen copied the NEW model_data.json to "previous" when none existed (validation compared the file with itself); weekly `sentiment` job retired (old file format; FSS now pulled by the financial sweep)
+- Open for user: (a) one-time upload of the local panel to GCS (or a cloud `--full` run) before the first cloud run; (b) validation gate "financial completeness ≥ 90%" fails on the new universe (~87%) → model-regen would never publish; (c) approve a real Cloud Build + job update

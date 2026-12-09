@@ -196,6 +196,7 @@ export default function App() {
     'Liabilities/Assets',
     'Debt/Assets',
     'Int. Coverage',
+    'NPL Ratio',
     'Reserve Ratio',
     'Combined Ratio',
     'Sentiment',
@@ -226,6 +227,7 @@ export default function App() {
           'ROA': m.roa != null ? m.roa * 100 : null,
           'Int. Coverage': m.interest_coverage ?? null,
           'Debt/Assets': m.debt_assets != null ? m.debt_assets * 100 : null,
+          'NPL Ratio': m.npl_ratio != null ? m.npl_ratio * 100 : null,
           'Reserve Ratio': m.reserve_ratio != null ? m.reserve_ratio * 100 : null,
           'Combined Ratio': m.combined_ratio ?? null, // already a percent (e.g. 97.0)
           'Quick Ratio': f.quick_ratio ?? null,

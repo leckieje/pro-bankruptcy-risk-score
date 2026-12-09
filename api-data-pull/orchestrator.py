@@ -11,12 +11,15 @@ Modes:
     model-regen — Full scoring pipeline → model_data.json (~20 min).
                   Only triggers when >=80% of companies have fresh quarter data.
     validate    — Run QA checks on existing model_data.json
+    monitor     — Quarterly: walk-forward backtest (--quick) + monitoring alerts
+                  (model/monitor.py). Alerts are logged and emailed.
 
 Usage:
     python orchestrator.py --mode sentiment
     python orchestrator.py --mode financial --full
     python orchestrator.py --mode model-regen
     python orchestrator.py --mode validate
+    python orchestrator.py --mode monitor
     python orchestrator.py --mode sentiment --dry-run
 """
 
@@ -148,8 +151,12 @@ def run_financial(batch_size=None, full=False, dry_run=False, recent=3):
         _log_run("financial", "dry_run", {"args": argv})
         return
 
+    import gcs_sync
+    if not full:
+        gcs_sync.pull_panel()          # --recent keeps older quarters + saved FSS
     import build_quarterly_panel
     build_quarterly_panel.main(argv)
+    gcs_sync.push_panel()
 
     import sanity_check
     warnings, _ = sanity_check.run(HISTORICAL_OUTPUT_DIR, n_quarters=min(recent, 2))
@@ -216,6 +223,9 @@ def run_model_regen(dry_run=False):
 
     from model.generate_frontend_data import main as generate_main
     from model.config import HISTORICAL_DATA_DIR, FRONTEND_DATA_DIR
+    import gcs_sync
+    gcs_sync.pull_panel()
+    gcs_sync.pull_state(["model_data_previous.json"])
 
     if not HISTORICAL_DATA_DIR.exists():
         logger.error(f"Historical data directory not found: {HISTORICAL_DATA_DIR}")
@@ -233,23 +243,28 @@ def run_model_regen(dry_run=False):
     elapsed = time.time() - start_time
     logger.info(f"Model generation completed in {elapsed:.0f}s")
 
+    # Input drift: does the latest quarter look like the training data? (warn only)
+    from model import drift
+    drift_warnings, drift_report = drift.run(HISTORICAL_DATA_DIR)
+    for w in drift_warnings:
+        logger.warning(f"Drift: {w}")
+
     # Run validation
     from validation import validate_model_data
     model_path = FRONTEND_DATA_DIR / "model_data.json"
 
-    # Save previous version for comparison
+    # Compare with the previously published version (if there is one). Never
+    # seed "previous" from the new file — that would compare it with itself.
     previous_path = FRONTEND_DATA_DIR / "model_data_previous.json"
-    if model_path.exists() and not previous_path.exists():
-        import shutil
-        shutil.copy2(model_path, previous_path)
-
-    is_valid, issues = validate_model_data(model_path, previous_path)
+    is_valid, issues = validate_model_data(
+        model_path, previous_path if previous_path.exists() else None)
 
     if not is_valid:
         logger.error(f"Validation FAILED: {issues}")
         _log_run("model-regen", "validation_failed", {
             "elapsed_seconds": elapsed,
             "issues": issues,
+            "drift_warnings": drift_warnings,
         })
         return
 
@@ -257,7 +272,9 @@ def run_model_regen(dry_run=False):
 
     # Generate and send change report
     from report import generate_change_report, send_email_report
-    report = generate_change_report(model_path, previous_path)
+    report = generate_change_report(model_path, previous_path if previous_path.exists() else None)
+    report += "\n\nINPUT DRIFT (latest quarter vs previous 8):\n" + (
+        "\n".join(f"  - {w}" for w in drift_warnings) if drift_warnings else "  none")
     logger.info("Change report:\n" + report)
     send_email_report(report)
 
@@ -267,11 +284,51 @@ def run_model_regen(dry_run=False):
     # Rotate: current becomes previous for next run
     import shutil
     shutil.copy2(model_path, previous_path)
+    gcs_sync.push_state(["model_data_previous.json"])
 
     _log_run("model-regen", "success", {
         "elapsed_seconds": elapsed,
         "output": str(model_path),
+        "drift_warnings": drift_warnings,
     })
+
+
+def run_monitor(dry_run=False):
+    """
+    Mode: monitor — quarterly health check of both models.
+    Re-runs the honest walk-forward backtest (quick: no shuffled / survivorship /
+    leak reruns) and checks it against fixed floors and the previous backtest.
+    """
+    logger.info("=" * 60)
+    logger.info("MODE: MONITOR")
+    logger.info("=" * 60)
+    if dry_run:
+        logger.info("[DRY RUN] Would run model.backtest --quick and model.monitor")
+        _log_run("monitor", "dry_run", {})
+        return
+
+    from model import backtest, monitor
+    import gcs_sync
+    gcs_sync.pull_panel()
+    gcs_sync.pull_state(["backtest_metrics.json"])   # becomes "previous" for the drop checks
+    start = time.time()
+    results = backtest.main(quick=True)
+    alerts = monitor.run()
+    gcs_sync.push_state(["backtest_metrics.json", "backtest_metrics_previous.json"])
+    status = "alerts" if alerts else "ok"
+    for a in alerts:
+        logger.warning(f"Monitor: {a}")
+    summary = {
+        "main_auc": results.get("main", {}).get("auc"),
+        "grey_zone_auc": results.get("main_grey_zone", {}).get("auc"),
+        "financial_auc": results.get("financial", {}).get("auc"),
+    }
+    from report import send_email_report
+    send_email_report(
+        "MODEL MONITOR — " + ("ALERTS" if alerts else "all metrics within bounds") + "\n\n"
+        + "\n".join(f"{k}: {v}" for k, v in summary.items()) + "\n\n"
+        + ("\n".join(f"  - {a}" for a in alerts) if alerts else ""))
+    _log_run("monitor", status, {"elapsed_seconds": round(time.time() - start), "alerts": alerts, **summary})
 
 
 def run_validate():
@@ -301,7 +358,7 @@ def parse_args():
     parser = argparse.ArgumentParser(description="Bankruptcy monitor pipeline orchestrator")
     parser.add_argument(
         "--mode", required=True,
-        choices=["sentiment", "financial", "model-regen", "validate"],
+        choices=["sentiment", "financial", "model-regen", "validate", "monitor"],
         help="Pipeline mode to run"
     )
     parser.add_argument(
@@ -342,6 +399,8 @@ def main():
         run_model_regen(dry_run=args.dry_run)
     elif args.mode == "validate":
         run_validate()
+    elif args.mode == "monitor":
+        run_monitor(dry_run=args.dry_run)
 
 
 if __name__ == "__main__":

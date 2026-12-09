@@ -22,6 +22,7 @@ export const FINANCE_INDICATOR_OPTIONS = [
   { key: 'roa',               label: 'ROA',               unit: '%', scale: 100, source: 'sector_metrics' },
   { key: 'interest_coverage', label: 'Int. Coverage',     unit: 'x', scale: 1,   source: 'sector_metrics', log: true },
   { key: 'debt_assets',       label: 'Debt / Assets',     unit: '%', scale: 100, source: 'sector_metrics', log: true },
+  { key: 'npl_ratio',         label: 'NPL Ratio',         unit: '%', scale: 100, source: 'sector_metrics' },
   { key: 'reserve_ratio',     label: 'Reserve Ratio',     unit: '%', scale: 100, source: 'sector_metrics' },
   { key: 'combined_ratio',    label: 'Combined Ratio',    unit: '%', scale: 1,   source: 'sector_metrics' },
 ]
@@ -237,7 +238,7 @@ export default function ScoreHistogram({ scoredRows, filters, modelData, indicat
   // monitor rows require a ticker lookup into modelData.
   const FINANCE_IND_COL = {
     roa: 'ROA', interest_coverage: 'Int. Coverage', debt_assets: 'Debt/Assets',
-    reserve_ratio: 'Reserve Ratio', combined_ratio: 'Combined Ratio',
+    npl_ratio: 'NPL Ratio', reserve_ratio: 'Reserve Ratio', combined_ratio: 'Combined Ratio',
   }
   const indRaw = scoredRows.flatMap(row => {
     if (indMeta.source === 'sector_metrics') {

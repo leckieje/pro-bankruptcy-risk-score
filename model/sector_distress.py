@@ -8,9 +8,13 @@ Reserve Ratio (banks) = |loan loss allowance| / gross loans (COA ALLA / ATGL).
 It is shown as a labelled stand-in for credit quality, NOT as an NPL ratio:
 it measures what the bank has set aside, not what is actually non-performing.
 
+NPL Ratio (banks) = non-performing loans / gross loans (FIN_NPL / FIN_GROSS_LOANS).
+Texas Ratio proxy (banks) = non-performing loans /
+    (equity - goodwill - intangibles + loan loss allowance).
+FIN_NPL is LSEG "Loans - Non-Performing & Impaired" (TR.F.LoansNonPerfImpair),
+= COA VRUQ Non-Performing Loans (approved; mapping confirmed 2026-12-08).
+
 Not published (set to None):
-  * NPL Ratio / Texas Ratio — no approved reported non-performing-loan item has
-    been identified yet (needs the field code from the Workspace Data Item Browser).
   * Combined Ratio — our calculation from reported items does not reconcile with
     reported combined ratios, so it is not shown.
 
@@ -20,6 +24,9 @@ Not published (set to None):
 
 import numpy as np
 import pandas as pd
+
+TEXAS_MIN_DENOM_SHARE = 0.01   # Texas denominator must be >= 1% of total assets
+BANK_MIN_LOAN_SHARE = 0.10     # bank gross loans below 10% of assets = bad loan data
 
 EXCLUDED_SECTOR_KEYWORDS = ['bank', 'saving', 'insur', 'reit', 'mortgage', 'trust', 'investment']
 
@@ -65,7 +72,17 @@ def build_sector_metrics(raw_latest, flags_latest, codes):
     nan = pd.Series(np.nan, index=df.index)
     gl = df.get("FIN_GROSS_LOANS", nan)
     allow = df.get("FIN_LOAN_LOSS_ALLOW", nan).abs()
-    reserve = (allow / gl.where(gl > 0)).where(m["sector"] == "bank")
+    # Data-quality guards (bad source values at a few small banks):
+    #   gross loans > total assets, or < 10% of total assets (a bank's loan book
+    #   is normally most of its assets) -> loan data unusable: no NPL / Reserve / Texas
+    #   tangible equity + reserves < 1% of assets -> Texas denominator unusable
+    loans_ok = (m["sector"] == "bank") & gl.gt(0) & ~(gl > ta) & ~(gl < BANK_MIN_LOAN_SHARE * ta)
+    reserve = (allow / gl).where(loans_ok)
+    npl = df.get("FIN_NPL", nan)
+    npl_ratio = (npl / gl).where(loans_ok)
+    tang = (df.get("IQ_TOTAL_EQUITY_Q", nan) - df.get("IQ_GOODWILL_Q", nan).fillna(0)
+            - df.get("IQ_INTANGIBLES_Q", nan).fillna(0) + allow.fillna(0))
+    texas = (npl / tang).where(loans_ok & (tang >= TEXAS_MIN_DENOM_SHARE * ta))
 
     out = {}
     for code in df.index:
@@ -75,9 +92,9 @@ def build_sector_metrics(raw_latest, flags_latest, codes):
             "roa": _r(roa_annual.get(code), 4),
             "interest_coverage": _r(m.at[code, "interest_cov"], 2),
             "debt_assets": _r(m.at[code, "debt_assets"], 4),
-            "npl_ratio": None,
+            "npl_ratio": _r(npl_ratio.get(code), 4),
             "reserve_ratio": _r(reserve.get(code), 4),
-            "texas_ratio_proxy": None,
+            "texas_ratio_proxy": _r(texas.get(code), 4),
             "combined_ratio": None,
             "net_income": _r(ni_ttm.get(code), 0),
             "distressed_by_sector": bool(flag == 1),

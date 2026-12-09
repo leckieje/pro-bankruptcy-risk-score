@@ -40,6 +40,10 @@ CHECKS = [
     # figures. Measured 2026-12-08 on 300 companies: median diff ~1.5%, ~60% within 5%.
     ("EBIT (quarter)", lambda d: d.get("IQ_EBIT_Q"), "LSEG_EBIT", 0.05, False),
     ("EBITDA (quarter)", lambda d: d.get("IQ_EBITDA_Q"), "LSEG_EBITDA", 0.05, False),
+    # NPL ratio (%): ours = FIN_NPL / FIN_GROSS_LOANS; LSEG's derived % uses the same inputs
+    ("NPL Ratio %", lambda d: pd.to_numeric(d.get("FIN_NPL"), errors="coerce")
+        / pd.to_numeric(d.get("FIN_GROSS_LOANS"), errors="coerce").where(lambda s: s > 0) * 100,
+     "LSEG_NPL_PCT", 0.02, True),
 ]
 MIN_AGREEMENT = 0.80   # warn if fewer than this share of companies agree
 

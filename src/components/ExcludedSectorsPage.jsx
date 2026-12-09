@@ -32,6 +32,8 @@ const FINANCE_SIGNAL_GROUPS = [
   {
     cat: 'Sector-Specific',
     signals: [
+      { key: 'npl_ratio',         label: 'NPL Ratio (non-performing / gross loans)', note: 'Banks' },
+      { key: 'texas_ratio_proxy', label: 'Texas Ratio (non-performing loans / (tangible equity + reserves))', note: 'Banks' },
       { key: 'reserve_ratio',     label: 'Reserve Ratio (loan loss allowance / gross loans)', note: 'Banks' },
       { key: 'combined_ratio',    label: 'Combined Ratio',             note: 'Insurance' },
     ],

@@ -675,6 +675,10 @@ FINANCIAL_SECTOR_FIELDS: List[Tuple[str, str]] = [
     ("TR.F.LoansGrossTot",                       "FIN_GROSS_LOANS"),
     ("TR.LoanLossProvision",                     "FIN_LOAN_LOSS_PROV"),
     ("TR.LoanLossAllowances",                    "FIN_LOAN_LOSS_ALLOW"),
+    # "Loans - Non-Performing & Impaired" = COA VRUQ Non-Performing Loans (approved).
+    # Mapping confirmed 2026-12-08 (non-accrual, restructured and 90+ days past due).
+    # LSEG's derived NPL % equals this / gross loans in 99% of bank-quarters.
+    ("TR.F.LoansNonPerfImpair",                  "FIN_NPL"),
     ("TR.NetInterestIncome",                     "FIN_NET_INT_INCOME"),
     ("TR.F.DeposTot",                            "FIN_DEPOSITS"),
     ("TR.F.NetPremEarned",                       "FIN_NET_PREM_EARNED"),

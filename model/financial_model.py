@@ -23,8 +23,9 @@ Distress definitions (per quarter, our calcs):
              (NI < 0 for 2 quarters if premiums are missing)
   reit       EBITDA / interest < 1.5x  AND  debt / assets > 65%
   other      ROA < -1% AND NI < 0
-NPL and Combined Ratio are NOT used: no approved reported NPL item has been
-found yet, and our Combined Ratio does not reconcile with reported values.
+NPL and Combined Ratio are NOT used in the labels. NPL (FIN_NPL, TR.F.LoansNonPerfImpair) is
+pulled and displayed; adding it to the bank label is to be tested in the next backtest.
+Our Combined Ratio does not reconcile with reported values.
 """
 
 import numpy as np

@@ -13,13 +13,9 @@
 # Or deploy as Cloud Run Jobs with gcloud run jobs create and attach scheduler.
 
 jobs:
-  # Weekly sentiment refresh — fast, updates FSS scores only
-  - name: bankruptcy-sentiment-refresh
-    schedule: "0 6 * * 1"  # Monday 06:00 UTC
-    timezone: America/New_York
-    mode: sentiment
-    description: "Weekly FSS sentiment score refresh"
-    timeout: 300s  # 5 min
+  # (Weekly "sentiment" job retired 2026-12-09: FSS is pulled per quarter by the
+  #  financial sweep via build_quarterly_panel.py; the old sentiment mode wrote the
+  #  pre-panel file format.)
 
   # Monthly financial sweep — catches newly-filed 10-Q/10-K as companies report
   # Runs 3x during the 6-week earnings window after each quarter ends:
@@ -30,7 +26,7 @@ jobs:
     timezone: America/New_York
     mode: financial
     description: "Monthly financial data sweep (quarterly filings, staggered reporting)"
-    timeout: 3600s  # 1 hour
+    timeout: 7200s  # --recent 3 (~15-25 min); one-off --full ~45 min
 
   # Model regeneration — runs day after financial sweep, unconditionally.
   # The model's 6-quarter lookback handles per-company staleness gracefully;
@@ -39,8 +35,17 @@ jobs:
     schedule: "0 6 16 * *"  # Day after financial sweep
     timezone: America/New_York
     mode: model-regen
-    description: "Monthly model regeneration (retrain ensemble, regenerate model_data.json)"
-    timeout: 3600s  # 1 hour
+    description: "Monthly model regeneration (retrain ensemble, regenerate model_data.json, drift check)"
+    timeout: 10800s  # 3 hours
+
+  # Quarterly model monitoring — honest walk-forward backtest (--quick) + alerts.
+  # Runs after the bulk of filings for the previous quarter have landed.
+  - name: bankruptcy-monitor
+    schedule: "0 6 20 2,5,8,11 *"  # 20th of Feb / May / Aug / Nov
+    timezone: America/New_York
+    mode: monitor
+    description: "Quarterly backtest + monitoring alerts (AUC floors, leakage, calibration, drops)"
+    timeout: 10800s  # 3 hours
 
 # Deploy script (run from project root):
 #
@@ -53,7 +58,7 @@ jobs:
 # docker push $IMAGE
 #
 # # Create Cloud Run Jobs for each mode
-# for MODE in sentiment financial model-regen; do
+# for MODE in financial model-regen monitor; do   # (deploy.sh does this)
 #   gcloud run jobs create bankruptcy-$MODE \
 #     --image=$IMAGE \
 #     --set-env-vars="PIPELINE_MODE=$MODE" \
@@ -66,9 +71,9 @@ jobs:
 # done
 #
 # # Attach Cloud Scheduler triggers
-# gcloud scheduler jobs create http bankruptcy-sentiment-trigger \
-#   --schedule="0 6 * * 1" \
-#   --uri="https://$REGION-run.googleapis.com/apis/run.googleapis.com/v1/namespaces/$PROJECT/jobs/bankruptcy-sentiment:run" \
+# gcloud scheduler jobs create http bankruptcy-financial-trigger \
+#   --schedule="0 6 15 * *" \
+#   --uri="https://$REGION-run.googleapis.com/apis/run.googleapis.com/v1/namespaces/$PROJECT/jobs/bankruptcy-financial:run" \
 #   --http-method=POST \
 #   --oauth-service-account-email=<SERVICE_ACCOUNT>@$PROJECT.iam.gserviceaccount.com \
 #   --location=$REGION \

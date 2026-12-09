@@ -308,6 +308,8 @@ def _financial(results, raw_data, quarters, quick):
         print("Financial shuffled:", results["financial_shuffled_labels"])
 
     out = MODEL_DATA_DIR / "backtest_metrics.json"
+    if out.exists():   # keep the previous run for model.monitor's drop checks
+        out.replace(MODEL_DATA_DIR / "backtest_metrics_previous.json")
     out.write_text(json.dumps(results, indent=2, default=str))
     print(f"\nWrote {out}")
     return results

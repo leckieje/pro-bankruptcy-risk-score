@@ -29,7 +29,7 @@ The Z-Score structurally misclassifies financial companies — banks routinely c
 | REITs | Interest Coverage < 1.5x AND Debt/Assets > 65% |
 | Other Financial | ROA < -1% AND negative net income |
 
-All inputs are our own calculations from reported financials. NPL Ratio, Texas Ratio and Combined Ratio are not used: a reported non-performing-loan item is not yet available (for banks we show a Reserve Ratio, loan loss allowance / gross loans, as a stand-in; it measures what a bank has set aside, not what is non-performing), and our Combined Ratio calculation does not reconcile with reported values.
+All inputs are our own calculations from reported financials. NPL Ratio, Texas Ratio and Reserve Ratio are shown for banks but are not part of the distress definition; Combined Ratio is not used, and our Combined Ratio calculation does not reconcile with reported values.
 
 ### Main Model Indicators
 
