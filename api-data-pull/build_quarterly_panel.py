@@ -75,6 +75,10 @@ FLOW_COLS = [
     "FIN_LOSSES_BENEFITS", "FIN_UW_COMMISSIONS", "FIN_AMORT_PAC",
 ]
 
+# In the latest N quarters, a saved row with ALL sentiment columns empty counts as missing and is
+# pulled again (recovers from an FSS outage). Older quarters keep what was saved.
+FSS_RETRY_QUARTERS = 3
+
 FSS_COLS = [
     "FSS_Score_Avg", "FSS_Score_Max", "FSS_Weekly_Change_Avg",
     "FSS_Total_Articles", "FSS_Negative_Articles", "FSS_Positive_Articles",
@@ -328,6 +332,27 @@ def load_existing_fss(source_dir: Path, quarter: Quarter) -> pd.DataFrame:
     return df.dropna(subset=["CompanyCode"]).drop_duplicates("CompanyCode")
 
 
+def fill_empty_fss(out_dir: Path, quarters) -> None:
+    """--fss-only: fill sentiment for rows with no FSS values in existing quarter files (no LSEG calls)."""
+    for q in quarters:
+        f = out_dir / f"{q.label}.csv"
+        if not f.exists():
+            logger.warning(f"  {q.label}: no file, skipped")
+            continue
+        df = pd.read_csv(f)
+        empty = df[FSS_COLS].isna().all(axis=1) & ~df.CompanyCode.astype(str).str.startswith("LSEG-")
+        codes = sorted(df.loc[empty, "CompanyCode"].dropna().astype(str).unique())
+        logger.info(f"  {q.label}: pulling FSS for {len(codes)} companies with no saved sentiment")
+        got = pull_fss(codes, q).drop_duplicates("CompanyCode").set_index("CompanyCode")
+        idx = df.index[empty & df.CompanyCode.astype(str).isin(got.index.astype(str))]
+        got.index = got.index.astype(str)
+        for c in FSS_COLS:
+            if c in got.columns:
+                df.loc[idx, c] = df.loc[idx, "CompanyCode"].astype(str).map(got[c]).values
+        df.to_csv(f, index=False)
+        logger.info(f"[DONE] {q.label}: {df.FSS_Score_Avg.notna().sum()} with FSS")
+
+
 def pull_fss(codes: list[str], quarter: Quarter) -> pd.DataFrame:
     from historical import _extract_fss_quarter
     if not codes:
@@ -345,6 +370,8 @@ def pull_fss(codes: list[str], quarter: Quarter) -> pd.DataFrame:
 def parse_args(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--recent", type=int, default=None, help="Only (re)write the latest N quarters")
+    p.add_argument("--fss-only", action="store_true",
+                   help="Only fill empty sentiment in existing files (with --recent N); no LSEG calls")
     p.add_argument("--limit", type=int, default=None, help="Limit active universe (testing)")
     p.add_argument("--no-inactive", action="store_true", help="Skip delisted companies (testing only)")
     p.add_argument("--skip-fss-pull", action="store_true", help="Reuse existing FSS only; never call FSS API")
@@ -384,6 +411,10 @@ def main(argv=None):
         fss_source = fss_source or backup
     fss_source = fss_source or out_dir
 
+    if args.fss_only:
+        fill_empty_fss(out_dir, write_quarters)
+        return
+
     # 1. Universe
     active = load_active_universe(args.limit)
     with LSEGClient(app_key=creds["app_key"], username=creds["username"], password=creds["password"], signon_control=FORCE_SIGNON) as client:
@@ -414,6 +445,8 @@ def main(argv=None):
         df = rows.merge(fin, left_on="LSEG_RIC", right_on="Instrument", how="left").drop(columns=["Instrument"])
 
         fss = load_existing_fss(fss_source, q)
+        if q in quarters[-FSS_RETRY_QUARTERS:]:
+            fss = fss.dropna(subset=[c for c in FSS_COLS if c in fss.columns], how="all")
         missing = sorted(set(df.CompanyCode) - set(fss.CompanyCode))
         missing = [c for c in missing if not str(c).startswith("LSEG-")]
         if missing and not args.skip_fss_pull:

@@ -1,0 +1,54 @@
+{
+  "with_sentiment": {
+    "all": {
+      "n": 28460,
+      "positives": 3079,
+      "base_rate": 0.1082,
+      "auc": 0.8845,
+      "pr_auc": 0.4788,
+      "brier": 0.0714,
+      "mean_pred": 0.1142
+    },
+    "grey_zone": {
+      "n": 8633,
+      "positives": 1833,
+      "base_rate": 0.2123,
+      "auc": 0.8154,
+      "pr_auc": 0.5223,
+      "brier": 0.1313,
+      "mean_pred": 0.201
+    },
+    "per_quarter_mean_auc": {
+      "p": 0.8912
+    },
+    "per_quarter_mean_auc_grey_zone": {
+      "p": 0.8241
+    }
+  },
+  "without_sentiment": {
+    "all": {
+      "n": 28460,
+      "positives": 3079,
+      "base_rate": 0.1082,
+      "auc": 0.8849,
+      "pr_auc": 0.4828,
+      "brier": 0.0711,
+      "mean_pred": 0.1128
+    },
+    "grey_zone": {
+      "n": 8633,
+      "positives": 1833,
+      "base_rate": 0.2123,
+      "auc": 0.8164,
+      "pr_auc": 0.5273,
+      "brier": 0.1307,
+      "mean_pred": 0.1985
+    },
+    "per_quarter_mean_auc": {
+      "p": 0.8912
+    },
+    "per_quarter_mean_auc_grey_zone": {
+      "p": 0.824
+    }
+  }
+}

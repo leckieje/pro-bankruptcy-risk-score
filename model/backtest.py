@@ -186,7 +186,7 @@ def _by_year(df, quarters):
     return {y: _metrics(d.label, d.p) for y, d in df.groupby("year")}
 
 
-def main(quick=False, financial_only=False):
+def main(quick=False, financial_only=False, npl_label_test=False, no_sentiment_test=False):
     quarters = g.discover_quarters(HISTORICAL_DATA_DIR)
     all_data, raw_data = g.load_all_quarter_data(quarters, HISTORICAL_DATA_DIR)
     status = pd.concat([raw_data[q].get("ListingStatus", pd.Series(dtype=str)) for q in quarters])
@@ -196,6 +196,10 @@ def main(quick=False, financial_only=False):
     results = {"quarters": [quarters[0], quarters[-1]], "n_delisted_companies": len(inactive)}
 
     # ---- main model ---------------------------------------------------------
+    if npl_label_test:
+        return run_npl_label_test(raw_data, quarters)
+    if no_sentiment_test:
+        return run_no_sentiment_test(all_data, quarters)
     if financial_only:
         prev = MODEL_DATA_DIR / "backtest_metrics.json"
         if prev.exists():
@@ -271,6 +275,65 @@ def main(quick=False, financial_only=False):
     return _financial(results, raw_data, quarters, quick)
 
 
+def run_no_sentiment_test(all_data, quarters):
+    """Main model with vs without sentiment: same labels, sentiment columns blanked in every quarter."""
+    labels = g.generate_labels(all_data, quarters, LOOKBACK - 1, len(quarters)).rename(
+        columns={"obs_quarter_idx": "obs_idx"})
+    blank = {q: d.assign(**{c: np.nan for c in ("fss_score", "fss_weekly_change") if c in d.columns})
+             for q, d in all_data.items()}
+    res = {}
+    z = pd.DataFrame({q: all_data[q]["z_score"] for q in quarters})
+    for name, data in (("with_sentiment", all_data), ("without_sentiment", blank)):
+        g._FEATURE_CACHE.clear()   # features are cached by (company, quarter, indicators), not by data
+        df = _join(g.generate_historical_probabilities(data, quarters), labels, quarters)
+        df["z"] = [z.at[c, quarters[i]] for c, i in zip(df.CompanyCode, df.obs_idx)]
+        grey = (df.z > 1.81) & (df.z <= 3.0)
+        res[name] = {"all": _metrics(df.label, df.p), "grey_zone": _metrics(df.label[grey], df.p[grey]),
+                     "per_quarter_mean_auc": _per_quarter_auc(df, {"p": 1}),
+                     "per_quarter_mean_auc_grey_zone": _per_quarter_auc(df[grey], {"p": 1})}
+        print(name, json.dumps(res[name]))
+    (MODEL_DATA_DIR / "no_sentiment_test.json").write_text(json.dumps(res, indent=2, default=str))
+    return res
+
+
+def run_npl_label_test(raw_data, quarters, threshold=0.03):
+    """Financial model with vs without NPL in the bank distress label (BANK_NPL_THRESHOLD).
+    Rule fixed before the run (tasks/todo.md): adopt only if the bank AUC on the CURRENT label
+    does not drop by more than 0.005 and the bank positive rate stays within +/-50% of today's."""
+    fin_codes = sorted(g.FINANCIAL_CODES)
+    out = {"threshold": threshold}
+    labels = {}
+    for name, thr in (("current", None), ("with_npl", threshold)):
+        fm.BANK_NPL_THRESHOLD = thr
+        hist, _, flags = fm.run(raw_data, quarters, fin_codes, verbose=False, calibration=None)
+        lab = fm.generate_labels(flags, quarters, LOOKBACK - 1, len(quarters))
+        labels[name] = lab
+        out[name] = {"hist": hist}
+    fm.BANK_NPL_THRESHOLD = None
+    panel = fm.build_metric_panel(raw_data, quarters, fin_codes)
+    sector = {c: s for q in quarters for c, s in panel[q]["sector"].items()}
+    res = {"threshold": threshold}
+    for model in ("current", "with_npl"):
+        for label in ("current", "with_npl"):
+            d = _join(out[model]["hist"], labels[label], quarters)
+            b = d[d.CompanyCode.map(sector).eq("bank")]
+            res[f"model_{model}__label_{label}"] = {"all": _metrics(d.label, d.p), "banks": _metrics(b.label, b.p)}
+    for label in ("current", "with_npl"):
+        lab = labels[label]
+        bl = lab[lab.CompanyCode.map(sector).eq("bank")]
+        res[f"bank_labels_{label}"] = {"n": int(len(bl)), "positives": int(bl.label.sum()),
+                                      "positive_rate": round(float(bl.label.mean()), 4) if len(bl) else None}
+    cur = res["model_current__label_current"]["banks"]["auc"]
+    new = res["model_with_npl__label_current"]["banks"]["auc"]
+    r0, r1 = res["bank_labels_current"]["positive_rate"], res["bank_labels_with_npl"]["positive_rate"]
+    ok_auc = cur is not None and new is not None and new >= cur - 0.005
+    ok_rate = bool(r0) and r1 is not None and 0.5 <= r1 / r0 <= 1.5
+    res["decision"] = {"adopt": bool(ok_auc and ok_rate), "auc_ok": bool(ok_auc), "positive_rate_ok": bool(ok_rate)}
+    print(json.dumps(res, indent=2, default=str))
+    (MODEL_DATA_DIR / "npl_label_test.json").write_text(json.dumps(res, indent=2, default=str))
+    return res
+
+
 def _financial(results, raw_data, quarters, quick):
     fin_codes = sorted(g.FINANCIAL_CODES)
     raw_hist, _, flags = fm.run(raw_data, quarters, fin_codes, verbose=False, calibration=None)
@@ -319,4 +382,6 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--quick", action="store_true", help="skip shuffled / survivorship / leak reruns")
     ap.add_argument("--financial-only", action="store_true", help="only the financial-model section")
+    ap.add_argument("--npl-label-test", action="store_true", help="only the NPL-in-bank-label comparison")
+    ap.add_argument("--no-sentiment-test", action="store_true", help="only the main model with vs without sentiment")
     main(**vars(ap.parse_args()))

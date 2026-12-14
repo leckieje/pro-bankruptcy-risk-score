@@ -51,6 +51,9 @@ USE_FSS = True          # Factiva sentiment features (same masking as the main m
 # from past years does not transfer. Re-test as history grows (2025-26 improved).
 CALIBRATION = None
 MIN_CAL_POSITIVES = 30  # below this many past positives, leave scores uncalibrated
+# Optional NPL condition in the bank distress label: NPL / gross loans above this share.
+# None = not used. Tested with `python -m model.backtest --npl-label-test` (see tasks/todo.md).
+BANK_NPL_THRESHOLD = None
 
 
 # -----------------------------------------------------------------------------
@@ -84,6 +87,7 @@ def quarter_metrics(df):
     llp = _c(df, "FIN_LOAN_LOSS_PROV")
     nii = _c(df, "FIN_NET_INT_INCOME")
     dep = _pos(_c(df, "FIN_DEPOSITS"))
+    npl = _c(df, "FIN_NPL")
     npe = _pos(_c(df, "FIN_NET_PREM_EARNED"))
     sector = df["Industry"].fillna("").map(get_sector_type)
     few = _c(df, "FSS_Total_Articles") < FSS_MIN_ARTICLES
@@ -104,6 +108,8 @@ def quarter_metrics(df):
         "interest_cov": int_cov,
         "debt_assets": td / ta,
         "llp_ratio": llp / gl,
+        # same data-quality guard as the published NPL ratio (sector_distress.py)
+        "npl_ratio": (npl / gl).where((gl <= ta) & (gl >= 0.10 * ta)),
         "nim": nii / ta,
         "loan_deposit": gl / dep,
         "efficiency": ie / _pos(nii),
@@ -150,6 +156,9 @@ def distress_flags(panel, quarters):
 
         bank = ((roa < -0.005) | (m["llp_ratio"] > 0.005))
         bank_known = roa.notna() | m["llp_ratio"].notna()
+        if BANK_NPL_THRESHOLD is not None:
+            bank = bank | (m["npl_ratio"] > BANK_NPL_THRESHOLD)
+            bank_known = bank_known | m["npl_ratio"].notna()
 
         um = m["underwriting_margin"]
         neg_now = (um < 0).where(um.notna(), (ni < 0).where(ni.notna()))

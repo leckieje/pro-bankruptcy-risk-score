@@ -302,3 +302,66 @@ Mid-quarter refresh
    - [ ] Ask before any real Cloud Build / job update (outward-facing)
 - Found and fixed while doing 4: model-regen copied the NEW model_data.json to "previous" when none existed (validation compared the file with itself); weekly `sentiment` job retired (old file format; FSS now pulled by the financial sweep)
 - Open for user: (a) one-time upload of the local panel to GCS (or a cloud `--full` run) before the first cloud run; (b) validation gate "financial completeness ≥ 90%" fails on the new universe (~87%) → model-regen would never publish; (c) approve a real Cloud Build + job update
+
+## FSS key renewed (2026-12-11) — deferred tasks
+Key verified 2026-12-10: a 30-company test pull returned sentiment for Q2 and Q3 2026 (about 72% coverage, same range as earlier quarters).
+The panel has no `FIN_NPL` column yet (NPL was added after the last re-pull), so this is a full re-pull, not `--recent 3`.
+- [x] 1. Full re-pull (`build_quarterly_panel.py`, all quarters, under caffeinate). Automatic backup to `historical_backup_2026-12-11/`. Adds NPL history and fills Q2–Q3 2026 sentiment; earlier sentiment is reused from the saved files.
+  - Done 13:06–14:04: 735 LSEG requests, 13 timeouts (all retried successfully). All quarters identical to the backup on assets, market cap and sentiment; NPL now present for 238–297 banks per quarter.
+  - Bug found: Q2–Q3 2026 sentiment was NOT pulled. Saved rows with empty sentiment (from the 403 period) counted as "already have it". Fixed in `build_quarterly_panel.py`:
+    - in the latest `FSS_RETRY_QUARTERS = 3` quarters, rows with all-empty sentiment are pulled again;
+    - new `--fss-only` option fills empty sentiment in existing files with no LSEG calls.
+  - Ran `--recent 2 --fss-only` (14:05–14:15, 0 LSEG requests). Q2 2026: 6,073 with sentiment; Q3 2026: 6,034. Non-sentiment columns unchanged.
+- [x] 2. Sanity check (`sanity_check.py --quarters 2`, includes the NPL % check) plus row and sentiment coverage per quarter vs the backup
+  - All checks within tolerance: Quick 97.5–98%, Current / Working Capital 100%, NPL % 96.9% (290 banks); EBIT / EBITDA ~63% (informational).
+- [x] 3. Backtest on the new panel (`python -m model.backtest`): confirm main AUC ≈ 0.885, grey zone ≈ 0.82, financial ≈ 0.82
+  - Main: AUC 0.8845 (was 0.885), grey zone 0.815 (0.816), Z alone 0.707 / grey 0.737, per-quarter mean 0.891 / grey 0.824, shuffled 0.48, trained without delisted 0.883, mean prediction 11.4% vs 10.8% actual.
+  - Financial: 0.820 (0.819), without sentiment 0.816, ROA alone 0.57, shuffled 0.48. Raw scores kept again (no calibrator passed).
+  - `model.monitor`: all metrics within bounds.
+- [x] 4. NPL test 3: add NPL to the bank distress label; compare the financial-model backtest with and without it. Rule fixed before the run: adopt only if bank AUC is not worse and the label stays consistent (no sharp change in the positive rate)
+  - Result (`model/data/npl_label_test.json`, threshold NPL / gross loans > 3%). The pre-set rule PASSES:
+    - bank AUC on today's label 0.794 vs 0.795;
+    - bank positive rate 3.1% vs 2.6%: 226 vs 190 positives (+36).
+  - But NPL in the label brings no improvement:
+    - the model trained on the NPL label is not better on either label;
+    - its own label is harder to predict (bank AUC 0.756);
+    - bank mean prediction rises 2.9% → 3.9% (vs 2.7% actual on today's label).
+  - **User decision 2026-12-11: leave NPL out of the label** (`BANK_NPL_THRESHOLD = None`). NPL stays a display ratio.
+    A better test later: the FDIC failed-bank list as real outcomes.
+- [x] 5. Main-model backtest without sentiment, to measure what sentiment adds (`python -m model.backtest --no-sentiment-test` → `model/data/no_sentiment_test.json`)
+  - Result: sentiment adds nothing measurable to the main model.
+    - With sentiment: AUC 0.8845, grey zone 0.8154, Brier 0.0714.
+    - Without: AUC 0.8849, grey zone 0.8164, Brier 0.0711.
+    - Per-quarter mean 0.891 in both.
+  - The first run reported identical numbers, because the main model caches engineered features by (company, quarter, indicators) and not by data. Fixed in the test (`g._FEATURE_CACHE.clear()` between runs). Regular backtest reruns use the same data, so they are unaffected.
+- [x] 6. Re-score the Q3 2026 draft (`model.generate_frontend_data --output-dir model/data/draft_Q3_2026 --no-frontend-copy`) plus the drift check, and compare with the published file
+  - Draft: 3,994 companies.
+    - Main model: 1,514 scored, 1,151 in distress, 218 insufficient data.
+    - Financial model: 1,111 companies (Warning 28 / Alert 24 / Monitor 504).
+    - 1,561 below the $5M floor.
+  - Drift check: no warnings (sentiment PSI 0.18; coverage 46.5% vs 43.6% reference).
+  - vs last week's draft without Q2–Q3 sentiment: rank correlation 1.00, mean shift 0.000, no shifts above 0.2, 4 + 1 zone flips.
+    - +146 companies, all with only sentiment (mostly foreign filers): 140 insufficient, 5 scored.
+  - vs the published Q1 2026 file: 1,445 companies in both, rank correlation 0.61. The universe and method changes behind this are already documented.
+- [x] 7. Present the results → user's one-time approval to bypass the validation gates → publish to `src/data/model_data.json`
+  - Approved by the user 2026-12-14. Published:
+    - `src/data/model_data.json` = Q3 2026 draft (3,994 companies);
+    - the old Q1 2026 file (1,721 companies) kept as `src/data/model_data_previous.json`, the baseline for the next run's validation.
+    - `npx vite build` passes. Not committed.
+- [ ] 8. Cloud (each step needs the user's approval): seed GCS with the panel, decide the 90% financial-completeness gate, real `deploy.sh`
+- [ ] 9. Ask LSEG: current-year window; historical `MKTCAP`; private-company coverage (see `private-company-tests-lseg/FINDINGS.md` §5)
+
+### Review (2026-12-14) — FSS-dependent tasks
+- **Data:** full LSEG re-pull, Q4 2019–Q3 2026, with NPL history added; every other value identical to the backup. Sentiment filled for Q2–Q3 2026 (about 6,000 companies each).
+- **Code** (minimal):
+  - `build_quarterly_panel.py`: empty saved sentiment in the latest 3 quarters is pulled again; new `--fss-only` option.
+  - `financial_model.py`: `BANK_NPL_THRESHOLD` option (off).
+  - `backtest.py`: `--npl-label-test` and `--no-sentiment-test` options.
+- **Validation:** results unchanged (main 0.885, grey zone 0.815, financial 0.820); monitor and drift checks clean.
+- **Decisions:** NPL stays out of the bank label (user). Sentiment adds nothing measurable to the main model (0.8849 without); kept for now.
+- **Security:** no credentials read, printed or moved. The new code only reads and writes local panel and model files, and the FSS key comes from `.env` through the existing client. The frontend gets only computed metrics.
+- **Still open:**
+  - commit (user's call);
+  - cloud steps (GCS seed, 90% completeness gate, `deploy.sh`), each needing approval;
+  - LSEG questions;
+  - optional README / About line on the main-model sentiment result.

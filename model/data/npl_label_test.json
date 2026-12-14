@@ -1,0 +1,98 @@
+{
+  "threshold": 0.03,
+  "model_current__label_current": {
+    "all": {
+      "n": 10680,
+      "positives": 457,
+      "base_rate": 0.0428,
+      "auc": 0.8197,
+      "pr_auc": 0.2336,
+      "brier": 0.0377,
+      "mean_pred": 0.0505
+    },
+    "banks": {
+      "n": 6643,
+      "positives": 184,
+      "base_rate": 0.0277,
+      "auc": 0.7948,
+      "pr_auc": 0.1667,
+      "brier": 0.0252,
+      "mean_pred": 0.0294
+    }
+  },
+  "model_current__label_with_npl": {
+    "all": {
+      "n": 10593,
+      "positives": 487,
+      "base_rate": 0.046,
+      "auc": 0.7948,
+      "pr_auc": 0.2259,
+      "brier": 0.0407,
+      "mean_pred": 0.0505
+    },
+    "banks": {
+      "n": 6556,
+      "positives": 214,
+      "base_rate": 0.0326,
+      "auc": 0.7525,
+      "pr_auc": 0.1576,
+      "brier": 0.0299,
+      "mean_pred": 0.0292
+    }
+  },
+  "model_with_npl__label_current": {
+    "all": {
+      "n": 10584,
+      "positives": 449,
+      "base_rate": 0.0424,
+      "auc": 0.8167,
+      "pr_auc": 0.2257,
+      "brier": 0.0379,
+      "mean_pred": 0.0575
+    },
+    "banks": {
+      "n": 6547,
+      "positives": 176,
+      "base_rate": 0.0269,
+      "auc": 0.7938,
+      "pr_auc": 0.1698,
+      "brier": 0.0248,
+      "mean_pred": 0.0386
+    }
+  },
+  "model_with_npl__label_with_npl": {
+    "all": {
+      "n": 10597,
+      "positives": 487,
+      "base_rate": 0.046,
+      "auc": 0.7945,
+      "pr_auc": 0.2189,
+      "brier": 0.0411,
+      "mean_pred": 0.0575
+    },
+    "banks": {
+      "n": 6560,
+      "positives": 214,
+      "base_rate": 0.0326,
+      "auc": 0.756,
+      "pr_auc": 0.162,
+      "brier": 0.0299,
+      "mean_pred": 0.0386
+    }
+  },
+  "bank_labels_current": {
+    "n": 7320,
+    "positives": 190,
+    "positive_rate": 0.026
+  },
+  "bank_labels_with_npl": {
+    "n": 7216,
+    "positives": 226,
+    "positive_rate": 0.0313
+  },
+  "decision": {
+    "adopt": true,
+    "auc_ok": true,
+    "positive_rate_ok": true
+  }
+}
