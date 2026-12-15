@@ -295,17 +295,22 @@ export default function ResultsTable({ rows, displayColumns, scoredRows, filters
               )}
               {isScored && modelData && (
                 <th className="vs-expected-col th-sortable" onClick={() => handleColClick('_vsExpected')}>
-                  vs. Expected<SortArrow col="_vsExpected" />
+                  vs. Expected (pts)<SortArrow col="_vsExpected" />
+                </th>
+              )}
+              {isScored && modelData && (
+                <th className="qoq-col th-sortable" onClick={() => handleColClick('_qoq')}>
+                  QoQ (pts)<SortArrow col="_qoq" />
                 </th>
               )}
               {isScored && modelData && (
                 <th className="trend-col th-sortable" onClick={() => handleColClick('_trend')}>
-                  Trend<SortArrow col="_trend" />
+                  Trend (pts/qtr)<SortArrow col="_trend" />
                 </th>
               )}
               {isScored && modelData && (
                 <th className="accel-col th-sortable" onClick={() => handleColClick('_accel')}>
-                  Accel.<SortArrow col="_accel" />
+                  Accel. (pts/qtr²)<SortArrow col="_accel" />
                 </th>
               )}
               {colsAfter.map((col) => {
@@ -371,23 +376,36 @@ export default function ResultsTable({ rows, displayColumns, scoredRows, filters
                     const entry = modelData.companiesByTicker?.[row.Ticker]
                     const mve = entry?.model_vs_expected
                     const slope = entry?.prob_slope
+                    const hist = entry?.history
+                    const qoq = hist && hist.length >= 2
+                      ? (hist[hist.length - 1].probability - hist[hist.length - 2].probability) * 100
+                      : null
                     const accel = entry?.prob_acceleration
 
                     let mveText = '—'
                     let mveColor
                     if (mve != null) {
                       const pct = (mve * 100).toFixed(1)
-                      mveText = mve >= 0 ? `+${pct}%` : `${pct}%`
+                      mveText = mve >= 0 ? `+${pct}` : pct
                       if (mve > 0.05) mveColor = '#DC2626'
                       else if (mve > 0.02) mveColor = '#B45309'
                       else if (mve < -0.02) mveColor = '#15803D'
+                    }
+
+                    let qoqText = '—'
+                    let qoqColor
+                    if (qoq != null) {
+                      qoqText = qoq >= 0 ? `+${qoq.toFixed(1)}` : qoq.toFixed(1)
+                      if (Math.abs(qoq) < 0.5) qoqColor = '#6B7280'
+                      else if (qoq > 0) qoqColor = '#B45309'
+                      else qoqColor = '#15803D'
                     }
 
                     let trendText = '—'
                     let trendColor
                     if (slope != null) {
                       const pct = (slope * 100).toFixed(1)
-                      trendText = slope >= 0 ? `+${pct}%/qtr` : `${pct}%/qtr`
+                      trendText = slope >= 0 ? `+${pct}` : pct
                       if (Math.abs(slope) < 0.005) trendColor = '#6B7280'
                       else if (slope > 0) trendColor = '#B45309'
                       else trendColor = '#15803D'
@@ -397,7 +415,7 @@ export default function ResultsTable({ rows, displayColumns, scoredRows, filters
                     let accelColor
                     if (accel != null) {
                       const pct = (accel * 100).toFixed(1)
-                      accelText = accel >= 0 ? `+${pct}%/qtr²` : `${pct}%/qtr²`
+                      accelText = accel >= 0 ? `+${pct}` : pct
                       if (Math.abs(accel) < 0.002) accelColor = '#6B7280'
                       else if (accel > 0) accelColor = '#B45309'
                       else accelColor = '#15803D'
@@ -406,6 +424,7 @@ export default function ResultsTable({ rows, displayColumns, scoredRows, filters
                     return (
                       <>
                         <td className="vs-expected-col" style={{ color: mveColor, fontWeight: mveColor ? 600 : undefined }}>{mveText}</td>
+                        <td className="qoq-col" style={{ color: qoqColor, fontWeight: qoqColor && qoqColor !== '#6B7280' ? 600 : undefined }}>{qoqText}</td>
                         <td className="trend-col" style={{ color: trendColor, fontWeight: trendColor && trendColor !== '#6B7280' ? 600 : undefined }}>{trendText}</td>
                         <td className="accel-col" style={{ color: accelColor, fontWeight: accelColor && accelColor !== '#6B7280' ? 600 : undefined }}>{accelText}</td>
                       </>

@@ -71,6 +71,7 @@ The financial model produces approximately 80 features including sector indicato
 - Use the **Sort** dropdown to reorder by probability, Z-Score, or alphabetically
 - Use the **Taxonomy Filter** to narrow by sector, sub-sector, or industry
 - Row tinting indicates risk level: red for companies in distress, amber for elevated probability
+- **QoQ (pts)** is the change in a company's probability since the prior quarter, in percentage points (blank with under two quarters of history). **Trend** is the smoothed six-quarter slope
 
 ### Company Detail View
 Click any company row to open the detail view, which shows:

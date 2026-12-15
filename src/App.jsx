@@ -34,6 +34,12 @@ function getCompanyZScore(row, modelData) {
   return entry?.current_z_score ?? null
 }
 
+function qoqChange(hist) {
+  // Latest minus prior-quarter probability, in percentage points (null with <2 quarters).
+  if (!hist || hist.length < 2) return null
+  return (hist[hist.length - 1].probability - hist[hist.length - 2].probability) * 100
+}
+
 function sectorLabel(sector) {
   if (sector === 'bank') return 'Bank'
   if (sector === 'insurance') return 'Insurance'
@@ -125,6 +131,7 @@ export default function App() {
         _score: prob != null ? prob * 100 : null,
         'Liabilities/Assets': f.tl_ta != null ? f.tl_ta * 100 : null,
         _vsExpected: entry?.model_vs_expected ?? null,
+        _qoq: qoqChange(entry?.history),
         _trend: entry?.prob_slope ?? null,
         _accel: entry?.prob_acceleration ?? null,
       }
@@ -249,6 +256,7 @@ export default function App() {
           _score: latestProb != null ? latestProb * 100 : null,
           _tier: tier,
           _accelerating: entry.acceleration_flag || false,
+          _qoq: qoqChange(hist),
           _ebitda: f.ebitda ?? null,
           _totalDebt: f.total_debt ?? null,
           _code: code,

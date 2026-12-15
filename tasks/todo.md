@@ -523,3 +523,11 @@ conflicts; keeps the sheet's hand-set sectors as ticker overrides) and build the
 - Finance tab crash fixed (histogram bucket index clamp).
 - Tests: 19 pass (taxonomy + site); headless Chrome: all six tabs render with 0 console errors, Monitor total 1,513.
 - Security: no secrets or tokens in the frontend; the new data is public model output; the push endpoint is unchanged and token-gated.
+
+## QoQ column (2026-12-15, user: "Add the QoQ change column")
+- [x] `_qoq` = latest minus prior-quarter probability, in percentage points, computed in the browser from `history` (no data regeneration); added to Monitor and Finance rows
+- [x] `QoQ (pts)` sortable column before Trend in `ResultsTable.jsx` (+ `.qoq-col` CSS); amber if up, green if down, grey within 0.5 pt
+- [x] About line added; headless Chrome: 1,513 cells, values match the data, 0 console errors
+- Review: no data or backend change, not yet committed or deployed.
+
+- 2026-12-15 follow-up: units moved into headers (`vs. Expected (pts)`, `Trend (pts/qtr)`, `Accel. (pts/qtr²)`); cells are plain signed numbers. Committed, pushed and redeployed to Hatch with QoQ.

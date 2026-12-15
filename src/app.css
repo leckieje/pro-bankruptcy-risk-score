@@ -1995,6 +1995,11 @@ body {
   min-width: 80px;
   font-variant-numeric: tabular-nums;
 }
+.qoq-col {
+  text-align: right;
+  min-width: 80px;
+  font-variant-numeric: tabular-nums;
+}
 
 .accel-col {
   text-align: right;
