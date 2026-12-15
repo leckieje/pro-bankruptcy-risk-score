@@ -206,6 +206,33 @@ def _push_to_github(model_path: Path):
         logger.error(f"GitHub push failed ({resp.status_code}): {resp.text}")
 
 
+def _push_to_hatch(model_path: Path):
+    """Send model_data.json to the website on Hatch (site/app.py, POST /api/model_data).
+
+    Needs HATCH_SITE_URL, HATCH_SITE_KEY (Hatch API key: gets past Hatch's login) and SITE_PUSH_TOKEN (the
+    site's own upload token). None of them is ever logged. Returns True/False, or None when not configured.
+    """
+    import httpx
+
+    url, key, token = (os.environ.get(k) for k in ("HATCH_SITE_URL", "HATCH_SITE_KEY", "SITE_PUSH_TOKEN"))
+    if not (url and key and token):
+        logger.warning("HATCH_SITE_URL / HATCH_SITE_KEY / SITE_PUSH_TOKEN not set — skipping Hatch push")
+        return None
+    try:
+        resp = httpx.post(url.rstrip("/") + "/api/model_data", content=model_path.read_bytes(),
+                          headers={"X-API-Key": key, "X-Site-Token": token,
+                                   "Content-Type": "application/json"},
+                          timeout=120, follow_redirects=False)
+    except httpx.HTTPError as e:
+        logger.error(f"Hatch push failed: {type(e).__name__}")
+        return False
+    if resp.status_code == 200:
+        logger.info(f"Pushed model_data.json to Hatch ({resp.json().get('companies')} companies)")
+        return True
+    logger.error(f"Hatch push failed: HTTP {resp.status_code} {resp.text[:200]}")
+    return False
+
+
 def run_model_regen(dry_run=False):
     """
     Mode: model-regen — Retrain models and regenerate model_data.json.
@@ -278,8 +305,14 @@ def run_model_regen(dry_run=False):
     logger.info("Change report:\n" + report)
     send_email_report(report)
 
-    # Push to GitHub (triggers deploy via existing deploy.yml)
-    _push_to_github(model_path)
+    # Publish: the website on Hatch. The GitHub push (GitHub Pages) runs only if GITHUB_TOKEN is set.
+    published = _push_to_hatch(model_path)
+    if os.environ.get("GITHUB_TOKEN"):
+        _push_to_github(model_path)
+    if published is False:
+        # keep "previous" = what the site still shows, so the next run compares with that
+        _log_run("model-regen", "publish_failed", {"elapsed_seconds": elapsed})
+        return
 
     # Rotate: current becomes previous for next run
     import shutil

@@ -1,6 +1,5 @@
 import { useState, useEffect, useMemo } from 'react'
-import { parseCSVText } from './utils/parseSheet.js'
-import { loadModelData, getIndicatorOrder, buildToggleKey } from './utils/loadForecastData.js'
+import { fetchModelData, loadModelData, getIndicatorOrder, buildToggleKey } from './utils/loadForecastData.js'
 import TaxonomyFilter from './components/TaxonomyFilter.jsx'
 import ResultsTable from './components/ResultsTable.jsx'
 import IndustryChart from './components/IndustryChart.jsx'
@@ -12,7 +11,6 @@ import ExcludedSectorsPage from './components/ExcludedSectorsPage.jsx'
 import InsufficientDataPage from './components/InsufficientDataPage.jsx'
 import IndicatorToggles from './components/IndicatorToggles.jsx'
 import LabPage from './components/LabPage.jsx'
-import csvText from './data/sheet.csv?raw'
 
 
 function getCompanyProbability(row, modelData, toggleKey, indicatorOrder) {
@@ -45,11 +43,9 @@ function sectorLabel(sector) {
 
 export default function App() {
   const [page, setPage] = useState('monitor')
-  const [parsedData, setParsedData] = useState(null)
   const [sortCol, setSortCol] = useState('probability')
   const [sortDir, setSortDir] = useState('desc')
   const [filters, setFilters] = useState({ sector: '', subSector: '', industry: '' })
-  const [error, setError] = useState(null)
   const [modelDataResult, setModelDataResult] = useState(null)
   const [selectedCompany, setSelectedCompany] = useState(null)
   const [enabledIndicators, setEnabledIndicators] = useState(null)
@@ -58,22 +54,13 @@ export default function App() {
   const [financeSortDir, setFinanceSortDir] = useState('desc')
 
   useEffect(() => {
-    try {
-      const parsed = parseCSVText(csvText)
-      setParsedData(parsed)
-    } catch (err) {
-      setError(err.message)
-    }
-  }, [])
-
-  useEffect(() => {
-    try {
-      const result = loadModelData()
-      setModelDataResult(result)
-      setEnabledIndicators(getIndicatorOrder(result))
-    } catch (e) {
-      console.error('[loadModelData] failed:', e)
-    }
+    fetchModelData()
+      .then(data => {
+        const result = loadModelData(data)
+        setModelDataResult(result)
+        setEnabledIndicators(getIndicatorOrder(result))
+      })
+      .catch(e => console.error('[loadModelData] failed:', e))
   }, [])
 
   const indicatorOrder = useMemo(() => getIndicatorOrder(modelDataResult), [modelDataResult])
@@ -103,9 +90,33 @@ export default function App() {
     setEnabledIndicators(indicatorOrder)
   }
 
+  // Monitor rows come straight from the model data: every scored, non-finance company.
+  const monitorBaseRows = useMemo(() => {
+    if (!modelDataResult?.companiesByCode) return null
+    return Object.values(modelDataResult.companiesByCode)
+      .filter(e => e.ticker && !e.in_distress && !e.sector_excluded && !e.insufficient_data)
+      .map(e => {
+        const f = e.financials || {}
+        return {
+          Company: e.company_name,
+          Ticker: e.ticker,
+          Sector: e.sector || 'Other',
+          SubSector: e.sub_sector || 'Unclassified',
+          Industry: e.industry || f.industry || 'Unknown',
+          'Z-Score': e.current_z_score ?? null,
+          'Quick Ratio': f.quick_ratio ?? null,
+          'Debt to EBITDA': f.debt_ebitda ?? null,
+          'FSS Score': f.fss_score ?? null,
+          'Market Capitalization': f.market_cap ?? null,
+          _ebitda: f.ebitda ?? null,
+          _totalDebt: f.total_debt ?? null,
+        }
+      })
+  }, [modelDataResult])
+
   const sortedRows = useMemo(() => {
-    if (!parsedData) return null
-    const rows = parsedData.rows.map(row => {
+    if (!monitorBaseRows) return null
+    const rows = monitorBaseRows.map(row => {
       const prob = getCompanyProbability(row, modelDataResult, toggleKey, indicatorOrder)
       const entry = modelDataResult?.companiesByTicker?.[row.Ticker]
       const f = entry?.financials || {}
@@ -154,7 +165,7 @@ export default function App() {
     })
 
     return rows
-  }, [parsedData, modelDataResult, toggleKey, indicatorOrder, sortCol, sortDir])
+  }, [monitorBaseRows, modelDataResult, toggleKey, indicatorOrder, sortCol, sortDir])
 
   const filteredRows = useMemo(() => {
     if (!sortedRows) return null
@@ -354,16 +365,14 @@ export default function App() {
           />
         )}
 
-        {page === 'monitor' && error && <div className="error-banner">{error}</div>}
-
-        {page === 'monitor' && !parsedData && !error && (
+        {page === 'monitor' && !sortedRows && (
           <div className="loading">
             <div className="spin-ring" />
             Loading data…
           </div>
         )}
 
-        {page === 'monitor' && parsedData && (
+        {page === 'monitor' && sortedRows && (
           <>
             {/* 1. Methodology */}
             <div className="methodology-text">
@@ -430,7 +439,7 @@ export default function App() {
             {/* 5. Full table */}
             <div className="table-card">
               <ResultsTable
-                rows={parsedData.rows}
+                rows={sortedRows}
                 displayColumns={displayColumns}
                 scoredRows={filteredRows}
                 filters={filters}

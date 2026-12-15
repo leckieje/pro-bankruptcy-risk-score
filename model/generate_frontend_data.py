@@ -41,7 +41,7 @@ from .indicators import (
     quick_ratio, current_ratio, interest_coverage,
 )
 from .sector_distress import is_excluded_sector, build_sector_metrics
-from . import financial_model
+from . import financial_model, taxonomy
 
 # Financial-sector companies (banks, insurers, REITs, ...) are scored by the
 # separate financial model. Z-Score is not meaningful for them, so they are
@@ -807,6 +807,8 @@ def main(data_dir=None, output_dir=None, no_frontend_copy=False):
             company_entry["shap"] = None
 
         output[company] = company_entry
+
+    taxonomy.add_taxonomy(output)   # sector + sub_sector for the Monitor filters
 
     ticker_index = {}
     for company, comp_data in output.items():

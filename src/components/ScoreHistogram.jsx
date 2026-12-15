@@ -55,7 +55,8 @@ function buildLogBuckets(scoredRows, numBuckets = 40) {
     return { lo: edgeLo, hi: edgeHi, mid: Math.exp(lo + (i + 0.5) * step), count: 0 }
   })
   for (const v of values) {
-    const idx = Math.min(Math.floor((Math.log(v) - lo) / step), numBuckets - 1)
+    // lo is floored at 0.1, so a score below 0.1 gives a negative index: put it in the first bucket
+    const idx = Math.max(0, Math.min(Math.floor((Math.log(v) - lo) / step), numBuckets - 1))
     buckets[idx].count++
   }
   return buckets

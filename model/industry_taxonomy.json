@@ -1,0 +1,4087 @@
+{
+ "_note": "industry descriptor -> [Sector, SubSector]. From get-data/company-sectors/company_sectors.csv (968 industries, no conflicts) + 2 added by hand. overrides: ticker -> [Sector, SubSector], the sector sheet's hand-set values (2026-06-16).",
+ "industries": {
+  "3D/4D Printing Technology": [
+   "Software & Technology",
+   "AI & Emerging Tech"
+  ],
+  "Abrasive Products": [
+   "Materials",
+   "Other Materials"
+  ],
+  "Academic/Scientific/Trade Journals (Discontinued from 12th September 2023)": [
+   "Other",
+   "Miscellaneous Services"
+  ],
+  "Accounting": [
+   "Professional Services",
+   "Accounting & Tax"
+  ],
+  "Accounting/Consulting": [
+   "Professional Services",
+   "Accounting & Tax"
+  ],
+  "Adhesives": [
+   "Materials",
+   "Other Materials"
+  ],
+  "Administrative/Support Services": [
+   "Transportation",
+   "Marine"
+  ],
+  "Advertising Services": [
+   "Media & Entertainment",
+   "Advertising & Marketing"
+  ],
+  "Advertising/Marketing/Public Relations": [
+   "Media & Entertainment",
+   "Advertising & Marketing"
+  ],
+  "Advocacy Services (Discontinued from 15th March 2016)": [
+   "Other",
+   "Miscellaneous Services"
+  ],
+  "Aerospace Products/Parts": [
+   "Manufacturing",
+   "Aerospace & Defense"
+  ],
+  "Aerospace/Defense": [
+   "Manufacturing",
+   "Aerospace & Defense"
+  ],
+  "Agents/Managers for Public Figures": [
+   "Other",
+   "Miscellaneous Services"
+  ],
+  "Agricultural Machinery": [
+   "Manufacturing",
+   "Industrial Machinery"
+  ],
+  "Agricultural Raw Material Wholesalers": [
+   "Retail",
+   "Wholesale & Distribution"
+  ],
+  "Agriculture": [
+   "Agriculture",
+   "Other Agriculture"
+  ],
+  "Agriculture Insurance": [
+   "Financial Services",
+   "Insurance"
+  ],
+  "Agriculture Technology": [
+   "Software & Technology",
+   "Digital Services"
+  ],
+  "Agrochemicals": [
+   "Materials",
+   "Chemicals"
+  ],
+  "Air Freight": [
+   "Transportation",
+   "Air"
+  ],
+  "Air Traffic Control": [
+   "Other",
+   "Miscellaneous Services"
+  ],
+  "Air Transport": [
+   "Media & Entertainment",
+   "Sports"
+  ],
+  "Air/Nautical Navigational Instruments": [
+   "Manufacturing",
+   "Instruments & Electronics"
+  ],
+  "Aircraft Cabin Equipment": [
+   "Manufacturing",
+   "Aerospace & Defense"
+  ],
+  "Aircraft Engines": [
+   "Manufacturing",
+   "Aerospace & Defense"
+  ],
+  "Aircraft Modification": [
+   "Manufacturing",
+   "Aerospace & Defense"
+  ],
+  "Aircraft Rental/Leasing": [
+   "Transportation",
+   "Vehicle Rental"
+  ],
+  "Airlines": [
+   "Transportation",
+   "Air"
+  ],
+  "Airport Construction": [
+   "Transportation",
+   "Air"
+  ],
+  "Airports": [
+   "Transportation",
+   "Air"
+  ],
+  "Alarms/Signaling Equipment": [
+   "Manufacturing",
+   "Instruments & Electronics"
+  ],
+  "Alcoholic Beverages/Drinks": [
+   "Consumer Goods",
+   "Food & Beverage"
+  ],
+  "Algorithmic/Quantitative Trading": [
+   "Financial Services",
+   "Securities & Trading"
+  ],
+  "Alternative Fuel Aircraft": [
+   "Manufacturing",
+   "Aerospace & Defense"
+  ],
+  "Alternative Fuel Vehicles": [
+   "Manufacturing",
+   "Automotive"
+  ],
+  "Alternative Fuels": [
+   "Energy",
+   "Renewables"
+  ],
+  "Alternative Health Practitioners": [
+   "Healthcare",
+   "Other Healthcare"
+  ],
+  "Alternative Investments": [
+   "Financial Services",
+   "Investment Management"
+  ],
+  "Aluminum": [
+   "Materials",
+   "Metals & Mining"
+  ],
+  "Aluminum Ore Mining": [
+   "Materials",
+   "Metals & Mining"
+  ],
+  "Ammunition": [
+   "Manufacturing",
+   "Aerospace & Defense"
+  ],
+  "Amusement/Theme Parks": [
+   "Hospitality",
+   "Venues & Attractions"
+  ],
+  "Analgesics": [
+   "Healthcare",
+   "Pharmaceuticals"
+  ],
+  "Analog Integrated Circuits": [
+   "Software & Technology",
+   "Hardware & Semiconductors"
+  ],
+  "Animal Feed": [
+   "Agriculture",
+   "Agri-Inputs & Support"
+  ],
+  "Animal Slaughtering/Processing": [
+   "Agriculture",
+   "Agri-Inputs & Support"
+  ],
+  "Annuities": [
+   "Financial Services",
+   "Insurance"
+  ],
+  "Antibiotics": [
+   "Healthcare",
+   "Pharmaceuticals"
+  ],
+  "Antivirals": [
+   "Healthcare",
+   "Pharmaceuticals"
+  ],
+  "Applications Software": [
+   "Software & Technology",
+   "Software"
+  ],
+  "Aquaculture": [
+   "Agriculture",
+   "Fishing & Aquaculture"
+  ],
+  "Architects": [
+   "Construction",
+   "Design & Planning"
+  ],
+  "Art Dealing": [
+   "Media & Entertainment",
+   "Venues & Attractions"
+  ],
+  "Artificial Intelligence Technologies": [
+   "Software & Technology",
+   "AI & Emerging Tech"
+  ],
+  "Artificial/Synthetic Fibers": [
+   "Consumer Goods",
+   "Apparel & Textiles"
+  ],
+  "Asbestos Products": [
+   "Materials",
+   "Other Materials"
+  ],
+  "Asphalt/Tar Products": [
+   "Materials",
+   "Other Materials"
+  ],
+  "Asset Based Lending Services": [
+   "Financial Services",
+   "Lending & Credit"
+  ],
+  "Asset Management": [
+   "Financial Services",
+   "Investment Management"
+  ],
+  "Auction Houses": [
+   "Other",
+   "Miscellaneous Services"
+  ],
+  "Audio/Video Equipment": [
+   "Consumer Goods",
+   "Recreation & Electronics"
+  ],
+  "Audiovisual Production": [
+   "Media & Entertainment",
+   "Film, TV & Streaming"
+  ],
+  "Auto Insurance": [
+   "Financial Services",
+   "Insurance"
+  ],
+  "Automated Retail": [
+   "Retail",
+   "E-commerce"
+  ],
+  "Automatic Vending Machines": [
+   "Retail",
+   "Specialty Retail"
+  ],
+  "Automobile Driving Schools": [
+   "Education",
+   "Vocational & Professional"
+  ],
+  "Automobile Electronics": [
+   "Software & Technology",
+   "Electronics"
+  ],
+  "Automobile/Automobile Part Wholesalers": [
+   "Retail",
+   "Wholesale & Distribution"
+  ],
+  "Automotive": [
+   "Manufacturing",
+   "Automotive"
+  ],
+  "Automotive Parts/Tire Retailing": [
+   "Retail",
+   "Auto Retail"
+  ],
+  "Automotive Repair/Maintenance": [
+   "Manufacturing",
+   "Automotive"
+  ],
+  "Automotive Telematics": [
+   "Manufacturing",
+   "Automotive"
+  ],
+  "Autonomous Driving Technologies": [
+   "Manufacturing",
+   "Automotive"
+  ],
+  "Aviation Insurance": [
+   "Financial Services",
+   "Insurance"
+  ],
+  "Avionics": [
+   "Manufacturing",
+   "Aerospace & Defense"
+  ],
+  "B2B e-commerce": [
+   "Retail",
+   "E-commerce"
+  ],
+  "Baby Food": [
+   "Consumer Goods",
+   "Food & Beverage"
+  ],
+  "Baby Products": [
+   "Consumer Goods",
+   "Recreation & Electronics"
+  ],
+  "Banking": [
+   "Financial Services",
+   "Banking"
+  ],
+  "Banking/Credit": [
+   "Financial Services",
+   "Banking"
+  ],
+  "Bars/Public Houses/Nightclubs": [
+   "Hospitality",
+   "Food & Drink"
+  ],
+  "Basic Inorganic Chemicals": [
+   "Materials",
+   "Chemicals"
+  ],
+  "Basic Materials/Resources": [
+   "Materials",
+   "Other Materials"
+  ],
+  "Basic Organic Chemicals": [
+   "Materials",
+   "Chemicals"
+  ],
+  "Batteries": [
+   "Manufacturing",
+   "Instruments & Electronics"
+  ],
+  "Battery Recycling Services": [
+   "Environmental Services",
+   "Recycling"
+  ],
+  "Beauty/Personal Care": [
+   "Consumer Goods",
+   "Personal Care & Beauty"
+  ],
+  "Beauty/Personal Care Services": [
+   "Consumer Goods",
+   "Personal Care & Beauty"
+  ],
+  "Bed and Breakfast Inns": [
+   "Hospitality",
+   "Lodging"
+  ],
+  "Beef Cattle Farming": [
+   "Agriculture",
+   "Livestock"
+  ],
+  "Beekeeping/Honey Production": [
+   "Agriculture",
+   "Livestock"
+  ],
+  "Beer/Wine/Liquor Retailing": [
+   "Retail",
+   "Grocery & Food Retail"
+  ],
+  "Beverages/Drinks": [
+   "Consumer Goods",
+   "Food & Beverage"
+  ],
+  "Bicycles/Bicycle Parts": [
+   "Consumer Goods",
+   "Recreation & Electronics"
+  ],
+  "Billing Services": [
+   "Other",
+   "Miscellaneous Services"
+  ],
+  "Biofuels": [
+   "Energy",
+   "Renewables"
+  ],
+  "Biological Therapy": [
+   "Healthcare",
+   "Biotech & Research"
+  ],
+  "Biomass Heat/Electricity Generation": [
+   "Energy",
+   "Power Generation"
+  ],
+  "Biometrics Technology": [
+   "Software & Technology",
+   "Other Software & Technology"
+  ],
+  "Biopharmaceuticals": [
+   "Healthcare",
+   "Pharmaceuticals"
+  ],
+  "Biotechnology Services": [
+   "Software & Technology",
+   "Other Software & Technology"
+  ],
+  "Blockchain Technology": [
+   "Software & Technology",
+   "AI & Emerging Tech"
+  ],
+  "Boat Dealing": [
+   "Retail",
+   "Auto Retail"
+  ],
+  "Body Care Products": [
+   "Consumer Goods",
+   "Personal Care & Beauty"
+  ],
+  "Boilers/Tanks/Vessels": [
+   "Energy",
+   "Oil & Gas"
+  ],
+  "Book Publishing": [
+   "Media & Entertainment",
+   "Publishing"
+  ],
+  "Book Retailing": [
+   "Retail",
+   "Specialty Retail"
+  ],
+  "Book/Office Supplies Retailing (Discontinued from 14th May 2024)": [
+   "Retail",
+   "Specialty Retail"
+  ],
+  "Bottled Water": [
+   "Consumer Goods",
+   "Food & Beverage"
+  ],
+  "Bread/Bakery Products": [
+   "Consumer Goods",
+   "Food & Beverage"
+  ],
+  "Breakfast Cereals": [
+   "Consumer Goods",
+   "Food & Beverage"
+  ],
+  "Brewing": [
+   "Consumer Goods",
+   "Food & Beverage"
+  ],
+  "Bridge Construction": [
+   "Construction",
+   "Heavy/Civil Construction"
+  ],
+  "Broadband Equipment": [
+   "Manufacturing",
+   "Other Manufacturing"
+  ],
+  "Broadcasting": [
+   "Media & Entertainment",
+   "Broadcasting"
+  ],
+  "Building Completion": [
+   "Construction",
+   "Building Construction"
+  ],
+  "Building Construction": [
+   "Construction",
+   "Building Construction"
+  ],
+  "Building Materials/Products": [
+   "Materials",
+   "Building Materials"
+  ],
+  "Building Refurbishment": [
+   "Construction",
+   "Building Construction"
+  ],
+  "Buildings/Contents Insurance": [
+   "Financial Services",
+   "Insurance"
+  ],
+  "Bus/Coach Services": [
+   "Transportation",
+   "Road"
+  ],
+  "Buses/Coaches": [
+   "Manufacturing",
+   "Automotive"
+  ],
+  "Business Consultancy": [
+   "Professional Services",
+   "Consulting"
+  ],
+  "Business Development Companies/Venture Capital Trusts": [
+   "Financial Services",
+   "Investment Management"
+  ],
+  "Business Incubators/Business Development Services": [
+   "Transportation",
+   "Other Transportation"
+  ],
+  "Business Intelligence Software": [
+   "Software & Technology",
+   "Software"
+  ],
+  "Business Schools": [
+   "Transportation",
+   "Other Transportation"
+  ],
+  "Business Support Services": [
+   "Transportation",
+   "Marine"
+  ],
+  "Business/Consumer Services": [
+   "Consumer Goods",
+   "Other Consumer Goods"
+  ],
+  "Buy-Now-Pay-Later Services": [
+   "Financial Services",
+   "Lending & Credit"
+  ],
+  "CAD/CAM Software": [
+   "Software & Technology",
+   "Software"
+  ],
+  "Cable Broadcasting": [
+   "Media & Entertainment",
+   "Broadcasting"
+  ],
+  "Cameras": [
+   "Consumer Goods",
+   "Recreation & Electronics"
+  ],
+  "Campgrounds/Campsites": [
+   "Hospitality",
+   "Lodging"
+  ],
+  "Canal/Waterway Construction": [
+   "Construction",
+   "Heavy/Civil Construction"
+  ],
+  "Cancer Drugs": [
+   "Healthcare",
+   "Pharmaceuticals"
+  ],
+  "Carbon Capture/Storage": [
+   "Energy",
+   "Renewables"
+  ],
+  "Cardiovascular Drugs": [
+   "Healthcare",
+   "Pharmaceuticals"
+  ],
+  "Casino Hotels": [
+   "Hospitality",
+   "Lodging"
+  ],
+  "Catastrophe Insurance": [
+   "Financial Services",
+   "Insurance"
+  ],
+  "Caterers": [
+   "Hospitality",
+   "Food & Drink"
+  ],
+  "Cattle Farming": [
+   "Agriculture",
+   "Livestock"
+  ],
+  "Cell/Mobile Phones": [
+   "Consumer Goods",
+   "Recreation & Electronics"
+  ],
+  "Cement/Ready-mix Concrete": [
+   "Materials",
+   "Building Materials"
+  ],
+  "Central Banking": [
+   "Financial Services",
+   "Banking"
+  ],
+  "Chartered Air Freight": [
+   "Transportation",
+   "Air"
+  ],
+  "Chartered Passenger Airlines": [
+   "Transportation",
+   "Air"
+  ],
+  "Chemical Industry Machinery": [
+   "Manufacturing",
+   "Industrial Machinery"
+  ],
+  "Chemical Wholesalers": [
+   "Retail",
+   "Wholesale & Distribution"
+  ],
+  "Chemicals": [
+   "Materials",
+   "Chemicals"
+  ],
+  "Child Day Care Services": [
+   "Other",
+   "Miscellaneous Services"
+  ],
+  "Chipsets": [
+   "Software & Technology",
+   "Hardware & Semiconductors"
+  ],
+  "Chocolate/Confectionery": [
+   "Consumer Goods",
+   "Food & Beverage"
+  ],
+  "Cigarettes": [
+   "Consumer Goods",
+   "Tobacco & Cannabis"
+  ],
+  "Cinema Film Distribution": [
+   "Media & Entertainment",
+   "Film, TV & Streaming"
+  ],
+  "Cinema Film Production": [
+   "Media & Entertainment",
+   "Film, TV & Streaming"
+  ],
+  "Citrus Groves": [
+   "Agriculture",
+   "Specialty Crops"
+  ],
+  "Civil Aircraft": [
+   "Manufacturing",
+   "Aerospace & Defense"
+  ],
+  "Clay Building Materials": [
+   "Materials",
+   "Building Materials"
+  ],
+  "Clothing": [
+   "Consumer Goods",
+   "Apparel & Textiles"
+  ],
+  "Clothing Accessories": [
+   "Consumer Goods",
+   "Apparel & Textiles"
+  ],
+  "Clothing Retail": [
+   "Retail",
+   "Clothing & Fashion Retail"
+  ],
+  "Clothing/Textile Wholesalers": [
+   "Retail",
+   "Wholesale & Distribution"
+  ],
+  "Clothing/Textiles": [
+   "Consumer Goods",
+   "Apparel & Textiles"
+  ],
+  "Cloud Computing": [
+   "Software & Technology",
+   "Cloud & Infrastructure"
+  ],
+  "Coal": [
+   "Energy",
+   "Fuel & Mining"
+  ],
+  "Coal Mining": [
+   "Energy",
+   "Fuel & Mining"
+  ],
+  "Coal Mining Support/Exploration": [
+   "Energy",
+   "Fuel & Mining"
+  ],
+  "Cocoa Growing": [
+   "Agriculture",
+   "Specialty Crops"
+  ],
+  "Coffee Growing": [
+   "Agriculture",
+   "Specialty Crops"
+  ],
+  "Coffee Products": [
+   "Consumer Goods",
+   "Food & Beverage"
+  ],
+  "Coke Products": [
+   "Energy",
+   "Fuel & Mining"
+  ],
+  "Commercial Banking": [
+   "Financial Services",
+   "Banking"
+  ],
+  "Commercial Cleaning Services": [
+   "Other",
+   "Miscellaneous Services"
+  ],
+  "Commercial Printing (Discontinued from 14th March 2023)": [
+   "Other",
+   "Miscellaneous Services"
+  ],
+  "Commercial Real Estate": [
+   "Real Estate",
+   "Commercial Real Estate"
+  ],
+  "Commercial Television (Discontinued from 11th March 2025)": [
+   "Media & Entertainment",
+   "Film, TV & Streaming"
+  ],
+  "Commercial Vehicle Rental/Leasing": [
+   "Transportation",
+   "Vehicle Rental"
+  ],
+  "Commercial Vehicles": [
+   "Manufacturing",
+   "Automotive"
+  ],
+  "Commodity Contracts Brokering/Dealing": [
+   "Financial Services",
+   "Securities & Trading"
+  ],
+  "Communications Software": [
+   "Software & Technology",
+   "Software"
+  ],
+  "Compressors/Hydraulic Equipment": [
+   "Manufacturing",
+   "Industrial Machinery"
+  ],
+  "Computer Hardware": [
+   "Software & Technology",
+   "Hardware & Semiconductors"
+  ],
+  "Computer Monitors/Displays": [
+   "Software & Technology",
+   "Hardware & Semiconductors"
+  ],
+  "Computer Peripherals": [
+   "Software & Technology",
+   "Hardware & Semiconductors"
+  ],
+  "Computer Printers/Scanners": [
+   "Software & Technology",
+   "Hardware & Semiconductors"
+  ],
+  "Computer Servers": [
+   "Software & Technology",
+   "Hardware & Semiconductors"
+  ],
+  "Computer Services": [
+   "Software & Technology",
+   "IT Services"
+  ],
+  "Computer Storage Devices": [
+   "Software & Technology",
+   "Hardware & Semiconductors"
+  ],
+  "Computer Stores (Discontinued from 11th January 2022)": [
+   "Retail",
+   "Electronics & Appliance Retail"
+  ],
+  "Computer Systems Design Services": [
+   "Software & Technology",
+   "IT Services"
+  ],
+  "Computers/Consumer Electronics": [
+   "Software & Technology",
+   "Electronics"
+  ],
+  "Computers/Electronic Equipment Wholesalers": [
+   "Retail",
+   "Wholesale & Distribution"
+  ],
+  "Computing": [
+   "Software & Technology",
+   "Hardware & Semiconductors"
+  ],
+  "Concrete Building Products": [
+   "Construction",
+   "Other Construction"
+  ],
+  "Condiments/Sauces": [
+   "Consumer Goods",
+   "Food & Beverage"
+  ],
+  "Connected Vehicle Technologies": [
+   "Manufacturing",
+   "Automotive"
+  ],
+  "Construction": [
+   "Construction",
+   "Other Construction"
+  ],
+  "Construction Equipment Rental/Leasing": [
+   "Manufacturing",
+   "Other Manufacturing"
+  ],
+  "Construction Machinery": [
+   "Manufacturing",
+   "Industrial Machinery"
+  ],
+  "Consumer Electronics": [
+   "Software & Technology",
+   "Electronics"
+  ],
+  "Consumer Goods": [
+   "Consumer Goods",
+   "Other Consumer Goods"
+  ],
+  "Consumer Goods Rental/Leasing": [
+   "Consumer Goods",
+   "Other Consumer Goods"
+  ],
+  "Consumer Lending": [
+   "Financial Services",
+   "Lending & Credit"
+  ],
+  "Consumer Paper Products": [
+   "Consumer Goods",
+   "Home & Household"
+  ],
+  "Contact Lenses": [
+   "Healthcare",
+   "Dental & Vision"
+  ],
+  "Convenience Goods Retailing": [
+   "Retail",
+   "Department & Discount"
+  ],
+  "Conventions/Trade Shows": [
+   "Other",
+   "Miscellaneous Services"
+  ],
+  "Cookies/Crackers": [
+   "Consumer Goods",
+   "Food & Beverage"
+  ],
+  "Copper Ore/Nickel Ore Mining": [
+   "Materials",
+   "Metals & Mining"
+  ],
+  "Copper/Copper Alloys": [
+   "Materials",
+   "Metals & Mining"
+  ],
+  "Corn Farming": [
+   "Agriculture",
+   "Crop Farming"
+  ],
+  "Corporate Liability Insurance": [
+   "Financial Services",
+   "Insurance"
+  ],
+  "Cosmetics/Perfume Retailing": [
+   "Retail",
+   "Clothing & Fashion Retail"
+  ],
+  "Cosmetics/Toiletries": [
+   "Energy",
+   "Oil & Gas"
+  ],
+  "Cotton/Silk Farming": [
+   "Agriculture",
+   "Crop Farming"
+  ],
+  "Couriers/Messengers (Discontinued from 14th May 2024)": [
+   "Transportation",
+   "Logistics & Postal"
+  ],
+  "Credit Cards": [
+   "Financial Services",
+   "Lending & Credit"
+  ],
+  "Credit Types/Services": [
+   "Financial Services",
+   "Lending & Credit"
+  ],
+  "Credit Unions": [
+   "Financial Services",
+   "Banking"
+  ],
+  "Crowdfunding/Fundraising Platforms": [
+   "Financial Services",
+   "Other Financial Services"
+  ],
+  "Cryptocurrency Exchanges": [
+   "Financial Services",
+   "Payments & Fintech"
+  ],
+  "Customer Relationship Management Software": [
+   "Software & Technology",
+   "Software"
+  ],
+  "Cut/Sew Clothing (Discontinued from 8th March 2022)": [
+   "Consumer Goods",
+   "Apparel & Textiles"
+  ],
+  "Cutlery/Hand Tools": [
+   "Consumer Goods",
+   "Other Consumer Goods"
+  ],
+  "Dairy Cattle Farming": [
+   "Agriculture",
+   "Livestock"
+  ],
+  "Dairy Frozen Desserts": [
+   "Consumer Goods",
+   "Food & Beverage"
+  ],
+  "Dairy Products": [
+   "Consumer Goods",
+   "Food & Beverage"
+  ],
+  "Dam Construction": [
+   "Construction",
+   "Heavy/Civil Construction"
+  ],
+  "Data Centers/Colocation Services": [
+   "Software & Technology",
+   "Cloud & Infrastructure"
+  ],
+  "Data Mining/Analysis Software": [
+   "Software & Technology",
+   "IT Services"
+  ],
+  "Data Processing Services": [
+   "Software & Technology",
+   "IT Services"
+  ],
+  "Data Recovery Services": [
+   "Software & Technology",
+   "IT Services"
+  ],
+  "Data Services": [
+   "Software & Technology",
+   "IT Services"
+  ],
+  "Data Warehousing Services": [
+   "Real Estate",
+   "Specialty Real Estate"
+  ],
+  "Database/Directory Publishing": [
+   "Software & Technology",
+   "Other Software & Technology"
+  ],
+  "Dating Services": [
+   "Media & Entertainment",
+   "Venues & Attractions"
+  ],
+  "Debit Cards": [
+   "Financial Services",
+   "Payments & Fintech"
+  ],
+  "Debt Recovery/Debt Collection Services": [
+   "Other",
+   "Miscellaneous Services"
+  ],
+  "Decorating/DIY/Hardware Retailing": [
+   "Retail",
+   "Specialty Retail"
+  ],
+  "Defense Equipment/Products": [
+   "Manufacturing",
+   "Aerospace & Defense"
+  ],
+  "Dental Care": [
+   "Healthcare",
+   "Dental & Vision"
+  ],
+  "Dental Equipment/Implants": [
+   "Healthcare",
+   "Dental & Vision"
+  ],
+  "Department Stores": [
+   "Retail",
+   "Department & Discount"
+  ],
+  "Dermatological Treatments": [
+   "Healthcare",
+   "Pharmaceuticals"
+  ],
+  "Desalination": [
+   "Environmental Services",
+   "Water Treatment"
+  ],
+  "Design Services": [
+   "Professional Services",
+   "Marketing & Research"
+  ],
+  "Designer Clothing": [
+   "Consumer Goods",
+   "Apparel & Textiles"
+  ],
+  "Desktop Computers": [
+   "Software & Technology",
+   "Hardware & Semiconductors"
+  ],
+  "Detergent/Cleaning Products": [
+   "Consumer Goods",
+   "Personal Care & Beauty"
+  ],
+  "Development Banking": [
+   "Financial Services",
+   "Banking"
+  ],
+  "Diabetes Drugs": [
+   "Healthcare",
+   "Pharmaceuticals"
+  ],
+  "Diagnostic/Medical Research Services": [
+   "Healthcare",
+   "Medical Devices"
+  ],
+  "Diagnostic/Therapeutic Devices": [
+   "Healthcare",
+   "Medical Devices"
+  ],
+  "Dietary/Nutritional Supplements": [
+   "Consumer Goods",
+   "Dietary Supplements"
+  ],
+  "Digital Banking": [
+   "Software & Technology",
+   "Digital Services"
+  ],
+  "Digital Cellular Technology": [
+   "Software & Technology",
+   "Digital Services"
+  ],
+  "Digital Content Services": [
+   "Software & Technology",
+   "Digital Services"
+  ],
+  "Digital Libraries/Archives": [
+   "Software & Technology",
+   "Digital Services"
+  ],
+  "Digital Marketing Services": [
+   "Media & Entertainment",
+   "Advertising & Marketing"
+  ],
+  "Digital Printing": [
+   "Software & Technology",
+   "Digital Services"
+  ],
+  "Digital Television (Discontinued from 11th March 2025)": [
+   "Software & Technology",
+   "Digital Services"
+  ],
+  "Direct Marketing": [
+   "Other",
+   "Miscellaneous Services"
+  ],
+  "Discount Goods Retailing": [
+   "Retail",
+   "Department & Discount"
+  ],
+  "Distilling": [
+   "Consumer Goods",
+   "Food & Beverage"
+  ],
+  "District Heating/Cooling": [
+   "Energy",
+   "Utilities"
+  ],
+  "Diversified Holding Companies": [
+   "Financial Services",
+   "Holding Companies"
+  ],
+  "Diversified REITs": [
+   "Real Estate",
+   "REITs"
+  ],
+  "Doctors/Physicians": [
+   "Healthcare",
+   "Other Healthcare"
+  ],
+  "Donor Clinics/Services": [
+   "Healthcare",
+   "Other Healthcare"
+  ],
+  "Drones": [
+   "Manufacturing",
+   "Aerospace & Defense"
+  ],
+  "Drug Delivery Systems": [
+   "Healthcare",
+   "Pharmaceuticals"
+  ],
+  "Drug Discovery Kits": [
+   "Healthcare",
+   "Pharmaceuticals"
+  ],
+  "Drug Discovery/Development": [
+   "Healthcare",
+   "Pharmaceuticals"
+  ],
+  "Dry Cleaning/Laundry Equipment": [
+   "Manufacturing",
+   "Other Manufacturing"
+  ],
+  "Dry Cleaning/Laundry Services": [
+   "Other",
+   "Miscellaneous Services"
+  ],
+  "Dry Pea/Bean Farming": [
+   "Agriculture",
+   "Crop Farming"
+  ],
+  "Dual Mode Vehicles": [
+   "Manufacturing",
+   "Automotive"
+  ],
+  "Durable Household Products": [
+   "Consumer Goods",
+   "Home & Household"
+  ],
+  "Dyes/Pigments": [
+   "Materials",
+   "Chemicals"
+  ],
+  "E-commerce": [
+   "Retail",
+   "E-commerce"
+  ],
+  "E-learning/Educational Technology": [
+   "Software & Technology",
+   "Digital Services"
+  ],
+  "E-mail (Discontinued from 8th March 2022)": [
+   "Other",
+   "Miscellaneous Services"
+  ],
+  "Edge Computing": [
+   "Software & Technology",
+   "AI & Emerging Tech"
+  ],
+  "Edible Oil Plant/Seed Farming": [
+   "Energy",
+   "Oil & Gas"
+  ],
+  "Educational Services": [
+   "Education",
+   "General Education"
+  ],
+  "Electric Lighting Equipment": [
+   "Energy",
+   "Electrical"
+  ],
+  "Electric Power Distribution": [
+   "Energy",
+   "Utilities"
+  ],
+  "Electric Power Generation": [
+   "Energy",
+   "Power Generation"
+  ],
+  "Electric Power Transmission": [
+   "Energy",
+   "Utilities"
+  ],
+  "Electric Utilities": [
+   "Energy",
+   "Utilities"
+  ],
+  "Electric Vehicle Charging Equipment": [
+   "Energy",
+   "Energy Equipment"
+  ],
+  "Electrical Components/Equipment": [
+   "Energy",
+   "Electrical"
+  ],
+  "Electrical Contractors": [
+   "Energy",
+   "Electrical"
+  ],
+  "Electricity/Gas Utilities": [
+   "Energy",
+   "Oil & Gas"
+  ],
+  "Electronic Cigarettes": [
+   "Software & Technology",
+   "Electronics"
+  ],
+  "Electronic Consumer Goods Accessories": [
+   "Software & Technology",
+   "Electronics"
+  ],
+  "Electronic Navigation/Tracking Systems": [
+   "Software & Technology",
+   "Electronics"
+  ],
+  "Electronic Office Equipment": [
+   "Software & Technology",
+   "Electronics"
+  ],
+  "Electronic Payment Systems": [
+   "Software & Technology",
+   "Electronics"
+  ],
+  "Electronics/Appliance Retailing": [
+   "Retail",
+   "Electronics & Appliance Retail"
+  ],
+  "Emergency Treatment/Care": [
+   "Healthcare",
+   "Healthcare Services"
+  ],
+  "Energy": [
+   "Energy",
+   "Other Energy"
+  ],
+  "Energy Wholesalers": [
+   "Retail",
+   "Wholesale & Distribution"
+  ],
+  "Engineered Wood": [
+   "Manufacturing",
+   "Other Manufacturing"
+  ],
+  "Engineering Services": [
+   "Manufacturing",
+   "Other Manufacturing"
+  ],
+  "Enterprise Management Software": [
+   "Software & Technology",
+   "Software"
+  ],
+  "Entertainment Venues": [
+   "Media & Entertainment",
+   "Venues & Attractions"
+  ],
+  "Environment/Waste Management": [
+   "Environmental Services",
+   "Waste Management"
+  ],
+  "Environmental Consulting Services": [
+   "Professional Services",
+   "Consulting"
+  ],
+  "Environmental Control Systems": [
+   "Manufacturing",
+   "Instruments & Electronics"
+  ],
+  "Etailing": [
+   "Retail",
+   "E-commerce"
+  ],
+  "Exchange Traded Funds": [
+   "Financial Services",
+   "Investment Management"
+  ],
+  "Explosives": [
+   "Materials",
+   "Other Materials"
+  ],
+  "Export-import Financing": [
+   "Financial Services",
+   "Lending & Credit"
+  ],
+  "Exterminating/Pest Control Services": [
+   "Environmental Services",
+   "Pest Control"
+  ],
+  "Eyeglasses/Spectacles": [
+   "Consumer Goods",
+   "Recreation & Electronics"
+  ],
+  "Eyewear/Ocular Implants": [
+   "Healthcare",
+   "Dental & Vision"
+  ],
+  "Fabric Mills": [
+   "Consumer Goods",
+   "Apparel & Textiles"
+  ],
+  "Facial Care Products": [
+   "Consumer Goods",
+   "Personal Care & Beauty"
+  ],
+  "Facility Cleaning Services": [
+   "Other",
+   "Miscellaneous Services"
+  ],
+  "Farming": [
+   "Agriculture",
+   "Other Agriculture"
+  ],
+  "Ferrous Metal Foundries": [
+   "Materials",
+   "Metals & Mining"
+  ],
+  "Ferrous Metal Ore Mining": [
+   "Materials",
+   "Metals & Mining"
+  ],
+  "Ferrous Metals": [
+   "Materials",
+   "Metals & Mining"
+  ],
+  "Fertilizers": [
+   "Agriculture",
+   "Agri-Inputs & Support"
+  ],
+  "Fiber Optic Cable": [
+   "Telecommunications",
+   "Wired"
+  ],
+  "Fiber Optic Equipment": [
+   "Software & Technology",
+   "Networking & Connectivity"
+  ],
+  "Fiber/Yarn/Thread": [
+   "Consumer Goods",
+   "Apparel & Textiles"
+  ],
+  "Film/Video Exhibition": [
+   "Media & Entertainment",
+   "Film, TV & Streaming"
+  ],
+  "Financial Investment Services": [
+   "Financial Services",
+   "Other Financial Services"
+  ],
+  "Financial Services": [
+   "Financial Services",
+   "Other Financial Services"
+  ],
+  "Financial Technology": [
+   "Software & Technology",
+   "Digital Services"
+  ],
+  "Firearms": [
+   "Manufacturing",
+   "Aerospace & Defense"
+  ],
+  "Fishing": [
+   "Agriculture",
+   "Fishing & Aquaculture"
+  ],
+  "Floor Coverings": [
+   "Consumer Goods",
+   "Home & Household"
+  ],
+  "Floriculture/Plant Nurseries": [
+   "Agriculture",
+   "Specialty Crops"
+  ],
+  "Florists": [
+   "Retail",
+   "Specialty Retail"
+  ],
+  "Flour/Malt Products": [
+   "Consumer Goods",
+   "Food & Beverage"
+  ],
+  "Food Canning/Pickling/Drying/Curing": [
+   "Consumer Goods",
+   "Food & Beverage"
+  ],
+  "Food Product Machinery": [
+   "Manufacturing",
+   "Industrial Machinery"
+  ],
+  "Food Products": [
+   "Consumer Goods",
+   "Food & Beverage"
+  ],
+  "Food Retailing": [
+   "Retail",
+   "Grocery & Food Retail"
+  ],
+  "Food/Beverage Wholesalers": [
+   "Retail",
+   "Grocery & Food Retail"
+  ],
+  "Food/Beverages": [
+   "Consumer Goods",
+   "Food & Beverage"
+  ],
+  "Food/Drink Additives": [
+   "Consumer Goods",
+   "Food & Beverage"
+  ],
+  "Footwear": [
+   "Consumer Goods",
+   "Apparel & Textiles"
+  ],
+  "Forestry/Logging": [
+   "Agriculture",
+   "Forestry"
+  ],
+  "Forging/Stamping": [
+   "Manufacturing",
+   "Other Manufacturing"
+  ],
+  "Fossil Fuel Power Generation": [
+   "Energy",
+   "Power Generation"
+  ],
+  "Fossil Fuels": [
+   "Energy",
+   "Fuel & Mining"
+  ],
+  "Fracking Services": [
+   "Energy",
+   "Oil & Gas"
+  ],
+  "Fragrance/Perfume": [
+   "Consumer Goods",
+   "Personal Care & Beauty"
+  ],
+  "Freelance Journalism": [
+   "Other",
+   "Miscellaneous Services"
+  ],
+  "Freight Transport/Logistics": [
+   "Media & Entertainment",
+   "Sports"
+  ],
+  "Freight Transportation Arrangement": [
+   "Media & Entertainment",
+   "Sports"
+  ],
+  "Frozen Foods": [
+   "Consumer Goods",
+   "Food & Beverage"
+  ],
+  "Fruit Growing": [
+   "Agriculture",
+   "Specialty Crops"
+  ],
+  "Fruit/Vegetable Juices": [
+   "Consumer Goods",
+   "Food & Beverage"
+  ],
+  "Fuel Additives": [
+   "Energy",
+   "Fuel & Mining"
+  ],
+  "Fuel Cells": [
+   "Energy",
+   "Fuel & Mining"
+  ],
+  "Full-line Insurance": [
+   "Financial Services",
+   "Insurance"
+  ],
+  "Full-service Restaurants": [
+   "Hospitality",
+   "Food & Drink"
+  ],
+  "Functional Beverages": [
+   "Consumer Goods",
+   "Food & Beverage"
+  ],
+  "Functional Foods": [
+   "Consumer Goods",
+   "Food & Beverage"
+  ],
+  "Funeral Services": [
+   "Other",
+   "Miscellaneous Services"
+  ],
+  "Furniture": [
+   "Consumer Goods",
+   "Home & Household"
+  ],
+  "Furniture/Home Furnishings Retailing": [
+   "Retail",
+   "E-commerce"
+  ],
+  "Gambling Industries": [
+   "Media & Entertainment",
+   "Gaming & Gambling"
+  ],
+  "Games Software": [
+   "Software & Technology",
+   "Software"
+  ],
+  "Garden Centers": [
+   "Retail",
+   "Specialty Retail"
+  ],
+  "Gardening Equipment/Tools": [
+   "Consumer Goods",
+   "Home & Household"
+  ],
+  "Gas Utilities": [
+   "Energy",
+   "Oil & Gas"
+  ],
+  "Gasoline/Service Stations": [
+   "Energy",
+   "Oil & Gas"
+  ],
+  "Gemstone Mining": [
+   "Materials",
+   "Metals & Mining"
+  ],
+  "Generic/Biosimilar Drugs": [
+   "Healthcare",
+   "Pharmaceuticals"
+  ],
+  "Genetically Modified Food": [
+   "Consumer Goods",
+   "Food & Beverage"
+  ],
+  "Genomics": [
+   "Healthcare",
+   "Biotech & Research"
+  ],
+  "Geothermal Energy": [
+   "Energy",
+   "Power Generation"
+  ],
+  "Glass Containers/Packaging": [
+   "Materials",
+   "Paper & Packaging"
+  ],
+  "Glass Fiber": [
+   "Materials",
+   "Glass & Ceramics"
+  ],
+  "Glass Working Machinery": [
+   "Manufacturing",
+   "Industrial Machinery"
+  ],
+  "Glass/Glass Products": [
+   "Materials",
+   "Glass & Ceramics"
+  ],
+  "Gold Ore Mining": [
+   "Materials",
+   "Metals & Mining"
+  ],
+  "Government Sponsored Health Insurance": [
+   "Healthcare",
+   "Health Insurance"
+  ],
+  "Graphics Processing Units": [
+   "Software & Technology",
+   "Hardware & Semiconductors"
+  ],
+  "Ground Services": [
+   "Transportation",
+   "Infrastructure"
+  ],
+  "Guided Missiles": [
+   "Manufacturing",
+   "Aerospace & Defense"
+  ],
+  "Hair Care Products": [
+   "Consumer Goods",
+   "Personal Care & Beauty"
+  ],
+  "Halal Food": [
+   "Consumer Goods",
+   "Food & Beverage"
+  ],
+  "Handling Equipment": [
+   "Manufacturing",
+   "Industrial Machinery"
+  ],
+  "Harbor Construction": [
+   "Transportation",
+   "Marine"
+  ],
+  "Health Maintenance Organizations": [
+   "Healthcare",
+   "Healthcare Services"
+  ],
+  "Health/Medical Insurance": [
+   "Healthcare",
+   "Health Insurance"
+  ],
+  "Healthcare Information Technologies": [
+   "Healthcare",
+   "Other Healthcare"
+  ],
+  "Healthcare Provision": [
+   "Healthcare",
+   "Healthcare Services"
+  ],
+  "Healthcare REITs": [
+   "Real Estate",
+   "REITs"
+  ],
+  "Healthcare Support Services": [
+   "Healthcare",
+   "Healthcare Services"
+  ],
+  "Healthcare/Life Sciences": [
+   "Healthcare",
+   "Other Healthcare"
+  ],
+  "Heating/Cooling/Air Treatment Equipment": [
+   "Manufacturing",
+   "Industrial Machinery"
+  ],
+  "Heavy Construction": [
+   "Construction",
+   "Heavy/Civil Construction"
+  ],
+  "Hedge Funds": [
+   "Financial Services",
+   "Investment Management"
+  ],
+  "Helicopters": [
+   "Manufacturing",
+   "Aerospace & Defense"
+  ],
+  "Highway Operation": [
+   "Transportation",
+   "Infrastructure"
+  ],
+  "Highway/Street Construction": [
+   "Construction",
+   "Heavy/Civil Construction"
+  ],
+  "Hog/Pig Farming": [
+   "Agriculture",
+   "Livestock"
+  ],
+  "Home Electronics/Appliances": [
+   "Software & Technology",
+   "Electronics"
+  ],
+  "Home Healthcare Services": [
+   "Healthcare",
+   "Healthcare Services"
+  ],
+  "Home Improvement Products": [
+   "Consumer Goods",
+   "Home & Household"
+  ],
+  "Home Networking/Smart Appliances": [
+   "Consumer Goods",
+   "Home & Household"
+  ],
+  "Hormone Products": [
+   "Healthcare",
+   "Pharmaceuticals"
+  ],
+  "Horticulture": [
+   "Agriculture",
+   "Specialty Crops"
+  ],
+  "Hospice Care": [
+   "Healthcare",
+   "Healthcare Services"
+  ],
+  "Hospital Care": [
+   "Healthcare",
+   "Healthcare Services"
+  ],
+  "Hospital Construction": [
+   "Healthcare",
+   "Healthcare Services"
+  ],
+  "Hospitality REITs": [
+   "Real Estate",
+   "REITs"
+  ],
+  "Hotel Construction": [
+   "Construction",
+   "Building Construction"
+  ],
+  "Hotels/Motels": [
+   "Hospitality",
+   "Lodging"
+  ],
+  "Household Appliances": [
+   "Consumer Goods",
+   "Home & Household"
+  ],
+  "Household Goods Retailing": [
+   "Retail",
+   "E-commerce"
+  ],
+  "Household Textiles Retailing": [
+   "Retail",
+   "E-commerce"
+  ],
+  "Household/Institutional/Street Furniture": [
+   "Consumer Goods",
+   "Home & Household"
+  ],
+  "Houseware": [
+   "Consumer Goods",
+   "Home & Household"
+  ],
+  "Human Resources Consulting": [
+   "Professional Services",
+   "Consulting"
+  ],
+  "Hydropower Energy": [
+   "Energy",
+   "Power Generation"
+  ],
+  "IT Consulting": [
+   "Software & Technology",
+   "IT Services"
+  ],
+  "IT Support Services": [
+   "Software & Technology",
+   "IT Services"
+  ],
+  "Industrial Building Construction": [
+   "Manufacturing",
+   "Other Manufacturing"
+  ],
+  "Industrial Ceramics": [
+   "Manufacturing",
+   "Other Manufacturing"
+  ],
+  "Industrial Electrical Equipment": [
+   "Energy",
+   "Electrical"
+  ],
+  "Industrial Electronics": [
+   "Software & Technology",
+   "Electronics"
+  ],
+  "Industrial Equipment Rental/Leasing": [
+   "Manufacturing",
+   "Other Manufacturing"
+  ],
+  "Industrial Gases": [
+   "Energy",
+   "Oil & Gas"
+  ],
+  "Industrial Goods": [
+   "Manufacturing",
+   "Other Manufacturing"
+  ],
+  "Industrial Real Estate": [
+   "Real Estate",
+   "Commercial Real Estate"
+  ],
+  "Industrial/Marine Engines": [
+   "Manufacturing",
+   "Other Manufacturing"
+  ],
+  "Industrial/Office REITs": [
+   "Real Estate",
+   "REITs"
+  ],
+  "Inland Water Transport": [
+   "Media & Entertainment",
+   "Sports"
+  ],
+  "Instant Messaging Software": [
+   "Software & Technology",
+   "Software"
+  ],
+  "Insurance": [
+   "Financial Services",
+   "Insurance"
+  ],
+  "Insurance Brokering": [
+   "Financial Services",
+   "Insurance"
+  ],
+  "Insurance Technology": [
+   "Software & Technology",
+   "Digital Services"
+  ],
+  "Integrated Circuits": [
+   "Software & Technology",
+   "Hardware & Semiconductors"
+  ],
+  "Integrated Communications Providers": [
+   "Telecommunications",
+   "Telecom Services"
+  ],
+  "Integrated Oil/Gas": [
+   "Energy",
+   "Oil & Gas"
+  ],
+  "Interactive Television (Discontinued from 11th March 2025)": [
+   "Media & Entertainment",
+   "Film, TV & Streaming"
+  ],
+  "Interior Design Services": [
+   "Construction",
+   "Design & Planning"
+  ],
+  "International Banks": [
+   "Financial Services",
+   "Banking"
+  ],
+  "Internet Portals (Discontinued from 12th March 2019)": [
+   "Software & Technology",
+   "Other Software & Technology"
+  ],
+  "Internet Protocol Television (Discontinued from 11th March 2025)": [
+   "Software & Technology",
+   "Other Software & Technology"
+  ],
+  "Internet Radio (Discontinued from 11th March 2025)": [
+   "Software & Technology",
+   "Other Software & Technology"
+  ],
+  "Internet Search Engines": [
+   "Software & Technology",
+   "Other Software & Technology"
+  ],
+  "Internet-of-Things Technologies": [
+   "Software & Technology",
+   "AI & Emerging Tech"
+  ],
+  "Investigation Services": [
+   "Financial Services",
+   "Other Financial Services"
+  ],
+  "Investing/Securities": [
+   "Financial Services",
+   "Other Financial Services"
+  ],
+  "Investment Advice/Research Services": [
+   "Financial Services",
+   "Other Financial Services"
+  ],
+  "Investment Banking": [
+   "Financial Services",
+   "Banking"
+  ],
+  "Investment Trusts": [
+   "Financial Services",
+   "Investment Management"
+  ],
+  "Irrigation Systems": [
+   "Other",
+   "Miscellaneous Services"
+  ],
+  "Islamic Banking": [
+   "Financial Services",
+   "Banking"
+  ],
+  "Islamic Insurance": [
+   "Financial Services",
+   "Insurance"
+  ],
+  "Jewelry": [
+   "Consumer Goods",
+   "Luxury"
+  ],
+  "Jewelry Retailing": [
+   "Retail",
+   "Specialty Retail"
+  ],
+  "Knowledge Management Software": [
+   "Software & Technology",
+   "Software"
+  ],
+  "LAN/WAN Hardware": [
+   "Software & Technology",
+   "Networking & Connectivity"
+  ],
+  "LED Technologies": [
+   "Manufacturing",
+   "Instruments & Electronics"
+  ],
+  "Land Reclamation": [
+   "Construction",
+   "Other Construction"
+  ],
+  "Land Transport": [
+   "Media & Entertainment",
+   "Sports"
+  ],
+  "Landscaping/Gardening Services": [
+   "Construction",
+   "Design & Planning"
+  ],
+  "Language Schools": [
+   "Education",
+   "Vocational & Professional"
+  ],
+  "Lead Ore/Zinc Ore Mining": [
+   "Materials",
+   "Metals & Mining"
+  ],
+  "Leather/Fur Goods": [
+   "Consumer Goods",
+   "Apparel & Textiles"
+  ],
+  "Legal Services": [
+   "Professional Services",
+   "Legal"
+  ],
+  "Leisure Facility Construction": [
+   "Construction",
+   "Building Construction"
+  ],
+  "Leisure/Arts/Hospitality": [
+   "Healthcare",
+   "Healthcare Services"
+  ],
+  "Leisure/Travel Goods": [
+   "Hospitality",
+   "Travel & Tourism"
+  ],
+  "Life Insurance": [
+   "Financial Services",
+   "Insurance"
+  ],
+  "Lime/Gypsum Products": [
+   "Materials",
+   "Other Materials"
+  ],
+  "Limestone Mining/Quarrying": [
+   "Materials",
+   "Metals & Mining"
+  ],
+  "Limited-Service Restaurants": [
+   "Hospitality",
+   "Food & Drink"
+  ],
+  "Liquefied/Compressed Gas": [
+   "Energy",
+   "Oil & Gas"
+  ],
+  "Lithium Mining": [
+   "Materials",
+   "Metals & Mining"
+  ],
+  "Livestock Farming": [
+   "Agriculture",
+   "Livestock"
+  ],
+  "Lodgings": [
+   "Hospitality",
+   "Lodging"
+  ],
+  "Lodgings/Restaurants/Bars": [
+   "Hospitality",
+   "Lodging"
+  ],
+  "Low Cost Airlines": [
+   "Transportation",
+   "Air"
+  ],
+  "Luggage": [
+   "Consumer Goods",
+   "Luxury"
+  ],
+  "Luxury Goods": [
+   "Consumer Goods",
+   "Luxury"
+  ],
+  "Luxury Leather Goods": [
+   "Consumer Goods",
+   "Apparel & Textiles"
+  ],
+  "Luxury Watches": [
+   "Consumer Goods",
+   "Luxury"
+  ],
+  "Machinery": [
+   "Manufacturing",
+   "Industrial Machinery"
+  ],
+  "Machinery/Industrial Goods Wholesalers": [
+   "Retail",
+   "Wholesale & Distribution"
+  ],
+  "Magazine Publishing": [
+   "Media & Entertainment",
+   "Publishing"
+  ],
+  "Mail Order Houses/Catalog Shopping (Discontinued from 12th July 2016)": [
+   "Retail",
+   "E-commerce"
+  ],
+  "Make-up Products": [
+   "Consumer Goods",
+   "Personal Care & Beauty"
+  ],
+  "Management Consulting": [
+   "Professional Services",
+   "Consulting"
+  ],
+  "Marijuana Growing/Cultivation": [
+   "Agriculture",
+   "Specialty Crops"
+  ],
+  "Marijuana Products": [
+   "Consumer Goods",
+   "Tobacco & Cannabis"
+  ],
+  "Marijuana Retailing": [
+   "Retail",
+   "Specialty Retail"
+  ],
+  "Marine Freight": [
+   "Transportation",
+   "Marine"
+  ],
+  "Marine Insurance": [
+   "Financial Services",
+   "Insurance"
+  ],
+  "Marine Passenger Transport": [
+   "Media & Entertainment",
+   "Sports"
+  ],
+  "Marine Transport": [
+   "Media & Entertainment",
+   "Sports"
+  ],
+  "Market Research/Opinion Polling": [
+   "Professional Services",
+   "Marketing & Research"
+  ],
+  "Market Research/Public Relations": [
+   "Professional Services",
+   "Marketing & Research"
+  ],
+  "Marketing Consulting": [
+   "Professional Services",
+   "Consulting"
+  ],
+  "Marketing Services": [
+   "Other",
+   "Miscellaneous Services"
+  ],
+  "Mattress Manufacturing": [
+   "Manufacturing",
+   "Other Manufacturing"
+  ],
+  "Meal Kit/Food Box Retailing": [
+   "Retail",
+   "Grocery & Food Retail"
+  ],
+  "Measuring/Precision Instruments": [
+   "Manufacturing",
+   "Instruments & Electronics"
+  ],
+  "Meat Processing": [
+   "Consumer Goods",
+   "Food & Beverage"
+  ],
+  "Meat/Fish Retailing": [
+   "Retail",
+   "Grocery & Food Retail"
+  ],
+  "Media Buying Services": [
+   "Media & Entertainment",
+   "Advertising & Marketing"
+  ],
+  "Media Content Distribution": [
+   "Media & Entertainment",
+   "Other Media & Entertainment"
+  ],
+  "Media/Entertainment": [
+   "Media & Entertainment",
+   "Other Media & Entertainment"
+  ],
+  "Medical Devices/Apparatus": [
+   "Healthcare",
+   "Medical Devices"
+  ],
+  "Medical Diagnostic Equipment/Supplies": [
+   "Healthcare",
+   "Medical Devices"
+  ],
+  "Medical Equipment/Supplies": [
+   "Healthcare",
+   "Medical Devices"
+  ],
+  "Medical Imaging Services": [
+   "Healthcare",
+   "Medical Devices"
+  ],
+  "Medical Laboratory Services": [
+   "Healthcare",
+   "Other Healthcare"
+  ],
+  "Medical Research Services": [
+   "Healthcare",
+   "Other Healthcare"
+  ],
+  "Medical Software": [
+   "Software & Technology",
+   "Software"
+  ],
+  "Medical/Surgical Materials": [
+   "Healthcare",
+   "Medical Devices"
+  ],
+  "Mental Healthcare": [
+   "Healthcare",
+   "Healthcare Services"
+  ],
+  "Metal Containers/Packaging": [
+   "Materials",
+   "Metals & Mining"
+  ],
+  "Metal Doors/Windows": [
+   "Energy",
+   "Renewables"
+  ],
+  "Metal Mining Support/Exploration": [
+   "Transportation",
+   "Marine"
+  ],
+  "Metal Ore Mining": [
+   "Materials",
+   "Metals & Mining"
+  ],
+  "Metal Products": [
+   "Materials",
+   "Metals & Mining"
+  ],
+  "Metalworking Machinery": [
+   "Manufacturing",
+   "Industrial Machinery"
+  ],
+  "Metaverse": [
+   "Software & Technology",
+   "AI & Emerging Tech"
+  ],
+  "Microfinancing Institutions": [
+   "Financial Services",
+   "Lending & Credit"
+  ],
+  "Microprocessors/DSPs": [
+   "Agriculture",
+   "Other Agriculture"
+  ],
+  "Military Aircraft": [
+   "Manufacturing",
+   "Aerospace & Defense"
+  ],
+  "Military Submarines/Submersibles": [
+   "Manufacturing",
+   "Aerospace & Defense"
+  ],
+  "Military Vehicles": [
+   "Manufacturing",
+   "Aerospace & Defense"
+  ],
+  "Military Watercraft": [
+   "Manufacturing",
+   "Aerospace & Defense"
+  ],
+  "Mining Machinery": [
+   "Manufacturing",
+   "Industrial Machinery"
+  ],
+  "Mining/Quarrying": [
+   "Materials",
+   "Metals & Mining"
+  ],
+  "Mixed Retailing": [
+   "Retail",
+   "Department & Discount"
+  ],
+  "Mobile Applications Software": [
+   "Software & Technology",
+   "Software"
+  ],
+  "Mobile Communications Devices (Discontinued from 14th March 2023)": [
+   "Telecommunications",
+   "Other Telecommunications"
+  ],
+  "Mobile Devices": [
+   "Consumer Goods",
+   "Recreation & Electronics"
+  ],
+  "Mobile Payment Systems": [
+   "Financial Services",
+   "Payments & Fintech"
+  ],
+  "Mobile Telecommunications": [
+   "Telecommunications",
+   "Wireless"
+  ],
+  "Money Transfer/Retail Currency Exchange Services": [
+   "Retail",
+   "Other Retail"
+  ],
+  "Mortgage Banks/Real Estate Credit": [
+   "Real Estate",
+   "Mortgage & Finance"
+  ],
+  "Mortgage Insurance": [
+   "Financial Services",
+   "Insurance"
+  ],
+  "Mortgage REITs": [
+   "Real Estate",
+   "REITs"
+  ],
+  "Motherboards": [
+   "Software & Technology",
+   "Hardware & Semiconductors"
+  ],
+  "Motion Pictures Recording/Publishing (Discontinued from 14th July 2015)": [
+   "Media & Entertainment",
+   "Film, TV & Streaming"
+  ],
+  "Motor Vehicle Dealing": [
+   "Retail",
+   "Auto Retail"
+  ],
+  "Motor Vehicle Parts": [
+   "Manufacturing",
+   "Automotive"
+  ],
+  "Motor Vehicles": [
+   "Manufacturing",
+   "Automotive"
+  ],
+  "Motorcycles": [
+   "Manufacturing",
+   "Automotive"
+  ],
+  "Moving/Relocation Services": [
+   "Transportation",
+   "Logistics & Postal"
+  ],
+  "Multimedia Content Services": [
+   "Media & Entertainment",
+   "Film, TV & Streaming"
+  ],
+  "Multiutilities": [
+   "Energy",
+   "Utilities"
+  ],
+  "Museums/Galleries/Gardens": [
+   "Media & Entertainment",
+   "Venues & Attractions"
+  ],
+  "Music/Sound Publishing": [
+   "Media & Entertainment",
+   "Publishing"
+  ],
+  "Music/Sound Recording": [
+   "Media & Entertainment",
+   "Music & Audio"
+  ],
+  "Musical Instruments": [
+   "Manufacturing",
+   "Other Manufacturing"
+  ],
+  "Mutual Funds": [
+   "Financial Services",
+   "Investment Management"
+  ],
+  "Natural Gas": [
+   "Energy",
+   "Oil & Gas"
+  ],
+  "Natural Gas Exploration": [
+   "Energy",
+   "Oil & Gas"
+  ],
+  "Natural Gas Extraction": [
+   "Energy",
+   "Oil & Gas"
+  ],
+  "Natural Gas Processing": [
+   "Energy",
+   "Oil & Gas"
+  ],
+  "Natural/Alternative Drugs": [
+   "Healthcare",
+   "Pharmaceuticals"
+  ],
+  "Network Monitoring/Testing Tools": [
+   "Software & Technology",
+   "Networking & Connectivity"
+  ],
+  "Networking": [
+   "Software & Technology",
+   "Networking & Connectivity"
+  ],
+  "Neuroactive/Psychotropic Drugs": [
+   "Healthcare",
+   "Pharmaceuticals"
+  ],
+  "Neurodegenerative Disease Drugs": [
+   "Healthcare",
+   "Pharmaceuticals"
+  ],
+  "New Car Dealing": [
+   "Retail",
+   "Auto Retail"
+  ],
+  "News Syndicates": [
+   "Media & Entertainment",
+   "News & Social"
+  ],
+  "Newsagents": [
+   "Retail",
+   "Specialty Retail"
+  ],
+  "Newspaper Publishing": [
+   "Media & Entertainment",
+   "Publishing"
+  ],
+  "Non-alcoholic Beverages/Drinks": [
+   "Consumer Goods",
+   "Food & Beverage"
+  ],
+  "Non-ferrous Metal Foundries": [
+   "Materials",
+   "Metals & Mining"
+  ],
+  "Non-ferrous Metal Ore Mining": [
+   "Materials",
+   "Metals & Mining"
+  ],
+  "Non-ferrous Metals": [
+   "Materials",
+   "Metals & Mining"
+  ],
+  "Non-frozen Dairy Products (Discontinued from 14th May 2024)": [
+   "Other",
+   "Miscellaneous Services"
+  ],
+  "Non-life Insurance": [
+   "Financial Services",
+   "Insurance"
+  ],
+  "Non-metallic Mineral Mining Support/Exploration": [
+   "Transportation",
+   "Marine"
+  ],
+  "Non-metallic Mineral Mining/Quarrying": [
+   "Materials",
+   "Metals & Mining"
+  ],
+  "Non-residential Building Construction": [
+   "Construction",
+   "Building Construction"
+  ],
+  "Non-store Retailing": [
+   "Retail",
+   "E-commerce"
+  ],
+  "Nondurable Household Products": [
+   "Consumer Goods",
+   "Home & Household"
+  ],
+  "Nuclear Fuel": [
+   "Energy",
+   "Fuel & Mining"
+  ],
+  "Nuclear Power Generation": [
+   "Energy",
+   "Power Generation"
+  ],
+  "Office Equipment Rental/Leasing (Discontinued from 12th March 2024)": [
+   "Manufacturing",
+   "Other Manufacturing"
+  ],
+  "Office Equipment/Supplies": [
+   "Manufacturing",
+   "Other Manufacturing"
+  ],
+  "Office Furniture": [
+   "Consumer Goods",
+   "Home & Household"
+  ],
+  "Office Real Estate": [
+   "Real Estate",
+   "Commercial Real Estate"
+  ],
+  "Office Supplies (excluding paper)": [
+   "Materials",
+   "Paper & Packaging"
+  ],
+  "Office Supplies/Stationery/Gift Retailing": [
+   "Retail",
+   "Specialty Retail"
+  ],
+  "Offshore Drilling": [
+   "Energy",
+   "Oil & Gas"
+  ],
+  "Oil": [
+   "Energy",
+   "Oil & Gas"
+  ],
+  "Oil Exploration": [
+   "Energy",
+   "Oil & Gas"
+  ],
+  "Oil Extraction": [
+   "Energy",
+   "Oil & Gas"
+  ],
+  "Oil Sands/Shale": [
+   "Energy",
+   "Oil & Gas"
+  ],
+  "Oil/Gas": [
+   "Energy",
+   "Oil & Gas"
+  ],
+  "Oil/Gas Downstream Operations": [
+   "Energy",
+   "Oil & Gas"
+  ],
+  "Oil/Gas Exploration": [
+   "Energy",
+   "Oil & Gas"
+  ],
+  "Oil/Gas Extraction": [
+   "Energy",
+   "Oil & Gas"
+  ],
+  "Oil/Gas Field Machinery": [
+   "Energy",
+   "Oil & Gas"
+  ],
+  "Oil/Gas Midstream Operations": [
+   "Energy",
+   "Oil & Gas"
+  ],
+  "Oil/Gas Platform Construction": [
+   "Energy",
+   "Oil & Gas"
+  ],
+  "Oil/Gas Upstream Operations": [
+   "Energy",
+   "Oil & Gas"
+  ],
+  "Oilseed/Grain Farming": [
+   "Energy",
+   "Oil & Gas"
+  ],
+  "Online Auctions": [
+   "Retail",
+   "E-commerce"
+  ],
+  "Online Gambling": [
+   "Media & Entertainment",
+   "Gaming & Gambling"
+  ],
+  "Online Security Brokering/Dealing": [
+   "Financial Services",
+   "Securities & Trading"
+  ],
+  "Online Service Providers": [
+   "Software & Technology",
+   "Digital Services"
+  ],
+  "Optical Instruments": [
+   "Manufacturing",
+   "Instruments & Electronics"
+  ],
+  "Optical Retail/Opticians": [
+   "Retail",
+   "Specialty Retail"
+  ],
+  "Optoelectronic Devices": [
+   "Software & Technology",
+   "Hardware & Semiconductors"
+  ],
+  "Oral Care Products": [
+   "Consumer Goods",
+   "Personal Care & Beauty"
+  ],
+  "Organic Farming": [
+   "Agriculture",
+   "Crop Farming"
+  ],
+  "Organic Food": [
+   "Consumer Goods",
+   "Food & Beverage"
+  ],
+  "Orthopedic/Prosthetic Implants/Devices": [
+   "Healthcare",
+   "Medical Devices"
+  ],
+  "Outdoor Advertising Services": [
+   "Media & Entertainment",
+   "Advertising & Marketing"
+  ],
+  "Outpatient Care": [
+   "Healthcare",
+   "Healthcare Services"
+  ],
+  "Over-the-counter Drugs": [
+   "Healthcare",
+   "Pharmaceuticals"
+  ],
+  "Packaging": [
+   "Materials",
+   "Paper & Packaging"
+  ],
+  "Packaging (Discontinued 10th Dec 2013)": [
+   "Materials",
+   "Metals & Mining"
+  ],
+  "Packaging/Labeling Services": [
+   "Materials",
+   "Paper & Packaging"
+  ],
+  "Paints/Coatings": [
+   "Materials",
+   "Metals & Mining"
+  ],
+  "Paper Bags/Treated Paper": [
+   "Materials",
+   "Paper & Packaging"
+  ],
+  "Paper Industry Machinery Manufacturing": [
+   "Manufacturing",
+   "Industrial Machinery"
+  ],
+  "Paper Mills": [
+   "Materials",
+   "Paper & Packaging"
+  ],
+  "Paper Stationery Products": [
+   "Materials",
+   "Paper & Packaging"
+  ],
+  "Paper/Pulp": [
+   "Materials",
+   "Paper & Packaging"
+  ],
+  "Paperboard Mills": [
+   "Materials",
+   "Paper & Packaging"
+  ],
+  "Parking Lots": [
+   "Transportation",
+   "Infrastructure"
+  ],
+  "Passenger Airlines": [
+   "Transportation",
+   "Air"
+  ],
+  "Passenger Car Rental/Leasing": [
+   "Transportation",
+   "Vehicle Rental"
+  ],
+  "Passenger Cars": [
+   "Manufacturing",
+   "Automotive"
+  ],
+  "Passive Components": [
+   "Software & Technology",
+   "Hardware & Semiconductors"
+  ],
+  "Pay-per-view Television (Discontinued from 11th March 2025)": [
+   "Media & Entertainment",
+   "Film, TV & Streaming"
+  ],
+  "Payday Loans": [
+   "Financial Services",
+   "Lending & Credit"
+  ],
+  "Payroll Services": [
+   "Professional Services",
+   "HR & Staffing"
+  ],
+  "Peer-to-Peer Lending Platforms": [
+   "Financial Services",
+   "Lending & Credit"
+  ],
+  "Pension Funds": [
+   "Financial Services",
+   "Investment Management"
+  ],
+  "Performing Arts/Sports Promotion": [
+   "Media & Entertainment",
+   "Sports"
+  ],
+  "Personal Care Accessories": [
+   "Consumer Goods",
+   "Personal Care & Beauty"
+  ],
+  "Personal Care Appliances": [
+   "Consumer Goods",
+   "Personal Care & Beauty"
+  ],
+  "Personal Care Products/Appliances": [
+   "Consumer Goods",
+   "Personal Care & Beauty"
+  ],
+  "Personal Electric Vehicles": [
+   "Energy",
+   "Other Energy"
+  ],
+  "Personal Electronics": [
+   "Software & Technology",
+   "Electronics"
+  ],
+  "Pesticides": [
+   "Agriculture",
+   "Agri-Inputs & Support"
+  ],
+  "Pet Care (except Veterinary)": [
+   "Other",
+   "Miscellaneous Services"
+  ],
+  "Pet Food": [
+   "Consumer Goods",
+   "Food & Beverage"
+  ],
+  "Pet Insurance": [
+   "Financial Services",
+   "Insurance"
+  ],
+  "Pet Products": [
+   "Consumer Goods",
+   "Recreation & Electronics"
+  ],
+  "Petrochemicals": [
+   "Materials",
+   "Chemicals"
+  ],
+  "Petroleum Refining": [
+   "Energy",
+   "Oil & Gas"
+  ],
+  "Pets/Pet Supplies Retailing": [
+   "Retail",
+   "Specialty Retail"
+  ],
+  "Pharmaceutical/Medical Products Wholesalers": [
+   "Retail",
+   "Wholesale & Distribution"
+  ],
+  "Pharmaceuticals": [
+   "Healthcare",
+   "Pharmaceuticals"
+  ],
+  "Pharmacies/Drugstores": [
+   "Retail",
+   "Other Retail"
+  ],
+  "Pharmacy Benefit Management": [
+   "Healthcare",
+   "Pharmaceuticals"
+  ],
+  "Photographic Equipment": [
+   "Consumer Goods",
+   "Recreation & Electronics"
+  ],
+  "Photographic Processing": [
+   "Other",
+   "Miscellaneous Services"
+  ],
+  "Photographic Services": [
+   "Other",
+   "Miscellaneous Services"
+  ],
+  "Physiotherapists": [
+   "Healthcare",
+   "Other Healthcare"
+  ],
+  "Pipeline Laying": [
+   "Energy",
+   "Energy Equipment"
+  ],
+  "Pipeline Transportation": [
+   "Energy",
+   "Energy Equipment"
+  ],
+  "Plastic Containers/Packaging": [
+   "Materials",
+   "Plastics & Polymers"
+  ],
+  "Plastic/Cosmetic Surgeons/Clinics": [
+   "Consumer Goods",
+   "Personal Care & Beauty"
+  ],
+  "Plastics Products": [
+   "Materials",
+   "Plastics & Polymers"
+  ],
+  "Plastics/Rubber Industry Machinery": [
+   "Manufacturing",
+   "Industrial Machinery"
+  ],
+  "Plumbing Contractors": [
+   "Construction",
+   "Specialty Trades"
+  ],
+  "Plumbing Fittings/Fixtures": [
+   "Manufacturing",
+   "Other Manufacturing"
+  ],
+  "Point of Sale Systems": [
+   "Software & Technology",
+   "Hardware & Semiconductors"
+  ],
+  "Port/Harbor Operations": [
+   "Transportation",
+   "Marine"
+  ],
+  "Portable Computers": [
+   "Software & Technology",
+   "Hardware & Semiconductors"
+  ],
+  "Portable Power Tools": [
+   "Energy",
+   "Electrical"
+  ],
+  "Post Trade Services": [
+   "Financial Services",
+   "Securities & Trading"
+  ],
+  "Postal/Courier Services": [
+   "Transportation",
+   "Logistics & Postal"
+  ],
+  "Pottery/Ceramics/Porcelain": [
+   "Materials",
+   "Glass & Ceramics"
+  ],
+  "Poultry Farming": [
+   "Agriculture",
+   "Livestock"
+  ],
+  "Poultry Processing": [
+   "Consumer Goods",
+   "Food & Beverage"
+  ],
+  "Power Station Construction": [
+   "Energy",
+   "Other Energy"
+  ],
+  "Precious Metals": [
+   "Materials",
+   "Metals & Mining"
+  ],
+  "Prefabricated Metal Buildings/Products": [
+   "Materials",
+   "Metals & Mining"
+  ],
+  "Prescription Drugs": [
+   "Healthcare",
+   "Pharmaceuticals"
+  ],
+  "Preserved Foods": [
+   "Consumer Goods",
+   "Food & Beverage"
+  ],
+  "Primary Metals": [
+   "Materials",
+   "Metals & Mining"
+  ],
+  "Print Advertising Services": [
+   "Media & Entertainment",
+   "Advertising & Marketing"
+  ],
+  "Printed Circuit Boards": [
+   "Software & Technology",
+   "Hardware & Semiconductors"
+  ],
+  "Printing": [
+   "Other",
+   "Miscellaneous Services"
+  ],
+  "Printing Inks": [
+   "Materials",
+   "Metals & Mining"
+  ],
+  "Printing Machinery/Equipment": [
+   "Manufacturing",
+   "Industrial Machinery"
+  ],
+  "Printing/Publishing": [
+   "Media & Entertainment",
+   "Publishing"
+  ],
+  "Private Banking/Wealth Management": [
+   "Financial Services",
+   "Banking"
+  ],
+  "Private Credit": [
+   "Financial Services",
+   "Investment Management"
+  ],
+  "Private Equity": [
+   "Financial Services",
+   "Investment Management"
+  ],
+  "Private Health Insurance": [
+   "Healthcare",
+   "Health Insurance"
+  ],
+  "Private Pension Funds": [
+   "Financial Services",
+   "Investment Management"
+  ],
+  "Private Unemployment/Disability Insurance": [
+   "Financial Services",
+   "Insurance"
+  ],
+  "Procurement/Supply Chain Consulting": [
+   "Professional Services",
+   "Consulting"
+  ],
+  "Product Repair Services": [
+   "Other",
+   "Miscellaneous Services"
+  ],
+  "Productivity Software (Discontinued from 12th November 2019)": [
+   "Software & Technology",
+   "Software"
+  ],
+  "Professional Bodies": [
+   "Professional Services",
+   "Consulting"
+  ],
+  "Professional Indemnity Insurance": [
+   "Financial Services",
+   "Insurance"
+  ],
+  "Professional/Management Training": [
+   "Education",
+   "Vocational & Professional"
+  ],
+  "Property Managers": [
+   "Real Estate",
+   "Real Estate Services"
+  ],
+  "Property Technology": [
+   "Real Estate",
+   "Specialty Real Estate"
+  ],
+  "Property/Casualty Insurance": [
+   "Real Estate",
+   "Other Real Estate"
+  ],
+  "Proteomics": [
+   "Healthcare",
+   "Biotech & Research"
+  ],
+  "Public Pension Funds": [
+   "Financial Services",
+   "Investment Management"
+  ],
+  "Public Relations": [
+   "Professional Services",
+   "Marketing & Research"
+  ],
+  "Public Service Television (Discontinued from 11th March 2025)": [
+   "Media & Entertainment",
+   "Film, TV & Streaming"
+  ],
+  "Publishing": [
+   "Media & Entertainment",
+   "Publishing"
+  ],
+  "Pulp Mills": [
+   "Materials",
+   "Paper & Packaging"
+  ],
+  "Pump Manufacturing": [
+   "Manufacturing",
+   "Industrial Machinery"
+  ],
+  "Radio Broadcasting": [
+   "Media & Entertainment",
+   "Broadcasting"
+  ],
+  "Radio Frequency Identification Equipment": [
+   "Software & Technology",
+   "Networking & Connectivity"
+  ],
+  "Radio Frequency/Microwave Components": [
+   "Software & Technology",
+   "Networking & Connectivity"
+  ],
+  "Radio/Television Equipment": [
+   "Manufacturing",
+   "Instruments & Electronics"
+  ],
+  "Rail Freight Transport": [
+   "Media & Entertainment",
+   "Sports"
+  ],
+  "Rail Passenger Transport": [
+   "Media & Entertainment",
+   "Sports"
+  ],
+  "Rail Transport": [
+   "Media & Entertainment",
+   "Sports"
+  ],
+  "Railroad Rolling Stock": [
+   "Transportation",
+   "Rail"
+  ],
+  "Railway Construction": [
+   "Transportation",
+   "Rail"
+  ],
+  "Rare Earth Metals": [
+   "Materials",
+   "Metals & Mining"
+  ],
+  "Rating Agencies": [
+   "Financial Services",
+   "Other Financial Services"
+  ],
+  "Ready Made Meals": [
+   "Consumer Goods",
+   "Other Consumer Goods"
+  ],
+  "Real Estate": [
+   "Real Estate",
+   "Other Real Estate"
+  ],
+  "Real Estate Agents/Brokers": [
+   "Real Estate",
+   "Real Estate Services"
+  ],
+  "Real Estate Investment Trusts": [
+   "Real Estate",
+   "REITs"
+  ],
+  "Real Estate Services/Transactions": [
+   "Real Estate",
+   "Real Estate Services"
+  ],
+  "Real Estate/Construction": [
+   "Real Estate",
+   "Real Estate Services"
+  ],
+  "Records/Discs (Discontinued from 9th July 2019)": [
+   "Other",
+   "Miscellaneous Services"
+  ],
+  "Recreational Boats": [
+   "Consumer Goods",
+   "Recreation & Electronics"
+  ],
+  "Recreational Vehicles": [
+   "Consumer Goods",
+   "Recreation & Electronics"
+  ],
+  "Recruitment Services": [
+   "Professional Services",
+   "HR & Staffing"
+  ],
+  "Regional Banks": [
+   "Financial Services",
+   "Banking"
+  ],
+  "Regulatory Technology": [
+   "Software & Technology",
+   "Digital Services"
+  ],
+  "Reinsurance": [
+   "Financial Services",
+   "Insurance"
+  ],
+  "Remediation/Cleanup Services": [
+   "Media & Entertainment",
+   "Other Media & Entertainment"
+  ],
+  "Renewable Energy Equipment": [
+   "Energy",
+   "Renewables"
+  ],
+  "Renewable Energy Facility Construction": [
+   "Energy",
+   "Renewables"
+  ],
+  "Renewable Energy Generation": [
+   "Energy",
+   "Renewables"
+  ],
+  "Rental/Leasing Services": [
+   "Other",
+   "Miscellaneous Services"
+  ],
+  "Residential Building Construction": [
+   "Construction",
+   "Building Construction"
+  ],
+  "Residential Building Leasing": [
+   "Construction",
+   "Building Construction"
+  ],
+  "Residential Care": [
+   "Healthcare",
+   "Healthcare Services"
+  ],
+  "Residential Property Dealing/Owning": [
+   "Real Estate",
+   "Residential Real Estate"
+  ],
+  "Residential Property Managers (discontinued from 8th April 2014)": [
+   "Real Estate",
+   "Residential Real Estate"
+  ],
+  "Residential REITs": [
+   "Real Estate",
+   "REITs"
+  ],
+  "Residential Real Estate": [
+   "Real Estate",
+   "Residential Real Estate"
+  ],
+  "Respiratory/Allergy Treatments": [
+   "Healthcare",
+   "Pharmaceuticals"
+  ],
+  "Restaurants/Caterers": [
+   "Hospitality",
+   "Food & Drink"
+  ],
+  "Retail": [
+   "Retail",
+   "Other Retail"
+  ],
+  "Retail Bakeries": [
+   "Retail",
+   "Other Retail"
+  ],
+  "Retail Construction": [
+   "Retail",
+   "Other Retail"
+  ],
+  "Retail REITs": [
+   "Real Estate",
+   "REITs"
+  ],
+  "Retail Real Estate": [
+   "Real Estate",
+   "Commercial Real Estate"
+  ],
+  "Retail/Wholesale": [
+   "Retail",
+   "Other Retail"
+  ],
+  "Rice Farming": [
+   "Agriculture",
+   "Crop Farming"
+  ],
+  "Rice Products": [
+   "Consumer Goods",
+   "Food & Beverage"
+  ],
+  "Ride-Hailing Platforms/Services": [
+   "Transportation",
+   "Road"
+  ],
+  "Risk Management Services": [
+   "Other",
+   "Miscellaneous Services"
+  ],
+  "Road Vehicle Rental/Leasing": [
+   "Transportation",
+   "Vehicle Rental"
+  ],
+  "Roofing Products/Materials": [
+   "Materials",
+   "Building Materials"
+  ],
+  "Rubber Growing": [
+   "Agriculture",
+   "Specialty Crops"
+  ],
+  "Rubber Products": [
+   "Materials",
+   "Other Materials"
+  ],
+  "Safety/Protective Clothing": [
+   "Consumer Goods",
+   "Apparel & Textiles"
+  ],
+  "Sales Financing": [
+   "Financial Services",
+   "Lending & Credit"
+  ],
+  "Sales Promotion": [
+   "Other",
+   "Miscellaneous Services"
+  ],
+  "Salt Extraction": [
+   "Other",
+   "Miscellaneous Services"
+  ],
+  "Sand/Gravel/Clay": [
+   "Materials",
+   "Building Materials"
+  ],
+  "Sanitary Paper Products": [
+   "Materials",
+   "Paper & Packaging"
+  ],
+  "Satellite Broadcasting": [
+   "Media & Entertainment",
+   "Broadcasting"
+  ],
+  "Satellite Navigation Systems": [
+   "Software & Technology",
+   "Networking & Connectivity"
+  ],
+  "Satellite Telecommunications Services": [
+   "Telecommunications",
+   "Satellite"
+  ],
+  "Satellite Television (Discontinued from 11th March 2025)": [
+   "Media & Entertainment",
+   "Film, TV & Streaming"
+  ],
+  "Satellites": [
+   "Software & Technology",
+   "Networking & Connectivity"
+  ],
+  "Savings Institutions": [
+   "Financial Services",
+   "Banking"
+  ],
+  "Savory Snack Foods": [
+   "Consumer Goods",
+   "Food & Beverage"
+  ],
+  "Sawmill/Woodworking Machines": [
+   "Manufacturing",
+   "Industrial Machinery"
+  ],
+  "Sawmills/Wood Preservation": [
+   "Materials",
+   "Other Materials"
+  ],
+  "School Construction": [
+   "Construction",
+   "Building Construction"
+  ],
+  "Scientific Research Services": [
+   "Healthcare",
+   "Biotech & Research"
+  ],
+  "Screws/Nuts/Bolts": [
+   "Manufacturing",
+   "Other Manufacturing"
+  ],
+  "Seafood Products": [
+   "Consumer Goods",
+   "Food & Beverage"
+  ],
+  "Securities/Commodity Exchange Activities": [
+   "Financial Services",
+   "Securities & Trading"
+  ],
+  "Security Brokering/Dealing": [
+   "Financial Services",
+   "Securities & Trading"
+  ],
+  "Security Systems": [
+   "Financial Services",
+   "Other Financial Services"
+  ],
+  "Security Systems Services": [
+   "Financial Services",
+   "Other Financial Services"
+  ],
+  "Security/Prison Services": [
+   "Financial Services",
+   "Other Financial Services"
+  ],
+  "Security/Privacy Software": [
+   "Software & Technology",
+   "Software"
+  ],
+  "Seeds": [
+   "Agriculture",
+   "Agri-Inputs & Support"
+  ],
+  "Self-storage Unit Rental/Leasing": [
+   "Real Estate",
+   "Specialty Real Estate"
+  ],
+  "Semiconductors": [
+   "Software & Technology",
+   "Hardware & Semiconductors"
+  ],
+  "Services to Facilities/Buildings": [
+   "Construction",
+   "Other Construction"
+  ],
+  "Sewer Construction": [
+   "Construction",
+   "Heavy/Civil Construction"
+  ],
+  "Sharing/On-demand Economy Services": [
+   "Other",
+   "Miscellaneous Services"
+  ],
+  "Sheep/Goat Farming": [
+   "Agriculture",
+   "Livestock"
+  ],
+  "Shell Company": [
+   "Financial Services",
+   "Holding Companies"
+  ],
+  "Ship Rental/Leasing": [
+   "Transportation",
+   "Vehicle Rental"
+  ],
+  "Shipbreaking": [
+   "Transportation",
+   "Marine"
+  ],
+  "Shipbuilding": [
+   "Construction",
+   "Other Construction"
+  ],
+  "Shoe Retailing": [
+   "Retail",
+   "Clothing & Fashion Retail"
+  ],
+  "Shopping Malls/Superstores": [
+   "Retail",
+   "Department & Discount"
+  ],
+  "Silver Ore Mining": [
+   "Materials",
+   "Metals & Mining"
+  ],
+  "Silverware (Discontinued from 8th March 2022)": [
+   "Other",
+   "Miscellaneous Services"
+  ],
+  "Simulation Software": [
+   "Software & Technology",
+   "Software"
+  ],
+  "Simulators": [
+   "Manufacturing",
+   "Other Manufacturing"
+  ],
+  "Skin Care Products": [
+   "Consumer Goods",
+   "Personal Care & Beauty"
+  ],
+  "Skin Hygiene Products": [
+   "Consumer Goods",
+   "Personal Care & Beauty"
+  ],
+  "Smart Cards": [
+   "Financial Services",
+   "Payments & Fintech"
+  ],
+  "Social Media Platforms/Tools": [
+   "Media & Entertainment",
+   "News & Social"
+  ],
+  "Soft Drinks": [
+   "Consumer Goods",
+   "Food & Beverage"
+  ],
+  "Software": [
+   "Software & Technology",
+   "Software"
+  ],
+  "Software Agents": [
+   "Software & Technology",
+   "Software"
+  ],
+  "Software Programming Tools/Languages": [
+   "Software & Technology",
+   "Software"
+  ],
+  "Solar Energy": [
+   "Energy",
+   "Renewables"
+  ],
+  "Solar Panels": [
+   "Energy",
+   "Renewables"
+  ],
+  "Sound/Music Recording/Publishing": [
+   "Media & Entertainment",
+   "Publishing"
+  ],
+  "Sovereign Wealth Fund": [
+   "Financial Services",
+   "Investment Management"
+  ],
+  "Soy Foods": [
+   "Consumer Goods",
+   "Food & Beverage"
+  ],
+  "Soybean Farming": [
+   "Agriculture",
+   "Crop Farming"
+  ],
+  "Space Transport": [
+   "Media & Entertainment",
+   "Sports"
+  ],
+  "Spacecraft": [
+   "Manufacturing",
+   "Aerospace & Defense"
+  ],
+  "Sparkling Wine": [
+   "Consumer Goods",
+   "Food & Beverage"
+  ],
+  "Special Trade Contractors": [
+   "Construction",
+   "Specialty Trades"
+  ],
+  "Specialized Consumer Services": [
+   "Consumer Goods",
+   "Other Consumer Goods"
+  ],
+  "Specialized Drugs/Medications (Discontinued from 12th November 2024)": [
+   "Healthcare",
+   "Pharmaceuticals"
+  ],
+  "Specialty Food Retailing": [
+   "Retail",
+   "Grocery & Food Retail"
+  ],
+  "Specialty REITs": [
+   "Real Estate",
+   "REITs"
+  ],
+  "Specialty Retailing": [
+   "Retail",
+   "Specialty Retail"
+  ],
+  "Sporting Event Promotion": [
+   "Media & Entertainment",
+   "Sports"
+  ],
+  "Sporting Facilities/Venues": [
+   "Media & Entertainment",
+   "Sports"
+  ],
+  "Sporting Goods Retailing": [
+   "Retail",
+   "Specialty Retail"
+  ],
+  "Sports Betting": [
+   "Media & Entertainment",
+   "Gaming & Gambling"
+  ],
+  "Sports Clothing/Footwear": [
+   "Consumer Goods",
+   "Apparel & Textiles"
+  ],
+  "Sports Equipment": [
+   "Consumer Goods",
+   "Other Consumer Goods"
+  ],
+  "Sports Footwear": [
+   "Consumer Goods",
+   "Apparel & Textiles"
+  ],
+  "Sports Goods": [
+   "Consumer Goods",
+   "Other Consumer Goods"
+  ],
+  "Sports Teams/Clubs": [
+   "Media & Entertainment",
+   "Sports"
+  ],
+  "Sports Technologies": [
+   "Media & Entertainment",
+   "Sports"
+  ],
+  "Sports Utility Vehicles": [
+   "Energy",
+   "Utilities"
+  ],
+  "Sports/Fitness Instruction": [
+   "Media & Entertainment",
+   "Sports"
+  ],
+  "Sports/Recreation Centers": [
+   "Media & Entertainment",
+   "Sports"
+  ],
+  "Starch": [
+   "Consumer Goods",
+   "Food & Beverage"
+  ],
+  "Steel Cold Rolling/Forming": [
+   "Materials",
+   "Other Materials"
+  ],
+  "Steel Production": [
+   "Materials",
+   "Other Materials"
+  ],
+  "Steel/Iron Products": [
+   "Materials",
+   "Other Materials"
+  ],
+  "Stem Cell Research": [
+   "Healthcare",
+   "Biotech & Research"
+  ],
+  "Stone Mining/Quarrying": [
+   "Materials",
+   "Metals & Mining"
+  ],
+  "Stone/Slate Products": [
+   "Materials",
+   "Other Materials"
+  ],
+  "Streaming Services": [
+   "Media & Entertainment",
+   "Film, TV & Streaming"
+  ],
+  "Sugar": [
+   "Consumer Goods",
+   "Food & Beverage"
+  ],
+  "Sugar Farming": [
+   "Agriculture",
+   "Crop Farming"
+  ],
+  "Sugar Products": [
+   "Consumer Goods",
+   "Food & Beverage"
+  ],
+  "Sugar Substitutes": [
+   "Consumer Goods",
+   "Food & Beverage"
+  ],
+  "Sugarcane Farming": [
+   "Agriculture",
+   "Crop Farming"
+  ],
+  "Sun Care Products": [
+   "Consumer Goods",
+   "Personal Care & Beauty"
+  ],
+  "Supercomputers": [
+   "Software & Technology",
+   "Hardware & Semiconductors"
+  ],
+  "Supermarkets/Grocery Retailing": [
+   "Retail",
+   "Grocery & Food Retail"
+  ],
+  "Supply Chain Management Software": [
+   "Software & Technology",
+   "Software"
+  ],
+  "Support Activities for Agriculture": [
+   "Transportation",
+   "Marine"
+  ],
+  "Support Activities for Oil/Gas": [
+   "Energy",
+   "Oil & Gas"
+  ],
+  "Surgical Devices": [
+   "Healthcare",
+   "Medical Devices"
+  ],
+  "Sustainable Investment": [
+   "Financial Services",
+   "Investment Management"
+  ],
+  "Synthetic Dyes/Pigments": [
+   "Materials",
+   "Plastics & Polymers"
+  ],
+  "Synthetic Resins/Polymers": [
+   "Materials",
+   "Plastics & Polymers"
+  ],
+  "Systems Software": [
+   "Software & Technology",
+   "Software"
+  ],
+  "TV Advertising Services": [
+   "Media & Entertainment",
+   "Film, TV & Streaming"
+  ],
+  "Tablet Computers": [
+   "Software & Technology",
+   "Hardware & Semiconductors"
+  ],
+  "Tax Preparation Services": [
+   "Professional Services",
+   "Accounting & Tax"
+  ],
+  "Taxi/Limousine Services": [
+   "Transportation",
+   "Road"
+  ],
+  "Tea Growing": [
+   "Agriculture",
+   "Specialty Crops"
+  ],
+  "Tea Products": [
+   "Consumer Goods",
+   "Food & Beverage"
+  ],
+  "Technical Services": [
+   "Other",
+   "Miscellaneous Services"
+  ],
+  "Technology": [
+   "Software & Technology",
+   "Other Software & Technology"
+  ],
+  "Telecommunication Services": [
+   "Telecommunications",
+   "Telecom Services"
+  ],
+  "Telecommunications Equipment": [
+   "Manufacturing",
+   "Other Manufacturing"
+  ],
+  "Telehealth/Telemedicine Services": [
+   "Healthcare",
+   "Healthcare Services"
+  ],
+  "Telemarketing": [
+   "Telecommunications",
+   "Telecom Services"
+  ],
+  "Telephone Call Centers": [
+   "Telecommunications",
+   "Telecom Services"
+  ],
+  "Television Broadcasting": [
+   "Media & Entertainment",
+   "Film, TV & Streaming"
+  ],
+  "Television Program Production": [
+   "Media & Entertainment",
+   "Film, TV & Streaming"
+  ],
+  "Temporary Employment Services": [
+   "Other",
+   "Miscellaneous Services"
+  ],
+  "Textile Furnishings": [
+   "Consumer Goods",
+   "Apparel & Textiles"
+  ],
+  "Textile/Leatherworking Machinery": [
+   "Manufacturing",
+   "Industrial Machinery"
+  ],
+  "Textiles": [
+   "Consumer Goods",
+   "Apparel & Textiles"
+  ],
+  "Theatres/Performing Arts Companies": [
+   "Media & Entertainment",
+   "Venues & Attractions"
+  ],
+  "Ticket Agents": [
+   "Hospitality",
+   "Travel & Tourism"
+  ],
+  "Tin/Tantalum/Tungsten Ore Mining": [
+   "Materials",
+   "Metals & Mining"
+  ],
+  "Tires": [
+   "Manufacturing",
+   "Automotive"
+  ],
+  "Title Insurance": [
+   "Financial Services",
+   "Insurance"
+  ],
+  "Tobacco Farming": [
+   "Consumer Goods",
+   "Tobacco & Cannabis"
+  ],
+  "Tobacco Products": [
+   "Consumer Goods",
+   "Tobacco & Cannabis"
+  ],
+  "Tobacco/E-Cigarette Retailing": [
+   "Retail",
+   "Specialty Retail"
+  ],
+  "Tour Operators": [
+   "Hospitality",
+   "Travel & Tourism"
+  ],
+  "Tourism": [
+   "Hospitality",
+   "Travel & Tourism"
+  ],
+  "Toys/Games": [
+   "Consumer Goods",
+   "Recreation & Electronics"
+  ],
+  "Toys/Games Retailing": [
+   "Retail",
+   "Specialty Retail"
+  ],
+  "Trade Credit Insurance": [
+   "Financial Services",
+   "Insurance"
+  ],
+  "Traditional Chinese Medicine Practitioners": [
+   "Healthcare",
+   "Other Healthcare"
+  ],
+  "Traffic/Railroad Control Devices": [
+   "Transportation",
+   "Rail"
+  ],
+  "Translation/Interpretation Services": [
+   "Professional Services",
+   "Translation"
+  ],
+  "Transmission Line Construction": [
+   "Construction",
+   "Heavy/Civil Construction"
+  ],
+  "Transport/Freight Insurance": [
+   "Financial Services",
+   "Insurance"
+  ],
+  "Transportation/Logistics": [
+   "Media & Entertainment",
+   "Sports"
+  ],
+  "Travel Agencies": [
+   "Hospitality",
+   "Travel & Tourism"
+  ],
+  "Travel Insurance": [
+   "Financial Services",
+   "Insurance"
+  ],
+  "Tree Nut Farming": [
+   "Agriculture",
+   "Crop Farming"
+  ],
+  "Trucking": [
+   "Transportation",
+   "Road"
+  ],
+  "Trucks/Lorries/Vans": [
+   "Manufacturing",
+   "Automotive"
+  ],
+  "Trusts/Funds/Financial Vehicles": [
+   "Financial Services",
+   "Other Financial Services"
+  ],
+  "Tunnel Construction": [
+   "Construction",
+   "Heavy/Civil Construction"
+  ],
+  "Turbines": [
+   "Manufacturing",
+   "Industrial Machinery"
+  ],
+  "Uranium Ore Mining": [
+   "Materials",
+   "Metals & Mining"
+  ],
+  "Urban Mass Transit Systems (Discontinued from 14th May 2019)": [
+   "Transportation",
+   "Other Transportation"
+  ],
+  "Urban/Commuter Transit": [
+   "Transportation",
+   "Road"
+  ],
+  "Used Car Dealing": [
+   "Retail",
+   "Auto Retail"
+  ],
+  "Used Merchandise Retailing": [
+   "Retail",
+   "Specialty Retail"
+  ],
+  "Utilities": [
+   "Energy",
+   "Utilities"
+  ],
+  "Vaccines": [
+   "Healthcare",
+   "Pharmaceuticals"
+  ],
+  "Vegetable Growing": [
+   "Agriculture",
+   "Specialty Crops"
+  ],
+  "Vegetable Oils": [
+   "Energy",
+   "Oil & Gas"
+  ],
+  "Vegetarian Food Products": [
+   "Consumer Goods",
+   "Food & Beverage"
+  ],
+  "Vehicle Engine/Engine Parts": [
+   "Manufacturing",
+   "Automotive"
+  ],
+  "Vehicle Towing/Assistance": [
+   "Other",
+   "Miscellaneous Services"
+  ],
+  "Venture Capital": [
+   "Financial Services",
+   "Investment Management"
+  ],
+  "Veterinary Drugs": [
+   "Healthcare",
+   "Pharmaceuticals"
+  ],
+  "Veterinary Services": [
+   "Healthcare",
+   "Other Healthcare"
+  ],
+  "Video Advertising Services": [
+   "Media & Entertainment",
+   "Film, TV & Streaming"
+  ],
+  "Video Distribution": [
+   "Media & Entertainment",
+   "Film, TV & Streaming"
+  ],
+  "Video Game Consoles": [
+   "Consumer Goods",
+   "Recreation & Electronics"
+  ],
+  "Virtual Currencies/Cryptocurrencies": [
+   "Financial Services",
+   "Payments & Fintech"
+  ],
+  "Virtual Reality Technologies": [
+   "Software & Technology",
+   "AI & Emerging Tech"
+  ],
+  "Virtualization Software": [
+   "Software & Technology",
+   "Software"
+  ],
+  "VoIP Software": [
+   "Software & Technology",
+   "Software"
+  ],
+  "Voice Recognition Software": [
+   "Software & Technology",
+   "Software"
+  ],
+  "Warehousing/Storage": [
+   "Real Estate",
+   "Specialty Real Estate"
+  ],
+  "Waste Collection": [
+   "Environmental Services",
+   "Waste Management"
+  ],
+  "Waste Management/Recycling Services": [
+   "Environmental Services",
+   "Waste Management"
+  ],
+  "Waste Sorting/Recycling": [
+   "Environmental Services",
+   "Waste Management"
+  ],
+  "Waste Treatment/Disposal": [
+   "Environmental Services",
+   "Waste Management"
+  ],
+  "Waste Treatment/Disposal Machinery": [
+   "Manufacturing",
+   "Industrial Machinery"
+  ],
+  "Waste-to-Energy Generation": [
+   "Energy",
+   "Power Generation"
+  ],
+  "Wastewater Treatment": [
+   "Environmental Services",
+   "Water Treatment"
+  ],
+  "Watches/Clocks/Parts": [
+   "Consumer Goods",
+   "Luxury"
+  ],
+  "Water Transport/Shipping": [
+   "Media & Entertainment",
+   "Sports"
+  ],
+  "Water Treatment Plant Construction": [
+   "Construction",
+   "Heavy/Civil Construction"
+  ],
+  "Water Utilities": [
+   "Energy",
+   "Utilities"
+  ],
+  "Wearable Technology": [
+   "Software & Technology",
+   "AI & Emerging Tech"
+  ],
+  "Web Browsers": [
+   "Software & Technology",
+   "Cloud & Infrastructure"
+  ],
+  "Web Hosting": [
+   "Software & Technology",
+   "Cloud & Infrastructure"
+  ],
+  "Wedding Services": [
+   "Other",
+   "Miscellaneous Services"
+  ],
+  "Weighing Machinery": [
+   "Manufacturing",
+   "Industrial Machinery"
+  ],
+  "Wheat Farming": [
+   "Agriculture",
+   "Crop Farming"
+  ],
+  "Wholesalers": [
+   "Retail",
+   "Wholesale & Distribution"
+  ],
+  "Wind Energy": [
+   "Energy",
+   "Renewables"
+  ],
+  "Wind Turbines": [
+   "Energy",
+   "Renewables"
+  ],
+  "Wine": [
+   "Consumer Goods",
+   "Food & Beverage"
+  ],
+  "Wired Telecommunications Services": [
+   "Telecommunications",
+   "Wired"
+  ],
+  "Wireless Area Network Technology": [
+   "Software & Technology",
+   "Networking & Connectivity"
+  ],
+  "Wireless Telecommunications Services": [
+   "Telecommunications",
+   "Wireless"
+  ],
+  "Wires/Cables": [
+   "Telecommunications",
+   "Telecom Services"
+  ],
+  "Wood Products": [
+   "Materials",
+   "Other Materials"
+  ],
+  "Wooden Containers/Packaging": [
+   "Materials",
+   "Paper & Packaging"
+  ],
+  "Wooden Furniture": [
+   "Consumer Goods",
+   "Home & Household"
+  ],
+  "Wrecking/Demolition Contractors": [
+   "Construction",
+   "Specialty Trades"
+  ],
+  "e-Book Publishing": [
+   "Media & Entertainment",
+   "Publishing"
+  ]
+ },
+ "overrides": {
+  "ADVB": [
+   "Healthcare",
+   "Biotech & Research"
+  ],
+  "AIMD": [
+   "Healthcare",
+   "Medical Devices"
+  ],
+  "AKTS": [
+   "Healthcare",
+   "Biotech & Research"
+  ],
+  "AMCI": [
+   "Manufacturing",
+   "Industrial Machinery"
+  ],
+  "ANDE": [
+   "Consumer Goods",
+   "Food & Beverage"
+  ],
+  "ARAI": [
+   "Transportation",
+   "Road"
+  ],
+  "AZZ": [
+   "Energy",
+   "Electrical"
+  ],
+  "BCO": [
+   "Other",
+   "Security & Logistics Services"
+  ],
+  "BGL": [
+   "Financial Services",
+   "Holding Companies"
+  ],
+  "BKKT": [
+   "Software & Technology",
+   "AI & Emerging Tech"
+  ],
+  "BRC": [
+   "Manufacturing",
+   "Instruments & Electronics"
+  ],
+  "BTTC": [
+   "Healthcare",
+   "Pharmaceuticals"
+  ],
+  "CNTN": [
+   "Healthcare",
+   "Pharmaceuticals"
+  ],
+  "DOLE": [
+   "Consumer Goods",
+   "Food & Beverage"
+  ],
+  "DXYZ": [
+   "Financial Services",
+   "Investment Management"
+  ],
+  "EFOR": [
+   "Professional Services",
+   "Consulting"
+  ],
+  "EFX": [
+   "Financial Services",
+   "Investment Management"
+  ],
+  "FGNX": [
+   "Software & Technology",
+   "Payments & Fintech"
+  ],
+  "FUFU": [
+   "Software & Technology",
+   "AI & Emerging Tech"
+  ],
+  "FUSE": [
+   "Software & Technology",
+   "Enterprise Software"
+  ],
+  "GREE": [
+   "Software & Technology",
+   "AI & Emerging Tech"
+  ],
+  "KWM": [
+   "Media & Entertainment",
+   "Broadcasting"
+  ],
+  "MDU": [
+   "Construction",
+   "Heavy/Civil Construction"
+  ],
+  "MMM": [
+   "Manufacturing",
+   "Industrial Machinery"
+  ],
+  "NDBI": [
+   "Consumer Goods",
+   "Tobacco & Cannabis"
+  ],
+  "NTPR": [
+   "Healthcare",
+   "Pharmaceuticals"
+  ],
+  "ODTX": [
+   "Healthcare",
+   "Biotech & Research"
+  ],
+  "PREM": [
+   "Healthcare",
+   "Pharmaceuticals"
+  ],
+  "RHNO": [
+   "Software & Technology",
+   "AI & Emerging Tech"
+  ],
+  "RSKIA": [
+   "Manufacturing",
+   "Instruments & Electronics"
+  ],
+  "SCSC": [
+   "Manufacturing",
+   "Instruments & Electronics"
+  ],
+  "SEQP": [
+   "Financial Services",
+   "Investment Management"
+  ],
+  "SEV": [
+   "Manufacturing",
+   "Automotive"
+  ],
+  "SIGL": [
+   "Manufacturing",
+   "Instruments & Electronics"
+  ],
+  "SPGI": [
+   "Financial Services",
+   "Investment Management"
+  ],
+  "STLY": [
+   "Manufacturing",
+   "Other Manufacturing"
+  ],
+  "STUB": [
+   "Media & Entertainment",
+   "Venues & Attractions"
+  ],
+  "SXT": [
+   "Materials",
+   "Plastics & Polymers"
+  ],
+  "TONX": [
+   "Media & Entertainment",
+   "Broadcasting"
+  ],
+  "TORM": [
+   "Materials",
+   "Plastics & Polymers"
+  ],
+  "TRMB": [
+   "Energy",
+   "Electrical"
+  ],
+  "TTRX": [
+   "Healthcare",
+   "Biotech & Research"
+  ],
+  "VSNT": [
+   "Media & Entertainment",
+   "Broadcasting"
+  ],
+  "WLTH": [
+   "Financial Services",
+   "Investment Management"
+  ],
+  "XMTR": [
+   "Retail",
+   "Auto Retail"
+  ],
+  "XXI": [
+   "Financial Services",
+   "Holding Companies"
+  ],
+  "XZO": [
+   "Financial Services",
+   "Payments & Fintech"
+  ],
+  "YDES": [
+   "Healthcare",
+   "Biotech & Research"
+  ],
+  "YYAI": [
+   "Media & Entertainment",
+   "Film, TV & Streaming"
+  ],
+  "ZSTK": [
+   "Agriculture",
+   "Specialty Crops"
+  ]
+ }
+}

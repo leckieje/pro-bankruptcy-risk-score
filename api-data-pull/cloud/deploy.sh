@@ -97,19 +97,34 @@ set +a
 # ── Create/Update Cloud Run Jobs ──
 echo "Creating/updating Cloud Run Jobs..."
 
-ENV_VARS="GCS_BUCKET=dj-newsroom-stag-shared"
-ENV_VARS="$ENV_VARS,GCS_PANEL_PREFIX=jon_leckie/bankruptcy_panel"
-ENV_VARS="$ENV_VARS,FACTIVA_SENTIMENT_API_KEY=$FACTIVA_SENTIMENT_API_KEY"
-ENV_VARS="$ENV_VARS,LSEG_APP_KEY=$LSEG_APP_KEY"
-ENV_VARS="$ENV_VARS,LSEG_USERNAME=$LSEG_USERNAME"
-ENV_VARS="$ENV_VARS,LSEG_PASSWORD=$LSEG_PASSWORD"
-ENV_VARS="$ENV_VARS,REPORT_RECIPIENT=$REPORT_RECIPIENT"
-ENV_VARS="$ENV_VARS,SMTP_HOST=$SMTP_HOST"
-ENV_VARS="$ENV_VARS,SMTP_PORT=$SMTP_PORT"
-ENV_VARS="$ENV_VARS,SMTP_USER=$SMTP_USER"
-ENV_VARS="$ENV_VARS,SMTP_PASSWORD=$SMTP_PASSWORD"
-ENV_VARS="$ENV_VARS,GITHUB_TOKEN=$GITHUB_TOKEN"
-ENV_VARS="$ENV_VARS,GITHUB_REPO=$GITHUB_REPO"
+# The website on Hatch (site/app.py): its URL, plus two keys read from local 600 files (never on a command line):
+#   HATCH_SITE_KEY_FILE   the Hatch API key that gets the job past Hatch's login
+#   SITE_PUSH_TOKEN_FILE  the site's own upload token
+# Without them the job builds and validates but does not publish (model-regen logs "skipping Hatch push").
+if [[ -n "${HATCH_SITE_KEY_FILE:-}" ]]; then
+    [[ -n "${HATCH_SITE_URL:-}" && -n "${SITE_PUSH_TOKEN_FILE:-}" ]] || { echo "set HATCH_SITE_URL and SITE_PUSH_TOKEN_FILE too"; exit 1; }
+    HATCH_SITE_KEY="$(cat "$HATCH_SITE_KEY_FILE")"; SITE_PUSH_TOKEN="$(cat "$SITE_PUSH_TOKEN_FILE")"
+    export HATCH_SITE_URL HATCH_SITE_KEY SITE_PUSH_TOKEN
+else
+    echo "Note: no HATCH_SITE_KEY_FILE given: model-regen will not publish."
+fi
+
+# Job environment goes through a private temporary file (--env-vars-file), not the command line.
+# GitHub (GITHUB_TOKEN / GITHUB_REPO) is no longer passed: the site is published to Hatch.
+ENVF="$(mktemp)"; chmod 600 "$ENVF"
+trap 'rm -f "$ENVF"; [[ -n "${BUILD_DIR:-}" ]] && rm -rf "$BUILD_DIR"' EXIT
+write_env_file() {   # $1 = PIPELINE_MODE
+    PIPELINE_MODE="$1" python3 - > "$ENVF" <<'PY'
+import json, os
+names = ["PIPELINE_MODE", "FACTIVA_SENTIMENT_API_KEY", "LSEG_APP_KEY", "LSEG_USERNAME", "LSEG_PASSWORD",
+         "REPORT_RECIPIENT", "SMTP_HOST", "SMTP_PORT", "SMTP_USER", "SMTP_PASSWORD",
+         "HATCH_SITE_URL", "HATCH_SITE_KEY", "SITE_PUSH_TOKEN"]
+env = {"GCS_BUCKET": "dj-newsroom-stag-shared", "GCS_PANEL_PREFIX": "jon_leckie/bankruptcy_panel"}
+env.update({n: os.environ[n] for n in names if os.environ.get(n)})
+for k, v in env.items():
+    print(f"{k}: {json.dumps(v)}")
+PY
+}
 
 for MODE in financial model-regen monitor; do
     JOB_NAME="bankruptcy-$MODE"
@@ -125,10 +140,11 @@ for MODE in financial model-regen monitor; do
     MEMORY="8Gi"
     CPU="4"
 
+    write_env_file "$MODE"
     # Try create first; if exists, update
     gcloud run jobs create "$JOB_NAME" \
         --image="$IMAGE:latest" \
-        --set-env-vars="PIPELINE_MODE=$MODE,$ENV_VARS" \
+        --env-vars-file="$ENVF" \
         --region="$REGION" \
         --project="$PROJECT" \
         --memory="$MEMORY" \
@@ -138,7 +154,7 @@ for MODE in financial model-regen monitor; do
         2>/dev/null || \
     gcloud run jobs update "$JOB_NAME" \
         --image="$IMAGE:latest" \
-        --set-env-vars="PIPELINE_MODE=$MODE,$ENV_VARS" \
+        --env-vars-file="$ENVF" \
         --region="$REGION" \
         --project="$PROJECT" \
         --memory="$MEMORY" \

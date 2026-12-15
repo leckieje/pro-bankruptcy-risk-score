@@ -1,6 +1,15 @@
-import modelData from '../data/model_data.json'
+// Hatch build (VITE_RUNTIME_DATA=1): the server holds the latest model_data.json and it is fetched
+// when the page opens, so a monthly update needs no rebuild. GitHub Pages build: bundled copy.
+export async function fetchModelData() {
+  if (import.meta.env.VITE_RUNTIME_DATA === '1') {
+    const r = await fetch(`${import.meta.env.BASE_URL}model_data.json`, { cache: 'no-cache' })
+    if (!r.ok) throw new Error(`model_data.json: HTTP ${r.status}`)
+    return r.json()
+  }
+  return (await import('../data/model_data.json')).default
+}
 
-export function loadModelData() {
+export function loadModelData(modelData) {
   const { metadata, companies, ticker_index } = modelData
 
   const companiesByCode = {}

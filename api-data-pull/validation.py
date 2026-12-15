@@ -110,13 +110,15 @@ def validate_model_data(
                 f"({n_with_history}/{n_scoreable} scoreable companies have history)"
             )
 
-    # 4. Financial completeness
+    # 4. Financial completeness, among scored companies (insufficient-data ones
+    #    are listed without a score, so missing financials there are expected)
     n_with_assets = sum(
         1 for c in companies.values()
-        if c.get("financials") and c["financials"].get("total_assets") is not None
+        if not c.get("insufficient_data")
+        and c.get("financials") and c["financials"].get("total_assets") is not None
     )
-    if n_total > 0:
-        fin_completeness = n_with_assets / n_total
+    if n_scoreable > 0:
+        fin_completeness = n_with_assets / n_scoreable
         if fin_completeness < MIN_FINANCIAL_COMPLETENESS:
             issues.append(
                 f"Financial completeness too low: {fin_completeness:.1%} < "

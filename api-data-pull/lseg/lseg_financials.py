@@ -702,6 +702,11 @@ FINANCIAL_CHECK_FIELDS: List[Tuple[str, str]] = [
 
 _RETRY_MARKERS = ("too many requests", "timed out", "timeout", "429", "503", "502")
 
+# Identifiers skipped because LSEG could not resolve ANY identifier in their batch (see _get_data_with_retry).
+# A handful of dead RICs is normal; more than this means LSEG is failing, not the identifiers, so stop the run.
+MAX_SKIPPED_IDENTIFIERS = 10
+_SKIPPED_IDENTIFIERS: set = set()
+
 
 def _get_data_with_retry(client, universe, fields, parameters, retries=4, base_delay=5.0):
     """client.get_data with exponential backoff on rate-limit / timeout errors."""
@@ -718,6 +723,17 @@ def _get_data_with_retry(client, universe, fields, parameters, retries=4, base_d
                 logger.warning(f"LSEG retry {attempt + 1}/{retries} in {wait:.0f}s: {str(e)[:120]}")
                 time.sleep(wait)
                 continue
+            # A batch whose identifiers are ALL unresolvable (e.g. a lone delisted RIC left over in the
+            # last batch) is skipped, not fatal. Callers treat an empty frame as "no data for this batch".
+            if "unable to resolve all requested identifiers" in msg and isinstance(universe, list):
+                _SKIPPED_IDENTIFIERS.update(universe)   # a set: later passes over the same RICs do not count twice
+                if len(_SKIPPED_IDENTIFIERS) > MAX_SKIPPED_IDENTIFIERS:
+                    raise LSEGDataError(
+                        f"{len(_SKIPPED_IDENTIFIERS)} identifiers skipped (limit {MAX_SKIPPED_IDENTIFIERS}); "
+                        f"LSEG looks unhealthy, not the identifiers. Last batch: {universe[:5]}") from e
+                logger.warning(f"LSEG: skipping batch, no identifier resolved: {universe[:5]} "
+                               f"({len(_SKIPPED_IDENTIFIERS)}/{MAX_SKIPPED_IDENTIFIERS} skipped so far)")
+                return pd.DataFrame()
             raise
 
 

@@ -365,3 +365,161 @@ The panel has no `FIN_NPL` column yet (NPL was added after the last re-pull), so
   - cloud steps (GCS seed, 90% completeness gate, `deploy.sh`), each needing approval;
   - LSEG questions;
   - optional README / About line on the main-model sentiment result.
+
+## Cloud storage setup (2026-12-14)
+Goal: seed GCS so the cloud jobs (`financial`, `model-regen`, `monitor`) start from the current local state. Uses `api-data-pull/gcs_sync.py` (bucket `dj-newsroom-stag-shared`, prefix `jon_leckie/bankruptcy_panel`).
+- [x] 1. Read-only check:
+  - local credentials (`jon.leckie@wsj.com`, project `dj-newsrm-stag-aiml`) can list the bucket;
+  - `bankruptcy_panel/` is empty;
+  - an older `jon_leckie/bankruptcy_historical/` exists (from the deprecated historical job) and is left untouched.
+- [x] 2. Upload the panel: 28 files `Q4_2019.csv` … `Q3_2026.csv` (67 MB) → `bankruptcy_panel/historical/`, via `gcs_sync.push_panel()` with `GCS_SYNC=1`
+- [x] 3. Upload run-to-run state → `bankruptcy_panel/state/`:
+  - `model_data_previous.json` = the **currently published** Q3 2026 file (`src/data/model_data.json`, 3,994 companies). It must NOT be the local `model_data_previous.json` (Q1 2026, 1,721 companies). The next cloud `model-regen` compares its output with this file, and comparing against Q1 2026 would fail the count checks again.
+  - `backtest_metrics.json` and `backtest_metrics_previous.json` (from the 2026-12-11 backtest), so `monitor` can do its drop checks.
+- [x] 4. Verify (done 2026-12-14: 31 objects, 79.9 MB; all 28 panel files and 3 state files match local checksums):
+  - list the uploaded objects;
+  - download the panel to a temp folder with `gcs_sync.pull_panel()`;
+  - compare checksums with the local files.
+- [x] 4b. Fix the financial-completeness check (`api-data-pull/validation.py`, check 4): measure it among scored companies only, because insufficient-data companies are listed without financials by design. Before: live Q3 2026 file 84.3% (fail), old Q1 2026 file 97.7%. After: 3,260/3,260 and 1,525/1,525 = 100%; `validate_model_data` passes on both.
+- [ ] 5. Note for the user: the bucket is shared (newsroom staging), so raw LSEG data stored there is visible to anyone with bucket access.
+- Out of scope here (separate approvals): deploying the Cloud Run jobs and scheduler; the 90% financial-completeness gate in `validation.py`. The new universe is at about 87%, so cloud `model-regen` would never publish until that is decided.
+
+## Option A: website on Hatch, data jobs on Cloud Run (2026-12-14, steps 1–7 built and tested locally; nothing deployed)
+Same pattern as `~/Documents/sandbox/cyberindex-v2` (`wsjpro-cyberindex`): Cloud Run keeps running
+`financial` / `model-regen` / `monitor` with GCS; the site moves to Hatch (Okta login, staff only) and the model job sends
+it the new `model_data.json` instead of pushing to GitHub. Hatch never touches GCS.
+
+**Site (new, small)**
+- [x] 1. Frontend reads the data at run time: `loadForecastData.js` / `App.jsx` fetch `model_data.json` instead of
+      bundling it at build time (so a monthly update doesn't need a rebuild). Vite `base` set for Hatch (`/`).
+- [x] 2. `site/app.py` (Flask + waitress, as cyberindex): serves the built `dist/`, `GET /model_data.json` from the
+      Hatch volume (`/data`), cheap `GET /` for Hatch's health check.
+- [x] 3. Upload route `POST /api/model_data`: needs Hatch's login (API key) AND its own `SITE_PUSH_TOKEN`
+      (constant-time compare, 404 without it). Size cap, must parse as JSON with `metadata` + `companies`,
+      written to a temp name then renamed; the previous copy kept as `model_data_previous.json` for rollback.
+- [x] 4. `site/Dockerfile`, `site/requirements.txt`, `scripts/pack_site.sh` (only the built site + server: no `.env`,
+      no panel data, no LSEG files).
+- [x] 5. Tests (no network): bad/missing token -> 404, not JSON / missing keys / oversize -> refused, good upload
+      replaces the file; run locally and check the page in Chrome.
+
+**Pipeline**
+- [x] 6. `orchestrator.py`: `_push_to_hatch(model_path)` (HATCH_SITE_URL, HATCH_SITE_KEY, SITE_PUSH_TOKEN; never
+      printed). Used instead of `_push_to_github`; the GitHub push stays only if `GITHUB_TOKEN` is set (it won't be).
+- [x] 7. `deploy.sh`: drop GITHUB_TOKEN / GITHUB_REPO; add the three Hatch values read from local 600 files; pass all
+      job env through a private temp `--env-vars-file` (not the command line), as cyberindex does.
+
+
+**Built (steps 1–7), local only**
+- `src/utils/loadForecastData.js`, `src/App.jsx`: new `fetchModelData()`; with `VITE_RUNTIME_DATA=1` the page fetches
+  `model_data.json`, otherwise (GitHub Pages) it uses the bundled copy as before. `vite.config.js`: `base` from
+  `VITE_BASE` (Hatch `/`), default unchanged. Hatch build has no data inside (1.0 MB JS); Pages build unchanged.
+- `site/app.py` (Flask + waitress), `site/Dockerfile`, `site/requirements.txt`, `scripts/pack_site.sh` (330 KB upload;
+  refuses to pack anything named model_data*, .env* or *.config.json). `site/test_app.py`: 17 tests pass.
+  Real-file check: upload of the live Q3 file (3,994 companies) accepted and served back byte-identical.
+- `api-data-pull/orchestrator.py`: `_push_to_hatch()`; tested via the site app: not configured -> skip, good -> True,
+  wrong token -> 404 -> False. If the push fails, `model_data_previous.json` is NOT rotated (stays = what the site shows).
+- `api-data-pull/cloud/deploy.sh`: job env written to a private (600) temp `--env-vars-file`, deleted on exit; GitHub
+  values dropped; Hatch URL + key/token read from 600 files (`HATCH_SITE_KEY_FILE`, `SITE_PUSH_TOKEN_FILE`).
+- Slip: the env-file test printed the real `LSEG_APP_KEY` (it is exported in the shell profile). Told the user;
+  regenerating the app key is their call.
+
+**Deploy (each needs your OK)**
+- [x] 8. Create the Hatch app (via the Hatch MCP, as for cyberindex): name e.g. `wsjpro-bankruptcy-monitor`, auth
+      hybrid (Okta for people, API key for Cloud Run), public network so Cloud Run can reach it, volume `/data`,
+      allowed `*@dowjones.com` + `*@wsj.com`. Hatch API key `cloudrun-push` and the upload token kept in 600 files
+      under `~/.config/bankruptcy-monitor/`.
+      Prepared 2026-12-14: `.mcp.json` (Hatch URL only, as in cyberindex; not committed), upload token in
+      `~/.config/bankruptcy-monitor/site_push_token` (600, never printed), package `$TMPDIR/_hatch_site.tar.gz` (330 KB).
+      Hatch app `wsjpro-bankruptcy-monitor` created 2026-12-14 via `POST /api/apps/upload` (field `source`; token from
+      `get_deploy_token` kept in a 600 temp file, upload token passed as env var `SITE_PUSH_TOKEN` from a temp file, deleted).
+      Requested: huddle, max 1 pod, hybrid auth, public, volume /data, allowed `*@dowjones.com` + `*@wsj.com`.
+      URL: https://wsjpro-bankruptcy-monitor.hatch.ai.dowjones.io. Running 20:06 UTC; settings verified with get_status
+      (huddle, 1 pod, hybrid, public, /data volume, allowed users as above). Key `cloudrun-push` ->
+      `~/.config/bankruptcy-monitor/hatch_site_push_key` (600); auto-created `default` key revoked; keep-awake on.
+      Step 9 checks: no login -> 302 (page and upload); key without/with wrong token -> 404; key + token -> Q3 file
+      (3,994 companies, 10,505,302 bytes) uploaded and served back identical; page 200 in 0.07 s.
+      Not yet checked: the page in a browser (Okta), which needs you.
+- [x] 9. First load: upload the current Q3 2026 `model_data.json` from the Mac; check no login -> Okta, key without
+      token -> 404, page in Chrome.
+- [x] 10. Build + deploy the Cloud Run jobs (`deploy.sh`), no scheduler yet. One manual `model-regen` run; check the
+      email report and that the Hatch site shows the new file.
+      Done 2026-12-14: image built (Cloud Build 1m57s); jobs `bankruptcy-financial` / `-model-regen` / `-monitor` updated
+      (4 CPU, 8 GiB; env names checked: Hatch URL/key/token + LSEG/FSS/SMTP/GCS; GITHUB_* gone; env passed via a
+      private temp file). One manual `model-regen` run: execution `bankruptcy-model-regen-7d8q7`, succeeded
+      (20:14-21:27 UTC; generation 4,334 s of the 3 h limit; no LSEG calls). Validation passed (3,994 companies, 2,906 with
+      history), drift none, report emailed, pushed to Hatch (HTTP 200, 3,994 companies), `model_data_previous.json` saved
+      to GCS. Hatch file generated 2026-12-14T21:27 vs the live GitHub Pages file 2026-12-11. Compared with the local
+      Dec 11 file: mean absolute change in latest probability 0.0036, max 0.127; 9 companies moved into High and 6 out
+      (threshold crossings near 50%). Seeds are fixed (42), so the difference is probably newer library versions in the
+      image (`requirements.txt` is unpinned: scikit-learn, xgboost, shap) — worth pinning before the schedule runs.
+      Found: Cloud Scheduler triggers already exist and are ENABLED (financial 15th, model-regen 16th, and the retired
+      weekly `bankruptcy-sentiment-trigger`, Mondays), so step 11 is mostly done; they now run the new jobs.
+- [ ] 11. Attach the scheduler (15th / 16th monthly, monitor quarterly).
+- [ ] 12. GitHub Pages: decide what to do with the public site once Hatch works (keep, freeze, or turn off).
+- [ ] 13. Security pass + review section.
+
+**Still true after this:** LSEG, FSS and SMTP credentials (and now the Hatch push key/token) are visible on the Cloud
+Run jobs to anyone with view access in `dj-newsrm-stag-aiml`; only Secret Manager fixes that.
+
+### 2026-12-15 follow-up
+- [x] Pinned `api-data-pull/cloud/requirements.txt` to the versions the 2026-12-14 run used (google-cloud-storage 3.18.1,
+      pandas 2.3.3, numpy 2.5.5, httpx 0.27.2, lseg-data 2.1.1, scikit-learn 1.10.0, shap 0.54.1, xgboost 3.4.1);
+      image rebuilt, three jobs updated. Dependencies of these (scipy, joblib, ...) still float.
+- [x] Sentiment trigger `bankruptcy-sentiment-trigger` (Mondays): pause refused (IAM_PERMISSION_DENIED for jon.leckie@wsj.com).
+      The Cloud Run job `bankruptcy-sentiment` was created by jon.leckie@wsj.com 2026-07-27; trigger last changed
+      2026-07-27. Last run 2026-12-14 11:00 UTC, succeeded. Needs an admin to pause, or neutralise the job.
+- [!] Scheduled `bankruptcy-financial` run 2026-12-15 11:00 UTC FAILED after 63 min (exit 1): LSEG `get_data` raised
+      "Unable to resolve all requested identifiers in ['NACB.PK^L26']" on the last batch, which held only that
+      delisted RIC; `_get_data_with_retry` re-raises it, so the whole pull stopped. Nothing was uploaded: the panel in GCS
+      is unchanged (Q3 2026 from 2026-12-11). Proposed fix: treat that error as an empty batch (skip + warn).
+- [x] Neutralised the retired Cloud Run job `bankruptcy-sentiment` (user OK): command `echo retired-2026-12-15`, all env
+      vars (incl. credentials) cleared. The Monday trigger still fires but does nothing; an admin can still pause/delete it.
+- [x] Fix for the failed financial run: `lseg_financials._get_data_with_retry` now returns an empty frame (with a warning)
+      when a LIST of identifiers all fail to resolve; string universes (screens) and every other error still raise.
+      Tested 4 cases (all-unresolved list, screen string, other error, timeout retried 5x). Image rebuilt, jobs updated.
+- [x] Financial job rerun 2026-12-15: execution `bankruptcy-financial-hp649`, 14:43-15:20 UTC, SUCCEEDED (exit 0), 28 panel
+      files uploaded to GCS. The skip fired once, for `NACB.PK^L26`, and the run went on to the semiannual/annual fallbacks
+      (36 + 90 companies recovered), the panel (185,976 rows, 6,348 RICs) and FSS for Q1-Q3 2026.
+      Check vs the 2026-12-11 local panel: row counts identical in all 28 files; 25 files byte-identical; Q1-Q3 2026
+      (the re-pulled quarters) differ in a few fields: IQ_DA_TTM ~130-170 cells and IQ_INVENTORY_Q ~110-130 cells went
+      filled -> empty (about 2% of rows), a few other fields filled; 3 companies in each file changed name/ticker
+      (e.g. Luxfer Holdings PLC -> Limited, SPAC successors). LSEG's own revisions; not investigated further.
+- [x] Safeguard (user OK): `lseg_financials.MAX_SKIPPED_IDENTIFIERS = 10`. Skipped identifiers are kept in a set (a RIC seen again in
+      a later fallback pass counts once); the 11th distinct one raises LSEGDataError and stops the run. The 1% rule
+      is dropped: 10 is stricter than 1% of ~6,300. Tested (repeat counted once, 10 ok, 11th stops, screen strings
+      unaffected). Image rebuilt, jobs updated; no job executed, no LSEG calls.
+
+### 2026-12-15: Hatch app review (user: "I thought we had more than 597 scored companies?" + Finance tab not working)
+- Reproduced both in headless Chrome against the Hatch data file (test build opened via a temporary `#page` tweak, reverted).
+- **597:** the Monitor tab lists only companies on `src/data/sheet.csv` (1,592 companies, dated 2026-06-16), joined to the model by
+  ticker. Scored main-model companies: 1,514 -> 597 on the sheet, 917 not on it (invisible). Plus 55 scored finance companies.
+  Totals: 3,994 = 1,569 scored (1,514 main + 55 finance) + 1,691 in distress + 734 insufficient. Same on GitHub Pages
+  (same sheet, same logic) since the 2026-12-11 universe expansion (1,721 -> 3,994). NOT fixed: needs a decision
+  (model data has `industry` only; the sheet has Sector/SubSector/Industry).
+- **Finance tab crash** (`Cannot read properties of undefined (reading 'count')`): `ScoreHistogram.buildLogBuckets` floors the
+  first bucket at 0.1%, so a score below 0.1% gives index -1. The Dec 11 file has one finance score at 0.08% (Hatch file 0.06%), so the
+  tab is broken on GitHub Pages too, not only on Hatch. Fixed (clamp the index at 0); with the fix: "655 companies scored - 52 Warning,
+  39 Alert, 564 Monitor", Monitor/Distressed/Insufficient/Lab/About render, 0 console errors. Local only: not deployed to Hatch,
+  not committed/pushed.
+
+## Monitor tab: show every scored company (2026-12-15, user: "do the proper fix ... then commit and redeploy to git and hatch")
+Cause: Monitor rows come from `src/data/sheet.csv` (2026-06-16, 1,592 companies), so 917 scored companies are invisible; its Z-Score /
+Quick Ratio / Debt-EBITDA / FSS / Market Cap columns are also June values (some wrong, e.g. OSW Z 8,881,738 vs model 10.69).
+Fix: take Sector/SubSector from a deterministic industry lookup (968 industries from `get-data/company-sectors/company_sectors.csv`, no
+conflicts; keeps the sheet's hand-set sectors as ticker overrides) and build the Monitor rows from `model_data.json`.
+- [x] 1. `model/industry_taxonomy.json` + `model/taxonomy.py` (lookup, ticker overrides from the sheet, CLI to patch a data file)
+- [x] 2. `model/generate_frontend_data.py`: write `sector` + `sub_sector` on every company
+- [x] 3. Patch `src/data/model_data.json` (Dec 11 file) and the Hatch file (Dec 14) with the fields (scores unchanged)
+- [x] 4. Frontend: Monitor rows from model data (non-financial, scored); drop the `sheet.csv` import
+- [x] 5. Tests (taxonomy unit test; build; headless Chrome: Monitor total, sector filter, table values, Finance, other tabs)
+- [ ] 6. Commit + push (GitHub Pages); pack + redeploy Hatch + load patched data; rebuild image + update jobs (no run)
+- [ ] 7. Security check + review
+
+### Review (Monitor tab fix)
+- Monitor rows now come from `model_data.json` (scored, non-finance, has a ticker): 1,513 companies instead of 597. `sheet.csv` is no longer read.
+- Sector/SubSector come from `model/industry_taxonomy.json` (lookup + 50 ticker overrides) via `model/taxonomy.py`; the generator writes them, and both data files (repo + Hatch) were patched with only those two fields added.
+- Table values (Z-Score, Quick Ratio, Debt/EBITDA, FSS, Market Cap) are now the current model values, not June sheet values. The S&P rating and price columns were not shown and are gone.
+- 16 scored companies fall in the sheet's own "Other / Miscellaneous Services" bucket; one scored company (China Holdings, no ticker) is skipped.
+- Finance tab crash fixed (histogram bucket index clamp).
+- Tests: 19 pass (taxonomy + site); headless Chrome: all six tabs render with 0 console errors, Monitor total 1,513.
+- Security: no secrets or tokens in the frontend; the new data is public model output; the push endpoint is unchanged and token-gated.
