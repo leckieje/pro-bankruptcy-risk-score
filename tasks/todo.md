@@ -531,3 +531,8 @@ conflicts; keeps the sheet's hand-set sectors as ticker overrides) and build the
 - Review: no data or backend change, not yet committed or deployed.
 
 - 2026-12-15 follow-up: units moved into headers (`vs. Expected (pts)`, `Trend (pts/qtr)`, `Accel. (pts/qtr²)`); cells are plain signed numbers. Committed, pushed and redeployed to Hatch with QoQ.
+
+## Report counts + About columns (2026-12-16)
+- Report summary double-counted overlapping flags (Monitor showed 463, true 1,518). Buckets are now exclusive with finance first, matching the site's tabs: Monitor 1,518 / Finance 1,111 (655 scored) / Distress 1,155 / Insufficient 212 (sum 3,996). `in_distress` / `insufficient_data` on finance companies are Z-Score artifacts and are ignored there.
+- About page: new "Reading the Change Columns" section (vs. Expected, QoQ, Trend, Accel.), tint wording corrected.
+- Not done: red highlight for a +10 QoQ (proposed, awaiting a yes).

@@ -30,10 +30,18 @@ def generate_change_report(new_path: Path, previous_path: Path = None) -> str:
     companies = new_data["companies"]
 
     n_total = len(companies)
-    n_distressed = sum(1 for c in companies.values() if c.get("in_distress"))
-    n_insufficient = sum(1 for c in companies.values() if c.get("insufficient_data"))
-    n_sector = sum(1 for c in companies.values() if c.get("sector_excluded"))
-    n_monitor = n_total - n_distressed - n_insufficient - n_sector
+    # Buckets are exclusive and finance comes first, matching the site's tabs. in_distress and
+    # insufficient_data come from the Z-Score, which does not apply to banks, insurers and REITs,
+    # so those flags are ignored for sector_excluded companies (the Finance tab scores them with
+    # the sector model instead).
+    fin = [c for c in companies.values() if c.get("sector_excluded")]
+    rest = [c for c in companies.values() if not c.get("sector_excluded")]
+    n_sector = len(fin)
+    n_sector_scored = sum(1 for c in fin
+                          if c.get("history") or (c.get("sector_model") or {}).get("probability") is not None)
+    n_distressed = sum(1 for c in rest if c.get("in_distress"))
+    n_insufficient = sum(1 for c in rest if c.get("insufficient_data"))
+    n_monitor = len(rest) - n_distressed - n_insufficient
 
     # Tier counts for monitor companies
     high = []
@@ -63,7 +71,7 @@ def generate_change_report(new_path: Path, previous_path: Path = None) -> str:
         f"═══ UNIVERSE SUMMARY ═══",
         f"  Total companies:    {n_total}",
         f"  Monitor (scored):   {n_monitor}",
-        f"  Finance (sector):   {n_sector}",
+        f"  Finance (sector):   {n_sector} ({n_sector_scored} scored)",
         f"  In Distress:        {n_distressed}",
         f"  Insufficient Data:  {n_insufficient}",
         f"",

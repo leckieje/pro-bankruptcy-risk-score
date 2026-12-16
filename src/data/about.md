@@ -70,8 +70,28 @@ The financial model produces approximately 80 features including sector indicato
 - Companies are ranked by distress probability (highest risk first by default)
 - Use the **Sort** dropdown to reorder by probability, Z-Score, or alphabetically
 - Use the **Taxonomy Filter** to narrow by sector, sub-sector, or industry
-- Row tinting indicates risk level: red for companies in distress, amber for elevated probability
-- **QoQ (pts)** is the change in a company's probability since the prior quarter, in percentage points (blank with under two quarters of history). **Trend** is the smoothed six-quarter slope
+- Row tinting reflects the probability tier: red for companies in distress or at high probability (50% or more), amber for elevated probability (30% or more) or a sharp one-quarter rise (10 points or more)
+
+### Reading the Change Columns
+All of these are measured in **percentage points of the model's distress probability**, not percent changes. A move from 10% to 15% is +5.0, not +50%.
+
+| Column | What it shows |
+|--------|---------------|
+| **vs. Expected (pts)** | Our probability minus the distress rate historically seen at the company's current Z-Score. Positive means the model sees more risk than the Z-Score alone implies; negative means less |
+| **QoQ (pts)** | Change in probability since the prior quarter. A rise of 10 points or more in one quarter is a sharp jump |
+| **Trend (pts/qtr)** | The slope of a straight line fitted through the last six quarters of probability, roughly the average change per quarter. It smooths out a single unusual quarter |
+| **Accel. (pts/qtr²)** | How fast the Trend itself is changing, from a curved fit through the same six quarters. Positive means the change is speeding up; negative means it is slowing |
+
+**Reading Trend and Accel. together**:
+
+| Trend | Accel. | Interpretation |
+|-------|--------|----------------|
+| Rising | Rising | Deterioration is speeding up — the strongest warning |
+| Rising | Falling | Still getting worse, but more slowly; the climb may be levelling off |
+| Falling | Falling | Improving, and improving faster |
+| Falling | Rising | Still improving, but the improvement is slowing |
+
+These describe recent history, not a forecast. Accel. is the noisiest of the four, so small values (roughly under ±2) are best treated as zero. Trend and Accel. need at least three quarters of history, QoQ needs two, and vs. Expected is blank for companies in distress or without a Z-Score.
 
 ### Company Detail View
 Click any company row to open the detail view, which shows:
