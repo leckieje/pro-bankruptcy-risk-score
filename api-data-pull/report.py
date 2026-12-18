@@ -74,6 +74,19 @@ def generate_change_report(new_path: Path, previous_path: Path = None) -> str:
         f"  Finance (sector):   {n_sector} ({n_sector_scored} scored)",
         f"  In Distress:        {n_distressed}",
         f"  Insufficient Data:  {n_insufficient}",
+    ]
+    counts = meta.get("as_of_counts")
+    if counts:
+        lines += [
+            f"",
+            f"═══ HOW CURRENT EACH COMPANY IS (scored on its own latest quarter) ═══",
+            f"  Newest quarter ({meta.get('latest_quarter')}):  {counts.get('current', 0)}",
+            f"  One quarter behind:        {counts.get('1_behind', 0)}",
+            f"  Two or more behind:        {counts.get('2_plus_behind', 0)}",
+            f"  No recent data (unscored): {counts.get('no_recent_data', 0)}",
+            f"  Last complete quarter:     {meta.get('complete_quarter', 'unknown')}",
+        ]
+    lines += [
         f"",
         f"═══ RISK TIERS (Monitor) ═══",
         f"  High (≥50%):        {len(high)}",

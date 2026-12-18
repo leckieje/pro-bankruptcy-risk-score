@@ -23,6 +23,7 @@ export default function DistressedPage({ modelData, onRowClick }) {
           industry: entry.financials?.industry || '',
           z_score: entry.current_z_score,
           tl_ta: entry.financials?.tl_ta,
+          as_of: entry.as_of_quarter,
           _sectorDistressed: false,
         })
       } else if (entry.sector_excluded && entry.sector_metrics?.distressed_by_sector === true) {
@@ -34,6 +35,7 @@ export default function DistressedPage({ modelData, onRowClick }) {
           sector: sectorLabel(entry.sector_model?.sector),
           z_score: entry.current_z_score,
           tl_ta: entry.financials?.tl_ta,
+          as_of: entry.as_of_quarter,
           _sectorDistressed: true,
         })
       }
@@ -77,6 +79,7 @@ export default function DistressedPage({ modelData, onRowClick }) {
               <th>Sector</th>
               <th>Z-Score</th>
               <th>TL / TA</th>
+              <th>As of</th>
             </tr>
           </thead>
           <tbody>
@@ -92,6 +95,7 @@ export default function DistressedPage({ modelData, onRowClick }) {
                 <td>{c._sectorDistressed ? <span className="forecast-badge forecast-badge-warning">{c.sector}</span> : ''}</td>
                 <td>{c.z_score != null ? c.z_score.toFixed(2) : '—'}</td>
                 <td>{c.tl_ta != null ? (c.tl_ta * 100).toFixed(1) + '%' : '—'}</td>
+                <td>{c.as_of ? c.as_of.replace('_', ' ') : '—'}</td>
               </tr>
             ))}
           </tbody>

@@ -41,7 +41,7 @@ from .indicators import (
     quick_ratio, current_ratio, interest_coverage,
 )
 from .sector_distress import is_excluded_sector, build_sector_metrics
-from . import financial_model, taxonomy
+from . import financial_model, taxonomy, rolling
 
 # Financial-sector companies (banks, insurers, REITs, ...) are scored by the
 # separate financial model. Z-Score is not meaningful for them, so they are
@@ -249,7 +249,8 @@ def eligible_companies(all_data, q):
 # HISTORICAL PROBABILITIES (walk-forward)
 # =============================================================================
 
-def generate_historical_probabilities(all_data, quarters, shuffle_labels=False, train_exclude=None):
+def generate_historical_probabilities(all_data, quarters, shuffle_labels=False, train_exclude=None,
+                                      complete_idx=None):
     """
     Walk-forward: for each quarter T (where we have enough lookback),
     train only on labels whose outcomes are known at T, then predict at T.
@@ -260,17 +261,24 @@ def generate_historical_probabilities(all_data, quarters, shuffle_labels=False, 
 
     shuffle_labels / train_exclude are only used by model/backtest.py
     (shuffled-label sanity check and survivorship comparison).
+
+    complete_idx: newest quarter with enough companies reporting (model/rolling.py).
+    Training labels never reach past it, so a half-filled newest quarter cannot skew
+    them; quarters after it are scored by the model trained at complete_idx.
+    None (default) = every quarter is complete = the original behaviour.
     """
     print("\nGenerating historical probabilities (walk-forward)...")
     n_quarters = len(quarters)
     first_predict_idx = LOOKBACK + 2
 
     company_histories = {}
+    model_cache = {}   # train cutoff -> fitted model (partial quarters reuse the complete quarter's)
 
     for eval_idx in range(first_predict_idx, n_quarters):
         print(f"  Quarter {quarters[eval_idx]} (idx {eval_idx})...", end="", flush=True)
 
-        train_labels = generate_labels(all_data, quarters, LOOKBACK - 1, eval_idx - 2)
+        train_end = eval_idx - 2 if complete_idx is None else min(eval_idx, complete_idx) - 2
+        train_labels = generate_labels(all_data, quarters, LOOKBACK - 1, train_end)
         if train_exclude:
             train_labels = train_labels[~train_labels["CompanyCode"].isin(train_exclude)]
         if shuffle_labels and len(train_labels):
@@ -280,20 +288,26 @@ def generate_historical_probabilities(all_data, quarters, shuffle_labels=False, 
             print(" skipped (no training data)")
             continue
 
-        X_rows = []
-        for _, row in train_labels.iterrows():
-            X_rows.append(engineer_features_for_company(
-                all_data, quarters, row["CompanyCode"], row["obs_quarter_idx"], INDICATORS
-            ))
-        X_train = pd.DataFrame(X_rows)
-        y_train = train_labels["label"].values
+        cached = None if shuffle_labels else model_cache.get(train_end)
+        if cached is None:
+            X_rows = []
+            for _, row in train_labels.iterrows():
+                X_rows.append(engineer_features_for_company(
+                    all_data, quarters, row["CompanyCode"], row["obs_quarter_idx"], INDICATORS
+                ))
+            X_train = pd.DataFrame(X_rows)
+            y_train = train_labels["label"].values
 
-        train_medians = X_train.median()
-        X_train_filled = X_train.fillna(train_medians)
-        valid_cols = X_train_filled.columns[X_train_filled.notna().any()].tolist()
-        X_train_filled = X_train_filled[valid_cols]
+            train_medians = X_train.median()
+            X_train_filled = X_train.fillna(train_medians)
+            valid_cols = X_train_filled.columns[X_train_filled.notna().any()].tolist()
+            X_train_filled = X_train_filled[valid_cols]
 
-        rf, gb = train_ensemble(X_train_filled, y_train)
+            rf, gb = train_ensemble(X_train_filled, y_train)
+            if not shuffle_labels:
+                model_cache[train_end] = (rf, gb, train_medians, valid_cols)
+        else:
+            rf, gb, train_medians, valid_cols = cached
 
         current_q = quarters[eval_idx]
         if eval_idx < LOOKBACK:
@@ -328,16 +342,22 @@ def generate_historical_probabilities(all_data, quarters, shuffle_labels=False, 
 # CURRENT QUARTER: 64 TOGGLE STATES + SHAP
 # =============================================================================
 
-def generate_toggle_states_and_shap(all_data, quarters):
+def generate_toggle_states_and_shap(all_data, quarters, obs_by_company=None, train_end_idx=None):
     """
-    Train on all available data, then for the latest quarter:
+    Train on all available data, then for each company's current ("as of") quarter:
     - Compute probability for all 64 indicator combinations
     - Compute SHAP values for the all-on model
+
+    obs_by_company {code: quarter index} and train_end_idx (last observation quarter used
+    for training labels) default to the original behaviour: every eligible company at the
+    newest quarter, trained through n-3. Rolling quarters call this once per training
+    cutoff with that group's companies (model/rolling.py).
     """
     print("\nGenerating toggle states and SHAP values...")
     n_quarters = len(quarters)
     latest_idx = n_quarters - 1
-    train_end_idx = n_quarters - 3
+    if train_end_idx is None:
+        train_end_idx = n_quarters - 3
 
     train_labels = generate_labels(all_data, quarters, LOOKBACK - 1, train_end_idx)
     print(f"  Training data: {len(train_labels)} samples, {train_labels['label'].sum()} positive")
@@ -352,11 +372,19 @@ def generate_toggle_states_and_shap(all_data, quarters):
     X_train_all = pd.DataFrame(X_rows)
     train_medians_all = X_train_all.median()
 
-    latest_q = quarters[latest_idx]
-    eligible = eligible_companies(all_data, latest_q)
-    print(f"  Eligible companies at {latest_q}: {len(eligible)}")
+    if obs_by_company is None:
+        latest_q = quarters[latest_idx]
+        eligible = eligible_companies(all_data, latest_q)
+        obs_by_company = {c: latest_idx for c in eligible}
+        print(f"  Eligible companies at {latest_q}: {len(eligible)}")
+    else:
+        eligible = pd.Index(list(obs_by_company))
+        print(f"  Eligible companies (own as-of quarter): {len(eligible)}")
 
-    X_current_all = engineer_features_batch(all_data, quarters, eligible, latest_idx, INDICATORS)
+    X_current_all = pd.DataFrame(
+        [engineer_features_for_company(all_data, quarters, c, obs_by_company[c], INDICATORS)
+         for c in eligible],
+        index=eligible)
 
     X_train_filled_full = X_train_all.fillna(train_medians_all)
     valid_cols_full = X_train_filled_full.columns[X_train_filled_full.notna().any()].tolist()
@@ -452,10 +480,14 @@ def generate_toggle_states_and_shap(all_data, quarters):
 # ISOTONIC BASE RATE LOOKUP
 # =============================================================================
 
-def build_isotonic_lookup(all_data, quarters):
+def build_isotonic_lookup(all_data, quarters, complete_idx=None):
     """Fit a monotone-decreasing isotonic regression mapping z_score -> expected distress rate.
     Uses the same observation pairs as generate_labels but collects all healthy company-quarters.
     """
+    # a half-reported newest quarter would skew the rates (crossings are counted without the
+    # second future quarter, stayed-healthy needs both), so stop at the last complete quarter
+    if complete_idx is not None:
+        quarters = quarters[:complete_idx + 1]
     rows = []
     for i, q in enumerate(quarters[:-2]):
         z_obs  = all_data[q]["z_score"]  if q  in all_data else None
@@ -575,9 +607,10 @@ def safe_int(val):
         return None
 
 
-def build_financials(raw_data, quarters, company):
-    """Financial data object for the data table. All ratios are our own calcs."""
-    latest_q = quarters[-1]
+def build_financials(raw_data, quarters, company, as_of_q=None):
+    """Financial data object for the data table. All ratios are our own calcs.
+    as_of_q: the company's own current quarter (defaults to the newest quarter)."""
+    latest_q = as_of_q or quarters[-1]
     if company not in raw_data[latest_q].index:
         return None
 
@@ -669,10 +702,19 @@ def parse_args():
         "--no-frontend-copy", action="store_true",
         help="Don't copy output to frontend data directory"
     )
+    parser.add_argument(
+        "--max-lag", type=int, default=rolling.MAX_LAG_QUARTERS,
+        help="Score a company on its latest quarter up to this many quarters behind (0 = newest only)"
+    )
+    parser.add_argument(
+        "--complete-share", type=float, default=rolling.COMPLETE_SHARE,
+        help="A quarter is complete at this share of the prior 4 quarters' median coverage"
+    )
     return parser.parse_args()
 
 
-def main(data_dir=None, output_dir=None, no_frontend_copy=False):
+def main(data_dir=None, output_dir=None, no_frontend_copy=False,
+         max_lag=rolling.MAX_LAG_QUARTERS, complete_share=rolling.COMPLETE_SHARE):
     if data_dir is None:
         data_dir = HISTORICAL_DATA_DIR
     if output_dir is None:
@@ -687,17 +729,41 @@ def main(data_dir=None, output_dir=None, no_frontend_copy=False):
 
     all_data, raw_data = load_all_quarter_data(quarters, data_dir)
 
+    # Rolling quarters: each company is scored on its own latest quarter with data
+    # ("as of"), at most max_lag quarters behind the newest (model/rolling.py). Training
+    # labels never reach past the last complete quarter.
+    n_q = len(quarters)
+    z_panel = pd.DataFrame({q: all_data[q]["z_score"] for q in quarters})
+    complete_idx = rolling.complete_quarter_idx(z_panel.notna().sum().tolist(), complete_share)
+    print(f"  Newest quarter {quarters[-1]}; last complete quarter {quarters[complete_idx]}; "
+          f"max lag {max_lag}")
+    z_as_of = rolling.as_of_index(z_panel.notna(), max_lag)
+
     # Step 1: Historical probabilities
-    company_histories = generate_historical_probabilities(all_data, quarters)
+    company_histories = generate_historical_probabilities(all_data, quarters, complete_idx=complete_idx)
     print(f"\n  Historical probabilities generated for {len(company_histories)} companies")
 
-    # Step 2: Toggle states + SHAP for current quarter
-    eligible, toggle_results, indicator_shap, base_value = generate_toggle_states_and_shap(all_data, quarters)
-    print(f"  Toggle states computed for {len(eligible)} companies")
+    # Step 2: Toggle states + SHAP at each company's as-of quarter. Companies sharing a
+    # training cutoff are done together (one fit set per cutoff).
+    groups = {}
+    for c, a in z_as_of.items():
+        if c in FINANCIAL_CODES:
+            continue
+        if z_panel.at[c, quarters[a]] > DISTRESS_THRESHOLD:
+            groups.setdefault(min(a, complete_idx) - 2, {})[c] = a
+    toggle_results, indicator_shap, base_by_company, eligible = {}, {}, {}, set()
+    for train_end, obs in sorted(groups.items()):
+        el, tr, sh, bv = generate_toggle_states_and_shap(
+            all_data, quarters, obs_by_company=obs, train_end_idx=train_end)
+        toggle_results.update(tr)
+        indicator_shap.update(sh)
+        base_by_company.update({c: bv for c in el})
+        eligible.update(el)
+    print(f"  Toggle states computed for {len(eligible)} companies in {len(groups)} group(s)")
 
     # Step 2.5: Fit isotonic regression for expected distress base rates
     print("\nFitting isotonic regression for expected distress rates...")
-    isotonic_model = build_isotonic_lookup(all_data, quarters)
+    isotonic_model = build_isotonic_lookup(all_data, quarters, complete_idx=complete_idx)
     print("  Isotonic model fitted.")
 
     # Step 3: Build output JSON
@@ -705,31 +771,72 @@ def main(data_dir=None, output_dir=None, no_frontend_copy=False):
 
     print("  Running financial-sector model (walk-forward)...")
     fin_codes = sorted(FINANCIAL_CODES)
-    fin_history, fin_latest, fin_flags = financial_model.run(raw_data, quarters, fin_codes)
-    sector_by_code = build_sector_metrics(
-        raw_data[quarters[-1]], fin_flags[quarters[-1]], fin_codes)
-    print(f"  Financial model: {len(fin_latest)} scored, sector metrics for {len(sector_by_code)}")
+    fin_history, fin_latest, fin_flags = financial_model.run(
+        raw_data, quarters, fin_codes, complete_idx=complete_idx)
+    fin_as_of = rolling.as_of_index(fin_flags.reindex(columns=quarters).notna(), max_lag)
+    sector_by_quarter = {}
+    for qi in set(fin_as_of.values()) | {n_q - 1}:
+        sector_by_quarter[qi] = build_sector_metrics(
+            raw_data[quarters[qi]], fin_flags[quarters[qi]], fin_codes)
+    print(f"  Financial model: {len(fin_latest)} scored, "
+          f"sector metrics for {len(sector_by_quarter[n_q - 1])}")
 
     output = {}
     latest_q = quarters[-1]
 
+    def as_of_idx(c):
+        # the company's own current quarter; None = no data within max_lag
+        return fin_as_of.get(c) if c in FINANCIAL_CODES else z_as_of.get(c)
+
     # Only currently listed companies are published; delisted companies are
-    # used for training (survivorship fix) but not shown.
-    status = raw_data[latest_q].get("ListingStatus")
-    listed = set(raw_data[latest_q].index if status is None
-                 else raw_data[latest_q].index[status.fillna("active") == "active"])
-    has_any = all_data[latest_q].notna().any(axis=1) | all_data[latest_q].index.isin(FINANCIAL_CODES)
-    # $5M market-cap floor for every published company (unknown market cap
-    # stays in, shown as insufficient data)
-    mcap_latest = market_cap(raw_data[latest_q])
-    below_floor = set(mcap_latest.index[mcap_latest.notna() & (mcap_latest < MIN_MARKET_CAP)])
-    all_companies_at_latest = [c for c in all_data[latest_q].index[has_any]
-                               if c in listed and c not in below_floor]
-    print(f"  Excluded below ${MIN_MARKET_CAP/1e6:.0f}M market cap: {len(below_floor & listed)}")
+    # used for training (survivorship fix) but not shown. A $5M market-cap floor applies
+    # to every published company (unknown market cap stays in, shown as insufficient data).
+    # Both are evaluated at the company's own as-of quarter.
+    lo_q = max(0, n_q - 1 - max_lag)
+    candidates = all_data[quarters[-1]].index
+    for q in quarters[lo_q:-1]:
+        candidates = candidates.union(all_data[q].index)
+    listed_cache, mcap_cache = {}, {}
+
+    def listed_in(qi):
+        if qi not in listed_cache:
+            raw = raw_data[quarters[qi]]
+            st = raw.get("ListingStatus")
+            listed_cache[qi] = set(raw.index if st is None else raw.index[st.fillna("active") == "active"])
+        return listed_cache[qi]
+
+    def below_floor_in(qi):
+        if qi not in mcap_cache:
+            m = market_cap(raw_data[quarters[qi]])
+            mcap_cache[qi] = set(m.index[m.notna() & (m < MIN_MARKET_CAP)])
+        return mcap_cache[qi]
+
+    all_companies_at_latest, company_q = [], {}
+    def has_data(c, qi):
+        return c in all_data[quarters[qi]].index and (
+            c in FINANCIAL_CODES or bool(all_data[quarters[qi]].loc[c].notna().any()))
+
+    for c in candidates:
+        a = as_of_idx(c)
+        if a is None:
+            # no usable score: still shown (as insufficient data) on the newest quarter in the
+            # window where the company has any data
+            qi = next((i for i in range(n_q - 1, lo_q - 1, -1) if has_data(c, i)), None)
+            if qi is None:
+                continue
+        else:
+            qi = a
+        if has_data(c, qi) and c in listed_in(qi) and c not in below_floor_in(qi):
+            all_companies_at_latest.append(c)
+            company_q[c] = (qi, a)
+    print(f"  Excluded below ${MIN_MARKET_CAP/1e6:.0f}M market cap: "
+          f"{len(below_floor_in(n_q - 1) & listed_in(n_q - 1))}")
     print(f"  Total companies with any indicator data: {len(all_companies_at_latest)}")
 
     for company in all_companies_at_latest:
-        z_current = all_data[latest_q].loc[company, "z_score"]
+        q_idx, as_of = company_q[company]
+        q_c = quarters[q_idx]
+        z_current = all_data[q_c].loc[company, "z_score"]
         has_z = not np.isnan(z_current) if isinstance(z_current, float) else z_current is not None
         in_distress = bool(z_current <= DISTRESS_THRESHOLD) if has_z else False
         is_eligible = company in eligible
@@ -743,17 +850,19 @@ def main(data_dir=None, output_dir=None, no_frontend_copy=False):
         shap_vals = indicator_shap.get(company, {})
         toggle_states = toggle_results.get(company, {})
 
-        financials = build_financials(raw_data, quarters, company)
+        financials = build_financials(raw_data, quarters, company, as_of_q=q_c)
 
         ticker = ""
-        if company in raw_data[latest_q].index:
-            t = raw_data[latest_q].loc[company].get("Ticker")
+        if company in raw_data[q_c].index:
+            t = raw_data[q_c].loc[company].get("Ticker")
             ticker = "" if t is None or pd.isna(t) else str(t)
 
         industry = financials.get("industry", "") if financials else ""
         sector_excluded = company in FINANCIAL_CODES
-        sector_metrics = sector_by_code.get(company) if sector_excluded else None
-        sector_model = fin_latest.get(company) if sector_excluded else None
+        sector_metrics = sector_by_quarter.get(q_idx, {}).get(company) if sector_excluded else None
+        sector_model = None
+        if sector_excluded and company in fin_latest and fin_latest[company]["quarter"] == q_c:
+            sector_model = {k: v for k, v in fin_latest[company].items() if k != "quarter"}
 
         if sector_excluded:
             history = fin_history.get(company, [])
@@ -796,11 +905,14 @@ def main(data_dir=None, output_dir=None, no_frontend_copy=False):
             "model_vs_expected": model_vs_expected,
             "prob_slope": prob_slope,
             "prob_acceleration": prob_acceleration,
+            # rolling quarters: the quarter this company's numbers are as of
+            "as_of_quarter": q_c if as_of is not None else None,
+            "quarters_behind": (n_q - 1 - as_of) if as_of is not None else None,
         }
 
         if is_eligible and not sector_excluded:
             company_entry["shap"] = {
-                "base": round(base_value, 4),
+                "base": round(base_by_company[company], 4),
                 **{k: round(v, 4) for k, v in shap_vals.items()},
             }
         else:
@@ -830,6 +942,10 @@ def main(data_dir=None, output_dir=None, no_frontend_copy=False):
             "generated_at": pd.Timestamp.now().isoformat(),
             "quarters": quarters,
             "latest_quarter": latest_q,
+            "complete_quarter": quarters[complete_idx],
+            "max_lag_quarters": max_lag,
+            "as_of_counts": rolling.as_of_counts(
+                [c["quarters_behind"] for c in output.values()]),
             "model": "rf_gb_ensemble",
             "financial_model": "xgboost_rf_ensemble",
             "lookback": LOOKBACK,
@@ -870,4 +986,6 @@ if __name__ == "__main__":
         data_dir=args.data_dir,
         output_dir=args.output_dir,
         no_frontend_copy=args.no_frontend_copy,
+        max_lag=args.max_lag,
+        complete_share=args.complete_share,
     )

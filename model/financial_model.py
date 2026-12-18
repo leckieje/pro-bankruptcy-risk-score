@@ -364,13 +364,19 @@ def tier(p):
 
 
 def run(raw_data, quarters, codes, cost_ratio=COST_RATIO, shuffle_labels=False,
-        train_exclude=None, verbose=True, use_fss=None, calibration="default"):
+        train_exclude=None, verbose=True, use_fss=None, calibration="default",
+        complete_idx=None):
     """
-    Walk-forward history + latest-quarter scores.
+    Walk-forward history + each company's most recent score.
+
+    complete_idx: newest quarter with enough companies reporting (model/rolling.py).
+    Training labels never reach past it; later (partial) quarters are scored by the
+    model trained at complete_idx. None (default) = original behaviour.
 
     Returns (history, latest, flags):
       history  {code: [{"quarter", "probability"}, ...]}
-      latest   {code: {"probability", "forecast_tier", "sector"}}
+      latest   {code: {"probability", "forecast_tier", "sector", "quarter"}} — the last
+               quarter each company was scored (the newest quarter for current companies)
       flags    company × quarter distress flags (for the backtest)
     """
     panel = build_metric_panel(raw_data, quarters, codes)
@@ -382,8 +388,10 @@ def run(raw_data, quarters, codes, cost_ratio=COST_RATIO, shuffle_labels=False,
     X_all = features_for_labels(panel, quarters, all_labels, use_fss) if len(all_labels) else None
 
     history, latest = {}, {}
+    model_cache = {}   # train cutoff -> (model, n labels); partial quarters reuse the complete quarter's
     for T in range(LOOKBACK + 1, len(quarters)):
-        mask = all_labels["obs_idx"] <= T - 2
+        train_end = T - 2 if complete_idx is None else min(T, complete_idx) - 2
+        mask = all_labels["obs_idx"] <= train_end
         if train_exclude:
             mask &= ~all_labels["CompanyCode"].isin(train_exclude)
         y = all_labels.loc[mask, "label"].values
@@ -391,7 +399,11 @@ def run(raw_data, quarters, codes, cost_ratio=COST_RATIO, shuffle_labels=False,
             continue
         if shuffle_labels:
             y = np.random.default_rng(T).permutation(y)
-        model = train_ensemble(X_all[mask.values], y, cost_ratio)
+            model = train_ensemble(X_all[mask.values], y, cost_ratio)
+        elif train_end in model_cache:
+            model = model_cache[train_end]
+        else:
+            model = model_cache[train_end] = train_ensemble(X_all[mask.values], y, cost_ratio)
 
         f_now = flags[quarters[T]]
         eligible = f_now.index[f_now == 0]
@@ -401,10 +413,9 @@ def run(raw_data, quarters, codes, cost_ratio=COST_RATIO, shuffle_labels=False,
         for code, p in zip(eligible, probs):
             history.setdefault(code, []).append(
                 {"quarter": quarters[T], "probability": round(float(p), 4)})
-        if T == len(quarters) - 1:
-            sec = panel[quarters[T]]["sector"]
-            for code in eligible:
-                latest[code] = {"sector": sec.get(code)}
+        sec = panel[quarters[T]]["sector"]
+        for code in eligible:
+            latest[code] = {"sector": sec.get(code), "quarter": quarters[T]}
         if verbose:
             print(f"  [financial] {quarters[T]}: trained on {len(y)}, scored {len(eligible)}")
 

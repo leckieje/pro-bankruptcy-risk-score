@@ -2585,3 +2585,53 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+/* ── As of column, footnote, Data status page ── */
+.asof-col {
+  text-align: left;
+  min-width: 80px;
+  white-space: nowrap;
+}
+.asof-behind {
+  margin-left: 6px;
+  padding: 1px 5px;
+  border-radius: 8px;
+  background: rgba(245, 158, 11, 0.15);
+  color: #B45309;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+.asof-note {
+  margin: 8px 0 16px;
+  font-size: 0.78rem;
+  color: #6B7280;
+}
+.status-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+.status-card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+.status-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; color: #6B7280; }
+.status-value { font-size: 1.15rem; font-weight: 600; margin-top: 4px; }
+.status-sub { font-size: 0.75rem; color: #6B7280; margin-top: 2px; }
+.status-heading { margin: 0 0 10px; font-size: 0.95rem; }
+.status-note { font-size: 0.82rem; color: #4B5563; margin: 0 0 10px; }
+.status-links { display: flex; gap: 10px; flex-wrap: wrap; margin: 0; }
+.status-btn {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 6px;
+  background: #2563EB;
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.status-btn--alt { background: #fff; color: #2563EB; border: 1px solid #2563EB; }

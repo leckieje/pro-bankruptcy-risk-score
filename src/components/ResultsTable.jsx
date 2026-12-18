@@ -40,7 +40,8 @@ function formatCell(col, value, isScored, row) {
   if (ROUND2_COLUMNS.has(col) && typeof value === 'number') return value.toFixed(2)
   if (ROUND2X_COLUMNS.has(col) && typeof value === 'number') return value.toFixed(2)
   if ((col === 'Market Capitalization' || col === 'Market Cap') && typeof value === 'number')
-    return `$${value.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}M`
+    // the data holds market cap in USD; the column is shown in $ millions
+    return `$${(value / 1e6).toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}M`
   if (DOLLAR_COLUMNS.has(col) && typeof value === 'number')
     return `$${value.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
   return value
@@ -289,6 +290,11 @@ export default function ResultsTable({ rows, displayColumns, scoredRows, filters
                 </th>
               )}
               {isScored && modelData && (
+                <th className="asof-col th-sortable" onClick={() => handleColClick('_behind')}>
+                  As of<SortArrow col="_behind" />
+                </th>
+              )}
+              {isScored && modelData && (
                 <th className="forecast-col th-sortable" onClick={() => handleColClick('forecast')}>
                   Forecast<SortArrow col="forecast" />
                 </th>
@@ -358,6 +364,16 @@ export default function ResultsTable({ rows, displayColumns, scoredRows, filters
                       {row._score != null ? `${row._score.toFixed(1)}%` : '—'}
                     </td>
                   )}
+                  {isScored && modelData && (() => {
+                    const e = modelData.companiesByTicker?.[row.Ticker]
+                    const behind = e?.quarters_behind
+                    return (
+                      <td className="asof-col">
+                        {e?.as_of_quarter ? e.as_of_quarter.replace('_', ' ') : '—'}
+                        {behind > 0 && <span className="asof-behind" title={`${behind} quarter${behind > 1 ? 's' : ''} behind the newest quarter`}>−{behind}Q</span>}
+                      </td>
+                    )
+                  })()}
                   {isScored && modelData && (
                     <td className="forecast-col">
                       {tier && (

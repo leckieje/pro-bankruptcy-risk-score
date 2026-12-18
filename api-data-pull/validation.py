@@ -25,6 +25,15 @@ COUNT_TOLERANCE = 0.05
 DISTRESS_TOLERANCE = 0.20
 MIN_COVERAGE = 0.85
 MIN_FINANCIAL_COMPLETENESS = 0.90
+MAX_SCORED_DROP = 0.15      # scored companies may not fall more than this vs the previous file
+
+
+def is_scored(c: dict) -> bool:
+    """A company that has a current score. insufficient_data / in_distress come from the Z-Score,
+    which does not apply to financial companies, so those are judged by the sector model."""
+    if c.get("sector_excluded"):
+        return (c.get("sector_metrics") or {}).get("status") in ("healthy", "distressed")
+    return not c.get("insufficient_data")
 
 
 def validate_model_data(
@@ -144,6 +153,16 @@ def validate_model_data(
                     issues.append(
                         f"Company count changed by {count_change:.1%} "
                         f"({prev_count} → {n_total}), exceeds {COUNT_TOLERANCE:.0%} tolerance"
+                    )
+
+                # A new quarter that is only partly reported must not shrink the scored universe
+                # (the model scores each company on its own latest quarter, so it should not).
+                prev_scored = sum(1 for c in prev_companies.values() if is_scored(c))
+                curr_scored = sum(1 for c in companies.values() if is_scored(c))
+                if prev_scored > 0 and (prev_scored - curr_scored) / prev_scored > MAX_SCORED_DROP:
+                    issues.append(
+                        f"Scored companies fell {(prev_scored - curr_scored) / prev_scored:.1%} "
+                        f"({prev_scored} → {curr_scored}), exceeds {MAX_SCORED_DROP:.0%}"
                     )
 
                 prev_distressed = sum(1 for c in prev_companies.values() if c.get("in_distress"))

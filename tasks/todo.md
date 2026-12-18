@@ -536,3 +536,60 @@ conflicts; keeps the sheet's hand-set sectors as ticker overrides) and build the
 - Report summary double-counted overlapping flags (Monitor showed 463, true 1,518). Buckets are now exclusive with finance first, matching the site's tabs: Monitor 1,518 / Finance 1,111 (655 scored) / Distress 1,155 / Insufficient 212 (sum 3,996). `in_distress` / `insufficient_data` on finance companies are Z-Score artifacts and are ignored there.
 - About page: new "Reading the Change Columns" section (vs. Expected, QoQ, Trend, Accel.), tint wording corrected.
 - Not done: red highlight for a +10 QoQ (proposed, awaiting a yes).
+
+## Rolling quarters, "As of" column, data-status page and download (2026-12-17) — PLAN, awaiting approval
+Why: new quarterly data arrives company by company over ~3 months (banks ~2 wks after quarter-end, most 3-6 wks, 10-K filers up to 90 days).
+Today the model scores everyone on the single newest quarter, so on the Jan 15 run (Q4 just ended) most companies would drop to
+"Insufficient data" and nothing in validation would stop the publish.
+
+Design: each company is scored on its own latest quarter that has a Z-Score ("as of" quarter) within MAX_LAG quarters of the newest panel
+quarter; older than that -> Insufficient (stale). The walk-forward already scores every quarter, so the as-of score is that company's last history point.
+
+### A. Model (model/generate_frontend_data.py, financial_model.py)
+- [x] A1. Per company, `as_of_quarter` = latest quarter (within MAX_LAG, default 2) with a Z-Score; finance companies likewise from the sector model
+- [x] A2. Compute the "latest" pieces at each company's as-of quarter: toggles/SHAP (run the existing function once per as-of quarter group), current Z, financials, cone, listing/market-cap floor
+- [x] A3. Write `as_of_quarter` and `quarters_behind` on every company; metadata gets `as_of_counts` {current, 1_behind, 2_plus_behind, stale}
+- [x] A4. Tests: synthetic panel where some companies lack the newest quarter (stay scored, correct as-of, SHAP at the right quarter) and one older than MAX_LAG (insufficient)
+### B. Pipeline guards (api-data-pull/validation.py, report.py)
+- [x] B1. Publish guard: fail (keep previous file live) if the scored count drops >15% vs the previous file
+- [x] B2. Report: add as-of counts (current / 1 behind / 2+ / stale) next to the universe summary
+### C. Site (src/, site/app.py)
+- [x] C1. "As of" column in the Monitor, Finance and Distressed tables (e.g. Q3 2026), sortable; badge when behind the newest quarter
+- [x] C2. New "Data status" page: last data publish time, companies on the current quarter / last quarter / further behind (+ stale count), latest panel quarter, next scheduled run
+- [x] C3. `site/app.py` records the time each data file was received (sidecar `status.json`) and serves it to the page
+- [x] C4. Download: a button on the Data status page (and `GET /model_data.json` for machines via API key) for the full front-end data: `model_data.json` (gzip option), plus a short data dictionary (fields, units, scales) in the same download
+- [x] C5. Tests (site/test_app.py + taxonomy-style unit tests) and headless Chrome on all tabs + the new page, 0 console errors
+### D. Cadence
+- [ ] D1. Propose a schedule: monthly off-season, twice a month during filing windows (Jan 15-Mar 31, Apr 15-May 31, Jul 15-Aug 31, Oct 15-Nov 30). Needs scheduler edit rights the user's account lacks (admin ask) and an LSEG volume/licensing check
+### E. Finish
+- [x] E1. Security check (download endpoint auth, no secrets in the frontend, size limits), review section, commit + push, redeploy Hatch, rebuild image + update jobs (no run)
+
+Open questions for the user: (1) "last download" = last data pull/publish (assumed) or last time someone downloaded? (2) MAX_LAG = 2 quarters ok?
+(3) cadence proposal ok, and who asks the admin for scheduler rights? (4) is `model_data.json` + data dictionary enough for the engineers, or do they also need the raw panel CSVs?
+
+Design principle (user, 2026-12-18): scoring is per company as its data arrives; every summary/aggregate (histograms, averages, tier counts, sector averages, totals) is over the collection of companies regardless of quarter. "As of" is a label for users and the Data status page, not an input to aggregates.
+- [x] C6. One-line footnote under the charts/summary stats: "Includes companies as of different quarters; N% are on <latest quarter>" (same counts as the Data status page)
+- [x] A5. Gate: no-op regression (new generator on today's panel must reproduce every existing probability/history/toggle/SHAP value exactly, only new fields added) + backtest metrics unchanged
+
+User answers (2026-12-18): approved. "Last download" = when someone last DOWNLOADED the file; also keep "last publish" (pipeline push to the site), and keep a history of both in case they diverge (publish_log + download_log on the Hatch volume). Stale limit 2 quarters. Cadence as proposed (adjust later). One download (model_data.json) + data dictionary.
+Progress is ticked below as each step is completed.
+
+### Progress notes (2026-12-18)
+- Found while reading the generator: with a half-filled newest quarter the training labels skew (a crossing is counted even when the 2nd future quarter is missing, a stayed-healthy needs both). Fix: training cutoff is capped at the last COMPLETE quarter (>=85% of the median coverage of the 4 before it); partial quarters are scored by the model trained at that cutoff. With every quarter complete this is identical to before.
+- Implementation: `model/rolling.py` (complete quarter, as-of index, counts, patch tool for files made before this), `generate_frontend_data.py` (cutoff cap + model cache, toggles/SHAP per cutoff group, per-company as-of for financials/ticker/sector metrics, new fields `as_of_quarter`, `quarters_behind`, metadata `as_of_counts`/`complete_quarter`/`max_lag_quarters`), `financial_model.py` (same cutoff cap; `latest` per company with its quarter).
+- Site: `status_log.jsonl` (publish + download history, no user identity), `/api/status`, `/api/download/model_data[?format=gz]`, `/api/download/data_dictionary`; Data Status tab; As of column (Monitor, Finance, Distressed); footnote when quarters are mixed; data dictionary with a completeness test.
+- Guards: validation fails the publish if scored companies fall >15%; report shows how current each company is; model-regen job timeout 6 h.
+- Also fixed: market cap showed as "$4,157,192,065.40M" (data is USD, label said $M) -> "$4,157.2M"; removed the stale June `public/data/sheet.csv` (nothing reads it).
+- Pending: A4/A5 gates (no-op regression + synthetic gap + backtest metrics), C5 browser tests of the final build (done on the test build), D1, E1.
+
+### Review (rolling quarters, As of, Data status, download) — 2026-12-18
+Gates (on a 937-company sample of the real panel):
+- No-op: the original generator (git HEAD) and the new one with rolling off give the identical file: 937 companies, every probability, history point, toggle, SHAP value and financial identical; only the new fields differ. Re-run after the bug fixes below: still identical.
+- Gap test (Q4 fabricated with 10% of companies reporting): complete quarter stays Q3; 682 companies on Q3 that have not reported Q4 are IDENTICAL to the Q3-only baseline and labelled 1 behind; 78 reporters scored on Q4 (toggle all-on = headline score); 35 previously unscored companies scored on an older quarter (33 as of Q2); nobody disappeared.
+- The gap test caught two bugs the no-op could not: a crash with >1 quarter in the lag window (`Index.union`), and companies with partial data but no Z-Score vanishing; it also exposed that the expected-rate (isotonic) curve had the same partial-quarter label skew, now capped at the last complete quarter.
+- Full backtest NOT re-run: backtest.py and the walk-forward outputs are unchanged (proved by the no-op), so its metrics cannot move.
+- Tests: model 10 (rolling, taxonomy, dictionary), site 25, pipeline guards 3. Headless Chrome: all tabs + Data Status, 0 console errors.
+Security: new routes are behind Hatch login / API key; the log stores times, counts and "browser|api-key" only (no names, emails or IPs); download filename sanitised (digits and dashes); fixed file names only (no path input); no secrets in the frontend or the commit (scanned); the upload route is unchanged (token-gated).
+Known trade-offs: model-regen now trains up to 3 sets of 64 toggle models (about 3x runtime, timeout raised to 6 h); models are still retrained on every run (a quarterly-retrain option is a possible later item); the Data status page only exists on the Hatch site (GitHub Pages shows a note).
+D1 (schedule) is a proposal only: the scheduler needs an admin.
+

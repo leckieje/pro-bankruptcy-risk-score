@@ -11,6 +11,7 @@ import ExcludedSectorsPage from './components/ExcludedSectorsPage.jsx'
 import InsufficientDataPage from './components/InsufficientDataPage.jsx'
 import IndicatorToggles from './components/IndicatorToggles.jsx'
 import LabPage from './components/LabPage.jsx'
+import DataStatusPage, { AsOfNote } from './components/DataStatusPage.jsx'
 
 
 function getCompanyProbability(row, modelData, toggleKey, indicatorOrder) {
@@ -132,6 +133,7 @@ export default function App() {
         'Liabilities/Assets': f.tl_ta != null ? f.tl_ta * 100 : null,
         _vsExpected: entry?.model_vs_expected ?? null,
         _qoq: qoqChange(entry?.history),
+        _behind: entry?.quarters_behind ?? null,
         _trend: entry?.prob_slope ?? null,
         _accel: entry?.prob_acceleration ?? null,
       }
@@ -257,6 +259,7 @@ export default function App() {
           _tier: tier,
           _accelerating: entry.acceleration_flag || false,
           _qoq: qoqChange(hist),
+          _behind: entry.quarters_behind ?? null,
           _ebitda: f.ebitda ?? null,
           _totalDebt: f.total_debt ?? null,
           _code: code,
@@ -336,6 +339,10 @@ export default function App() {
             onClick={() => setPage('lab')}
           >Lab</button>
           <button
+            className={`header-nav-link ${page === 'status' ? 'active' : ''}`}
+            onClick={() => setPage('status')}
+          >Data Status</button>
+          <button
             className={`header-nav-link ${page === 'about' ? 'active' : ''}`}
             onClick={() => setPage('about')}
           >About</button>
@@ -349,6 +356,7 @@ export default function App() {
 
       <main className="app-main">
         {page === 'about' && <AboutPage onBack={() => setPage('monitor')} />}
+        {page === 'status' && <DataStatusPage modelData={modelDataResult} />}
         {page === 'distressed' && <DistressedPage modelData={modelDataResult} onRowClick={setSelectedCompany} />}
         {page === 'excluded' && (
           <ExcludedSectorsPage
@@ -438,6 +446,8 @@ export default function App() {
                 />
               </div>
             </div>
+
+            <AsOfNote rows={filteredRows} latestQuarter={modelDataResult?.metadata?.latest_quarter} />
 
             {/* 4. Average score table */}
             <div className="chart-card">

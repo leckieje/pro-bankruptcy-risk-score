@@ -132,8 +132,12 @@ for MODE in financial model-regen monitor; do
 
     # financial: --recent 3 pull ~15-25 min (a one-off --full rebuild ~45 min)
     # model-regen / monitor: ~40-60 min on a laptop; allow headroom on 2 vCPU
+    # model-regen trains one set of 64 indicator-toggle models per training cutoff (rolling quarters:
+    # up to 3 cutoffs, ~72 min each on 4 vCPU), so allow 6 h
     if [[ "$MODE" == "financial" ]]; then
         TIMEOUT="7200s"
+    elif [[ "$MODE" == "model-regen" ]]; then
+        TIMEOUT="21600s"
     else
         TIMEOUT="10800s"
     fi
