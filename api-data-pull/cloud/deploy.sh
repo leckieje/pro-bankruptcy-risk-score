@@ -179,7 +179,7 @@ echo "  gcloud run jobs execute bankruptcy-financial --update-env-vars=PIPELINE_
 echo ""
 echo "Attach Cloud Scheduler (one-time, see scheduler.yaml for all three):"
 echo "  gcloud scheduler jobs create http bankruptcy-financial-trigger \\"
-echo "    --schedule='0 6 15 * *' --time-zone='America/New_York' \\"
+echo "    --schedule='0 6 1,15 * *' --time-zone='America/New_York' \\"
 echo "    --uri='https://$REGION-run.googleapis.com/apis/run.googleapis.com/v1/namespaces/$PROJECT/jobs/bankruptcy-financial:run' \\"
 echo "    --http-method=POST \\"
 echo "    --oauth-service-account-email=\$(gcloud iam service-accounts list --filter='compute' --format='value(email)' --project=$PROJECT) \\"

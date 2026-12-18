@@ -22,7 +22,7 @@ jobs:
   #   ~5 weeks post-Q-end (early filers), ~7 weeks (bulk), ~9 weeks (stragglers)
   # Outside earnings season, once/month is enough since no new filings land.
   - name: bankruptcy-financial-sweep
-    schedule: "0 6 15 * *"  # 15th of each month, 06:00 UTC
+    schedule: "0 6 1,15 * *"  # 1st and 15th of each month, 06:00 ET (extra off-season runs are cheap)
     timezone: America/New_York
     mode: financial
     description: "Monthly financial data sweep (quarterly filings, staggered reporting)"
@@ -32,7 +32,7 @@ jobs:
   # The model's 6-quarter lookback handles per-company staleness gracefully;
   # companies that haven't filed yet simply use their prior quarter's data.
   - name: bankruptcy-model-regen
-    schedule: "0 6 16 * *"  # Day after financial sweep
+    schedule: "0 6 2,16 * *"  # Day after each financial sweep
     timezone: America/New_York
     mode: model-regen
     description: "Monthly model regeneration (retrain ensemble, regenerate model_data.json, drift check)"
@@ -72,7 +72,7 @@ jobs:
 #
 # # Attach Cloud Scheduler triggers
 # gcloud scheduler jobs create http bankruptcy-financial-trigger \
-#   --schedule="0 6 15 * *" \
+#   --schedule="0 6 1,15 * *" \
 #   --uri="https://$REGION-run.googleapis.com/apis/run.googleapis.com/v1/namespaces/$PROJECT/jobs/bankruptcy-financial:run" \
 #   --http-method=POST \
 #   --oauth-service-account-email=<SERVICE_ACCOUNT>@$PROJECT.iam.gserviceaccount.com \

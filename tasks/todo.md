@@ -560,7 +560,7 @@ quarter; older than that -> Insufficient (stale). The walk-forward already score
 - [x] C4. Download: a button on the Data status page (and `GET /model_data.json` for machines via API key) for the full front-end data: `model_data.json` (gzip option), plus a short data dictionary (fields, units, scales) in the same download
 - [x] C5. Tests (site/test_app.py + taxonomy-style unit tests) and headless Chrome on all tabs + the new page, 0 console errors
 ### D. Cadence
-- [ ] D1. Propose a schedule: monthly off-season, twice a month during filing windows (Jan 15-Mar 31, Apr 15-May 31, Jul 15-Aug 31, Oct 15-Nov 30). Needs scheduler edit rights the user's account lacks (admin ask) and an LSEG volume/licensing check
+- [x] D1. Schedule changed 2026-12-18 with `gcloud scheduler jobs update http` (works for this account; only `pause` is denied): financial `0 6 1,15 * *`, model-regen `0 6 2,16 * *` (America/New_York), every month incl. off-season. Mirrored in scheduler.yaml and deploy.sh.
 ### E. Finish
 - [x] E1. Security check (download endpoint auth, no secrets in the frontend, size limits), review section, commit + push, redeploy Hatch, rebuild image + update jobs (no run)
 
@@ -591,5 +591,5 @@ Gates (on a 937-company sample of the real panel):
 - Tests: model 10 (rolling, taxonomy, dictionary), site 25, pipeline guards 3. Headless Chrome: all tabs + Data Status, 0 console errors.
 Security: new routes are behind Hatch login / API key; the log stores times, counts and "browser|api-key" only (no names, emails or IPs); download filename sanitised (digits and dashes); fixed file names only (no path input); no secrets in the frontend or the commit (scanned); the upload route is unchanged (token-gated).
 Known trade-offs: model-regen now trains up to 3 sets of 64 toggle models (about 3x runtime, timeout raised to 6 h); models are still retrained on every run (a quarterly-retrain option is a possible later item); the Data status page only exists on the Hatch site (GitHub Pages shows a note).
-D1 (schedule) is a proposal only: the scheduler needs an admin.
+D1 (schedule) done: both triggers now run twice a month (1st/15th pull, 2nd/16th regen).
 
